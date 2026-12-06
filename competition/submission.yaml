@@ -57,8 +57,8 @@ run:
   command: "bash projects/chancellor/run_eval.sh" # ONE command that reproduces your result
   config: "projects/chancellor/glimmer-sft.yaml" # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 10       # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,11 +70,11 @@ run:
 result:
   metric: "exact verdict and reason match (bench.py) on the 15-case hand-authored eval" # what you measured
   unit: "cases exact of 15"
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
+  baseline: 9.0     # headline number WITHOUT your change (base commit, or the base model)
+  value: 12.33      # the same WITH it
   repeats: 3      # how many times you measured each side. At least 3.
   seed: 617
-  conditions: "paired base model vs LoRA adapter, same prompts, decoding and backend; seeds 617, 618, 619; eval data projects/chancellor/data/eval.jsonl" # anything else that fixes the measurement
+  conditions: "paired base model vs LoRA adapter, same prompts, decoding and backend; seeds 617, 618, 619; eval data projects/chancellor/data/eval.jsonl; measured on 1x H100 PCIe 80GB (Lambda), paired eval wall ~10 min; base exact 8/10/9, tuned 12/12/13, zero invalid outputs and zero false accepts on the tuned arm" # anything else that fixes the measurement
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -102,10 +102,10 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "IAmGodIAm/chancellor-judge-glimmer-lora" # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "projects/chancellor/glimmer-sft.yaml" # path of the Halo config you trained with
-  command: "whitehalo launch sft projects/chancellor/glimmer-sft.yaml -n 1" # the training command you ran. Its seed goes in result.seed.
+  recipe: "projects/chancellor/fit/glimmer-sft-h100fit.yaml" # path of the Halo config you trained with
+  command: "bash projects/chancellor/fit/run_epoch.sh" # the training command you ran. Its seed goes in result.seed.
   dataset: "IAmGodIAm/chancellor-judge-sft"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "projects/chancellor/dataset.py" # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
@@ -157,8 +157,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["projects/chancellor/evidence/offline-baseline.json"] # paths with logs, traces or profiles
 agents: [{name: "Muse (Sarah)", model: "Muse Spark 1.3"}] # coding agents used
-notes: "Staged draft. No GPU training or model inference run has occurred yet; every result field is filled only from measured runs, and final_review stays false until then." # free form: anything else the judges should know
-limitations: "The 15-case eval is hand-authored and synthetic - a pilot, not blind or independently reviewed. Train and dev share generator templates, so neither estimates generalization; a frozen, independently authored holdout is required before any generalization claim. The GPU inference path is untested. Verdicts are advisory labels only and authorize nothing." # free form: where it does not help, what it costs, what you did not test
+notes: "Measured submission. Training ran on the host stack (see limitations) with the frozen recipe: LoRA r64/alpha128, 1 epoch, lr 1e-4 cosine, seed 617, 570 train / 30 eval. Adapter hash-verified on Hugging Face after upload (safetensors sha256 3c152205dbfd306bc3eab947e0db64a0adedc55e2dd938ebf222a070d652da0d). Base mean exact 9.0 matches an independently prompted smoke test on the same eval. final_review stays false until the writeup and X post are in." # free form: anything else the judges should know
+limitations: "The 15-case eval is hand-authored and synthetic - a pilot, not blind or independently reviewed. Train and dev share generator templates, so neither estimates generalization; a frozen, independently authored holdout is required before any generalization claim. The epoch ran on the host stack rather than the whitehalo launcher: the training box's NVIDIA driver (570.148.08) sits below the Halo image's CUDA 13.2 floor (R580+) and the container socket was not usable there, so the canonical whitehalo command is untested on that box (the judges' environment differs). Verdicts are advisory labels only and authorize nothing." # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
