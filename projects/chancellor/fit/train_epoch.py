@@ -20,9 +20,14 @@ adapter is saved, reloaded, and exercised on real eval prompts before
 the script calls itself done.
 
 Honest limits, stated once: labels are full-sequence (as in the fit
-harness); rendering uses the tokenizer's chat template (as in
-fit_test and infer.py), not the framework's forced jinja template;
-the whitehalo container rerun path remains the judges' environment,
+harness). Rendering uses the repo jinja template named in the config
+(the frozen recipe's force_chat_template target, and the template
+infer.py scores with) — measured 2026-12-06: the tokenizer's built-in
+template DIFFERS, injecting a volatile "Current date: <today>." line
+into the system message that eval prompts never carry. fit_test.py's
+preflight/fit renders used the built-in template; the repo template
+renders shorter (no date line), so the fit margins only improve.
+The whitehalo container rerun path remains the judges' environment,
 not this box's. The manifest records the recipe actually run.
 
 Exit codes: 0 = epoch complete + adapter saved/reloaded/verified,
@@ -47,9 +52,30 @@ import time
 import traceback
 
 
-def render(tok, messages, generation=False):
+def render(tok, messages, generation=False, template=None, **kw):
     return tok.apply_chat_template(messages, tokenize=False,
-                                   add_generation_prompt=generation)
+                                   add_generation_prompt=generation,
+                                   chat_template=template, **kw)
+
+
+def load_template(cfg):
+    """The repo jinja template named by the config, or None (built-in)."""
+    rel = cfg.get("chat_template")
+    if rel and os.path.exists(rel):
+        with open(rel) as f:
+            return f.read()
+    return None
+
+
+def adjudicator_prompt():
+    """PROMPT from the sibling dataset.py (single source of truth)."""
+    import importlib.util
+    here = os.path.dirname(os.path.abspath(__file__))
+    spec = importlib.util.spec_from_file_location(
+        "chancellor_dataset", os.path.join(here, "..", "dataset.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.PROMPT
 
 
 def load_rows(path):
@@ -89,11 +115,19 @@ def main():
         cfg["model_name_or_path"], revision=cfg["model_revision"])
 
     if args.check_only:
-        # Fresh-process adapter verification: load base + adapter on a
-        # clean GPU and generate on real eval prompts.
+        # Fresh-process adapter verification, mirroring infer.py's
+        # eval-time construction exactly: eval rows carry {case,
+        # decision, reason}; the prompt is PROMPT + case as a single
+        # user message, rendered with the repo template at
+        # reasoning_effort='low', sampled at temperature 0.2 / top_p
+        # 0.95, max 256 new tokens.
         import torch
         from peft import PeftModel
-        from transformers import AutoModelForImageTextToText
+        from transformers import AutoModelForImageTextToText, set_seed
+        set_seed(seed)
+        template = load_template(cfg)
+        print(f"check template: {'repo jinja' if template else 'built-in'}",
+              flush=True)
         adapter = args.adapter or args.out or cfg.get("output_dir")
         base = AutoModelForImageTextToText.from_pretrained(
             cfg["model_name_or_path"], revision=cfg["model_revision"],
@@ -102,24 +136,37 @@ def main():
         adapted_model.eval()
         check_rows = []
         if args.eval_data and os.path.exists(args.eval_data):
-            check_rows = load_rows(args.eval_data)[:2]
+            check_rows = load_rows(args.eval_data)[:3]
         if not check_rows:
-            check_rows = load_rows(data_path)[:2]
+            check_rows = load_rows(data_path)[:3]
         for i, r in enumerate(check_rows):
-            msgs = r[field][:-1] if len(r[field]) > 1 else r[field]
-            prompt = render(tok, msgs, generation=True)
-            inputs = tok(prompt, return_tensors="pt").to("cuda")
+            if "case" in r:
+                msgs = [{"role": "user",
+                         "content": f"{adjudicator_prompt()}\n\n{r['case']}"}]
+                expected = (f"expected decision={r.get('decision')} "
+                            f"reason={r.get('reason')}")
+            else:
+                msgs = r[field][:-1] if len(r[field]) > 1 else r[field]
+                expected = "expected: (train row, no label printed)"
+            inputs = tok.apply_chat_template(
+                msgs, chat_template=template, add_generation_prompt=True,
+                return_dict=True, return_tensors="pt",
+                reasoning_effort="low").to("cuda")
             with torch.no_grad():
                 gen = adapted_model.generate(
-                    **inputs, max_new_tokens=220, do_sample=False)
+                    **inputs, max_new_tokens=256, do_sample=True,
+                    temperature=0.2, top_p=0.95)
             text = tok.decode(gen[0][inputs["input_ids"].shape[1]:],
-                              skip_special_tokens=True)
-            print(f"GEN-CHECK {i}: {text[:400]!r}", flush=True)
+                              skip_special_tokens=False)
+            print(f"GEN-CHECK {i} ({expected}): {text[:500]!r}", flush=True)
         print("CHECK-ONLY RESULT verdict=ADAPTER_LOADS_AND_GENERATES",
               flush=True)
         return 0
 
     rows = load_rows(data_path)
+    template = load_template(cfg)
+    print(f"train template: {'repo jinja' if template else 'built-in'}",
+          flush=True)
 
     import torch
     from datasets import Dataset
@@ -142,7 +189,7 @@ def main():
           f"seed={seed}", flush=True)
 
     def encode(row):
-        text = render(tok, row[field])
+        text = render(tok, row[field], template=template)
         enc = tok(text, truncation=True, max_length=max_len)
         enc["labels"] = list(enc["input_ids"])
         return enc
