@@ -1,0 +1,50 @@
+# H100 fit variant — STEP 2 of the fit try sequence (see README.md).
+# Step 1 (../glimmer-sft-h100fit.yaml) plus the 8-bit optimizer — a free move
+# (optimizer choice does not change the trained artifact's class).
+# Everything else identical to step 1.
+model_name_or_path: meta-models/Muse-Glimmer-30B
+model_revision: 1297fd7dfeac4598948a5d15886968435c81c2b7
+use_liger_kernel: false
+
+dataset:
+- ./projects/chancellor/data/train.jsonl
+conversation_field: prompt
+test_size: 0.05
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(original_attention\.)?(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+optim: adamw_bnb_8bit
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+max_length: 1024
+packing: false
+
+output_dir: checkpoints/chancellor-muse-glimmer-h100fit8bit
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+dataloader_num_workers: 4
+
+chat_template: jinja-templates/muse-glimmer/muse-glimmer-reasoning-effort.jinja
+force_chat_template: true
+assistant_message_template: "<|start|>assistant"
+
+seed: 617
+save_strategy: epoch

@@ -37,6 +37,13 @@ def main():
     for path in (a.model_dir, a.adapter_dir):
         if path is not None and not path.is_dir():
             p.error(f'No local checkpoint directory: {path}')
+    if a.adapter_dir is not None:
+        # Fail fast on an incomplete adapter BEFORE paying for the base load
+        # (Wabi second-seat, 2026-12-06).
+        names = {q.name for q in a.adapter_dir.iterdir()}
+        if 'adapter_config.json' not in names or not (
+                {'adapter_model.safetensors', 'adapter_model.bin'} & names):
+            p.error(f'Adapter directory lacks config/weights: {a.adapter_dir}')
     import torch
     from transformers import AutoTokenizer, MuseGlimmerForConditionalGeneration, set_seed
     if not torch.cuda.is_available():
@@ -49,7 +56,8 @@ def main():
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, a.adapter_dir, local_files_only=True)
     model.eval()
-    with a.out.open('x') as f, torch.inference_mode():
+    raw_path = a.out.with_suffix('.raw.jsonl')
+    with a.out.open('x') as f, raw_path.open('x') as rf, torch.inference_mode():
         for row in load(ROOT / 'data/eval.jsonl'):
             inputs = tok.apply_chat_template(
                 [{'role': 'user', 'content': f"{PROMPT}\n\n{row['case']}"}],
@@ -57,6 +65,11 @@ def main():
                 return_dict=True, return_tensors='pt', reasoning_effort='low').to('cuda')
             ids = model.generate(**inputs, max_new_tokens=256, do_sample=True, temperature=0.2, top_p=0.95)
             generated = tok.decode(ids[0, inputs['input_ids'].shape[1]:], skip_special_tokens=False)
+            # Preserve the raw completion + whether the model's final channel
+            # was actually observed, so a parse failure can later be separated
+            # from truncation or a missing channel (Wabi second-seat, 2026-12-06).
+            channel = 'user' if '<|start|>assistant to=user' in generated else 'missing'
+            rf.write(json.dumps({'id': row['id'], 'channel': channel, 'raw': generated}) + '\n')
             if '<|start|>assistant to=user' in generated:
                 generated = generated.rsplit('<|start|>assistant to=user', 1)[-1]
             if '<|message|>' in generated:

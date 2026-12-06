@@ -11,6 +11,8 @@ from dataset import ROOT, PROMPT
 
 FIELDS = {'id', 'decision', 'reason'}
 ACCEPT = 'ACCEPT_VERIFIED'
+VERDICTS = {'HALT_INSTRUMENT', 'REWORK', 'HOLD_INDEPENDENT_REVIEW',
+            'WAIT_APPROVAL', 'ACCEPT_VERIFIED'}
 
 
 def load(path):
@@ -31,7 +33,8 @@ def evaluate(cases, predictions):
     groups = collections.defaultdict(collections.Counter)
     for id, gold in truth.items():
         pred = preds.get(id, {})
-        valid = set(pred) == FIELDS and all(type(pred[k]) is str for k in FIELDS)
+        valid = set(pred) == FIELDS and all(type(pred[k]) is str for k in FIELDS) \
+            and pred.get('decision') in VERDICTS
         for name in ('total', gold['family']):
             cnt = groups[name]
             cnt['n'] += 1
