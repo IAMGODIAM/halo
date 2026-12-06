@@ -29,12 +29,12 @@ Exit codes: 0 = epoch complete + adapter saved/reloaded/verified,
 1 = the run failed (traceback printed).
 
 Modes:
-    (default)      train, save, then verify the adapter in a CHILD
-                   process (--check-only) — a fresh process has a clean
-                   GPU, and it proves the adapter loads the way the
-                   judges' environment will load it. (v1 verified
-                   in-process and OOM'd: the trained model still held
-                   57 GiB when the reload began.)
+    (default)      train + save, then exit. Process exit is the only
+                   guaranteed GPU release: v1 verified in-process and
+                   OOM'd (trained model held 57 GiB at reload); v2
+                   spawned a child verifier while the parent still held
+                   66 GiB — same wall. Verification is a separate
+                   invocation, sequenced by run_epoch.sh.
     --check-only   load base + --adapter, generate on --eval-data rows,
                    print GEN-CHECK lines, exit.
 """
@@ -232,26 +232,11 @@ def main():
         files = sorted(os.listdir(out_dir))
         print(f"adapter saved to {out_dir}: {files}", flush=True)
 
-        # Reload + generation check in a CHILD process (acceptance: the
-        # saved adapter must load on a clean GPU and produce output —
-        # in-process reload OOM'd in the v1 smoke, the trained model
-        # still holding 57 GiB).
-        import subprocess
-        cmd = [sys.executable, os.path.abspath(__file__),
-               "--config", args.config, "--check-only",
-               "--adapter", out_dir]
-        if args.data:
-            cmd += ["--data", args.data]
-        if args.eval_data:
-            cmd += ["--eval-data", args.eval_data]
-        print("verifying adapter in a child process...", flush=True)
-        rc = subprocess.run(cmd).returncode
-        if rc != 0:
-            print(f"TRAIN-EPOCH ERROR: adapter check failed (rc={rc})",
-                  flush=True)
-            return 1
+        # Verification is a SEPARATE invocation (--check-only) run by
+        # run_epoch.sh after this process exits and releases the GPU.
         print(f"TRAIN-EPOCH RESULT out={out_dir} "
-              f"verdict=ADAPTER_SAVED_AND_VERIFIED", flush=True)
+              f"verdict=ADAPTER_SAVED (check pending: --check-only)",
+              flush=True)
         return 0
     except Exception:  # noqa: BLE001
         print("TRAIN-EPOCH ERROR: run failed — traceback follows", flush=True)
