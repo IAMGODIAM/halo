@@ -106,7 +106,7 @@ finetune:
                         # make it public for your final submission.
   recipe: "projects/chancellor/glimmer-sft.yaml" # path of the Halo config you trained with
   command: "whitehalo launch sft projects/chancellor/glimmer-sft.yaml -n 1" # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "IAmGodIAm/chancellor-judge-sft"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "projects/chancellor/dataset.py" # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash projects/chancellor/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
