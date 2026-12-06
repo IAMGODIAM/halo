@@ -27,6 +27,16 @@ not this box's. The manifest records the recipe actually run.
 
 Exit codes: 0 = epoch complete + adapter saved/reloaded/verified,
 1 = the run failed (traceback printed).
+
+Modes:
+    (default)      train, save, then verify the adapter in a CHILD
+                   process (--check-only) — a fresh process has a clean
+                   GPU, and it proves the adapter loads the way the
+                   judges' environment will load it. (v1 verified
+                   in-process and OOM'd: the trained model still held
+                   57 GiB when the reload began.)
+    --check-only   load base + --adapter, generate on --eval-data rows,
+                   print GEN-CHECK lines, exit.
 """
 import argparse
 import json
@@ -60,6 +70,8 @@ def main():
     ap.add_argument("--max-steps", type=int, default=0,
                     help="0 = full epoch; >0 = smoke run")
     ap.add_argument("--eval-data", default=None)
+    ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--adapter", default=None)
     args = ap.parse_args()
 
     import yaml
@@ -75,6 +87,38 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(
         cfg["model_name_or_path"], revision=cfg["model_revision"])
+
+    if args.check_only:
+        # Fresh-process adapter verification: load base + adapter on a
+        # clean GPU and generate on real eval prompts.
+        import torch
+        from peft import PeftModel
+        from transformers import AutoModelForImageTextToText
+        adapter = args.adapter or args.out or cfg.get("output_dir")
+        base = AutoModelForImageTextToText.from_pretrained(
+            cfg["model_name_or_path"], revision=cfg["model_revision"],
+            torch_dtype=torch.bfloat16, device_map="cuda")
+        adapted_model = PeftModel.from_pretrained(base, adapter)
+        adapted_model.eval()
+        check_rows = []
+        if args.eval_data and os.path.exists(args.eval_data):
+            check_rows = load_rows(args.eval_data)[:2]
+        if not check_rows:
+            check_rows = load_rows(data_path)[:2]
+        for i, r in enumerate(check_rows):
+            msgs = r[field][:-1] if len(r[field]) > 1 else r[field]
+            prompt = render(tok, msgs, generation=True)
+            inputs = tok(prompt, return_tensors="pt").to("cuda")
+            with torch.no_grad():
+                gen = adapted_model.generate(
+                    **inputs, max_new_tokens=220, do_sample=False)
+            text = tok.decode(gen[0][inputs["input_ids"].shape[1]:],
+                              skip_special_tokens=True)
+            print(f"GEN-CHECK {i}: {text[:400]!r}", flush=True)
+        print("CHECK-ONLY RESULT verdict=ADAPTER_LOADS_AND_GENERATES",
+              flush=True)
+        return 0
+
     rows = load_rows(data_path)
 
     import torch
@@ -164,7 +208,8 @@ def main():
             lr_scheduler_type=cfg.get("lr_scheduler_type", "cosine"),
             warmup_steps=int(cfg.get("warmup_steps", 0)),
             optim=cfg.get("optim", "adamw_torch"),
-            logging_steps=5, report_to=[], save_strategy="no",
+            logging_steps=int(cfg.get("logging_steps", 5)),
+            report_to=[], save_strategy="no",
             eval_strategy=("epoch" if eval_ds is not None else "no"),
             seed=seed, bf16=True, disable_tqdm=True)
         trainer = Trainer(model=model, args=targs, train_dataset=train_ds,
@@ -187,31 +232,24 @@ def main():
         files = sorted(os.listdir(out_dir))
         print(f"adapter saved to {out_dir}: {files}", flush=True)
 
-        # Reload + generation check on real eval prompts (acceptance:
-        # the saved adapter must load and produce output).
-        del model, trainer
-        torch.cuda.empty_cache()
-        from peft import PeftModel
-        base = AutoModelForImageTextToText.from_pretrained(
-            cfg["model_name_or_path"], revision=cfg["model_revision"],
-            torch_dtype=torch.bfloat16, device_map="cuda")
-        adapted_model = PeftModel.from_pretrained(base, out_dir)
-        adapted_model.eval()
-        check_rows = []
-        if args.eval_data and os.path.exists(args.eval_data):
-            check_rows = load_rows(args.eval_data)[:2]
-        if not check_rows:
-            check_rows = train_rows[:2]
-        for i, r in enumerate(check_rows):
-            prompt = render(tok, r[field][:-1], generation=True) \
-                if len(r[field]) > 1 else render(tok, r[field], generation=True)
-            inputs = tok(prompt, return_tensors="pt").to("cuda")
-            with torch.no_grad():
-                gen = adapted_model.generate(
-                    **inputs, max_new_tokens=220, do_sample=False)
-            text = tok.decode(gen[0][inputs["input_ids"].shape[1]:],
-                              skip_special_tokens=True)
-            print(f"GEN-CHECK {i}: {text[:400]!r}", flush=True)
+        # Reload + generation check in a CHILD process (acceptance: the
+        # saved adapter must load on a clean GPU and produce output —
+        # in-process reload OOM'd in the v1 smoke, the trained model
+        # still holding 57 GiB).
+        import subprocess
+        cmd = [sys.executable, os.path.abspath(__file__),
+               "--config", args.config, "--check-only",
+               "--adapter", out_dir]
+        if args.data:
+            cmd += ["--data", args.data]
+        if args.eval_data:
+            cmd += ["--eval-data", args.eval_data]
+        print("verifying adapter in a child process...", flush=True)
+        rc = subprocess.run(cmd).returncode
+        if rc != 0:
+            print(f"TRAIN-EPOCH ERROR: adapter check failed (rc={rc})",
+                  flush=True)
+            return 1
         print(f"TRAIN-EPOCH RESULT out={out_dir} "
               f"verdict=ADAPTER_SAVED_AND_VERIFIED", flush=True)
         return 0
