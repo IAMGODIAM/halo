@@ -37,17 +37,36 @@ ADAPTER_REVISION="${ADAPTER_REVISION:-3d3046adbe9556c4eab5c12b9b80e07c9621e602}"
 STAGED_ROOT="${STAGED_ROOT:-/staged}"
 
 die() { echo "run_eval.sh: $*" >&2; exit 1; }
-valid_base() { [ -d "$1" ] && [ -f "$1/config.json" ]; }
+valid_base() {
+  [ -d "$1" ] && [ -s "$1/config.json" ] && [ -s "$1/tokenizer.json" ] &&
+    [ -s "$1/tokenizer_config.json" ] || return 1
+  if [ ! -e "$1/model.safetensors.index.json" ]; then
+    [ -s "$1/model.safetensors" ]; return
+  fi
+  python - "$1" <<'PYINDEX'
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+try:
+    shards = set(json.loads((root / "model.safetensors.index.json").read_text())["weight_map"].values())
+    valid = bool(shards) and all((root / name).is_file() and (root / name).stat().st_size for name in shards)
+except (OSError, ValueError, KeyError, TypeError):
+    valid = False
+sys.exit(0 if valid else 1)
+PYINDEX
+}
 valid_adapter() {  # the same check infer.py makes before loading
-  [ -d "$1" ] && [ -f "$1/adapter_config.json" ] &&
-    { [ -f "$1/adapter_model.safetensors" ] || [ -f "$1/adapter_model.bin" ]; }
+  [ -d "$1" ] && [ -s "$1/adapter_config.json" ] &&
+    { [ -s "$1/adapter_model.safetensors" ] || [ -s "$1/adapter_model.bin" ]; }
 }
 hf_snapshot() {  # $1 repo, $2 revision, $3 1=cache only; prints the local snapshot directory
   HF_REPO="$1" HF_REV="$2" HF_LOCAL="$3" python - <<'PY'
 import os
 from huggingface_hub import snapshot_download
 print(snapshot_download(os.environ['HF_REPO'], revision=os.environ['HF_REV'],
-                        local_files_only=os.environ['HF_LOCAL'] == '1'))
+                        local_files_only=os.environ['HF_LOCAL'] == '1', token=False))
 PY
 }
 
