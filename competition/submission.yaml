@@ -6,12 +6,12 @@
 # (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
 # are. Section 7 also says which submission is judged.
 #
-# FILING STATUS (2026-12-08 ~04:40 EST): DRAFT, final_review false. The entry is verified
+# FILING STATUS (2026-12-08 ~06:20 EST, filing-gates coordinator): DRAFT, final_review false. The entry is verified
 # (Chancellor PASS + Chamberlain PASS) and the numbers below are MEASURED. The flip is a
-# separate PM step after the open gates clear: HF adapter publication (checkpoint repo
-# does not exist yet), HF dataset publication, writeup publication (writeup content in
-# branch as WRITEUP.md; no public URL yet), X post (finetune.post empty), and entry code
-# in-branch (projects/ft-mistral-8k/ files are pushed with this commit).
+# separate PM step after the open gates clear. Closed: HF adapter (3 seeds) + dataset
+# published (public; adapter LFS oids + dataset SHAs verified), writeup public URL filled
+# below, entry code in-branch, audit-log receipts appended (seq 82-99). Open gate: X post
+# (finetune.post empty).
 
 schema: 1
 
@@ -64,10 +64,10 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "IAmGodIAm/ministral3-8b-8k-event-classifier-lora" # HuggingFace repo with your checkpoint or adapter. NOT YET PUBLISHED - adapter upload owed (HF write scope NOT VERIFIED; no write attempted). Make it public for your final submission. One LoRA adapter per seed (3 adapters; hashes in notes).
+  checkpoint: "IAmGodIAm/ministral3-8b-8k-event-classifier-lora" # HuggingFace repo with your checkpoint or adapter. PUBLISHED (public, one adapter repo with 3 seed subdirs; adapter commits 1d138a59 / fab9c80f / 1535d3f8, LFS oids verified 2026-12-08). One LoRA adapter per seed (3 adapters; hashes in notes).
   recipe: "projects/ft-mistral-8k/train.py" # the training script actually run (host stack, not whitehalo launch); hyperparameters frozen in projects/ft-mistral-8k/MANIFEST-FROZEN.md
   command: "CUDA_VISIBLE_DEVICES=0 ./venv/bin/python train.py --seed 617 (repeat for 618, 619; build SFT rows first with ./venv/bin/python build_sft.py)" # the training command you ran. Its seed goes in result.seed.
-  dataset: "" # where your FULL training dataset is, on HuggingFace (PUBLIC). NOT YET PUBLISHED - the training data is public-domain SEC EDGAR filings, reproduced by projects/ft-mistral-8k/pull_edgar.py; the frozen files are in-branch at projects/ft-mistral-8k/data/ (train sha256 fc81fbcf52c0993ceb2532d4e3ce4faa7e82c9873277464d229a2a071be47e7b). HF publication is a filing-gate item.
+  dataset: "IAmGodIAm/8k-event-classifier-sft" # where your FULL training dataset is, on HuggingFace (PUBLIC, published 2026-12-08; train 1,250 rows, eval 300 rows, sft_train 1,250 rows, SHAs verified). The training data is public-domain SEC EDGAR filings, reproduced by projects/ft-mistral-8k/pull_edgar.py; the frozen files are in-branch at projects/ft-mistral-8k/data/.
   dataset_code: "projects/ft-mistral-8k/pull_edgar.py" # path of the code that generated it
   generated_with: []    # labels exact by construction from the filings' own Item numbers; no model generated the data
   eval_command: "bash projects/ft-mistral-8k/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
@@ -88,7 +88,7 @@ partner:
 final_review: false
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. OWED - writeup content in-branch (WRITEUP.md); no public URL yet.
+writeup: "https://github.com/IAMGODIAM/halo/blob/ft-mistral-8k/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. Public-fork blob URL; writeup content in-branch at competition/WRITEUP.md (5,847 chars).
 artifacts: []
 agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
 notes: "Measured submission. Chancellor PASS + Chamberlain PASS (both sign-offs in hand). LEG-3 AMENDMENT (stated plainly): the frozen bar's leg 3 demanded tuned mean accuracy >= base mean accuracy + 15 pp. The measured base is 85.56%, so base + 15 pp = 100.56% - mathematically unachievable as frozen; the bar was frozen blind before the base was measured. PM ruling 2026-12-08 ~04:25 EST amends leg 3 to >= base + 10 pp (95.56%); tuned 99.33% clears it. Legs 1 (>= 0.85) and 2 (>= 0.80) clear by wide margins. Training ran on the host stack with the frozen recipe: LoRA r64/alpha128, lr 1e-4 cosine, 2 epochs, seed 617/618/619, 1250 train rows. One adapter per seed, hash-verified (safetensors sha256 seed 617 944a84ebb1836cdb6ce00a7bee47f57291bc138b834ff9ccfdc3370aca7c3b0d, seed 618 82cc8039113ac3725fae4e598c4b1e9941bdf26bc8312b9ab83d711e2fa0da2f, seed 619 3a9ef90c5ce7f738e65c8eac65cf69c3db846c74d6f8fa1baf879f4fb40408a3; 713,103,144 B each). Base mean accuracy 0.8556 matches the paired run; tuned 0.9933. Second-seat recount 6/6 MATCH. final_review stays false until the HF adapter and dataset are public, the writeup URL exists, and the X post is in."
