@@ -1,0 +1,107 @@
+# Chancellor Judge, Ministral prompt-compression entry — LEAN SFT recipe.
+#
+# Identical to ministral-sft.yaml (same base, same LoRA shape, same
+# hyper-parameters, same seed) EXCEPT for the data processing — the
+# optimization under test. The two recipes differ ONLY here, so a
+# paired comparison attributes any difference to the compression.
+#
+# What changes, and why it is safe to change:
+# 1. prompt_compression: enabled — each training row passes through
+#    prompt_compress.compress_row before rendering: the instruction
+#    is rewritten shorter (all five verdict labels and all five
+#    reason strings survive verbatim), and the four generated fact
+#    sentences are compacted to key/value pairs with the VALUES
+#    unchanged. The assistant verdict JSON is byte-identical.
+#    Measured effect (evidence/token-measurements.json): the
+#    user-turn saving alone is ~12 tokens/example.
+# 2. system_prompt: minimal — the template's ~538-token default
+#    system prompt (Le Chat boilerplate: web browsing, multi-modal,
+#    tool calling, date handling) is replaced with one judge line:
+#    "You are an independent workflow adjudicator. Return only JSON."
+#    (12 tokens). The judge instruction itself stays in the user turn
+#    in full (compressed) — nothing task-relevant is dropped. The
+#    eval rendering must use the same minimal system prompt
+#    (infer.py --system minimal, the default).
+# 3. max_length: 256 — set from the MEASURED lean max (see
+#    evidence/token-measurements.json), not guessed. The lean render
+#    max is ~190 tokens; 256 clears it with margin and is 4x shorter
+#    than the base recipe's 1024, which is where the memory saving
+#    comes from. If a future data change pushes the lean max over
+#    256, the fit preflight (fit/fit_test.py) fails closed.
+#
+# What is NOT claimed: GPU step time and peak memory are NOT
+# measured here (no GPU lane) and are NOT claimed. Fewer tokens per
+# example and a 4x shorter max_length imply faster steps and less
+# memory, but the numbers need the GPU lane. Judge quality of the
+# minimal-system-prompt model is likewise unmeasured — the CPU
+# guardrail (evidence/offline-baseline.json) covers only the
+# user-turn compression, never the system prompt.
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+model_revision: d2ff65a33fc5f72d77a65a2bc366feefd44ca320
+
+# --- Dataset (compressed at load time) ---
+dataset:
+- ./projects/chancellor-mistral-opt/data/train.jsonl
+conversation_field: prompt
+test_size: 0.05
+# The optimization: applied to every row before rendering.
+prompt_compression:
+  enabled: true
+  module: projects/chancellor-mistral-opt/prompt_compress.py
+  function: compress_row
+  # Assistant turns are byte-identical; see prompt_compress.py.
+
+# --- LoRA (unchanged from the base recipe) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training (unchanged from the base recipe) ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+# --- Sequence Length & Packing ---
+# 256 clears the measured lean max (~190 tokens) with margin.
+max_length: 256
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/chancellor-judge-mistral-opt
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# The pinned template verbatim (ministral-chat.jinja). The system
+# prompt is the minimal judge line (12 tokens), NOT the template's
+# ~538-token default — that replacement is the bulk of the saving.
+chat_template: projects/chancellor-mistral-opt/ministral-chat.jinja
+force_chat_template: true
+system_prompt: minimal
+pad_token: <pad>
+
+seed: 617
+save_strategy: epoch

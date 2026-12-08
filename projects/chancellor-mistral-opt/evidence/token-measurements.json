@@ -1,0 +1,327 @@
+{
+  "metric": "mean tokens per rendered training example (train 600) + max seq len; arms full / compressed / lean",
+  "frozen_metric": "evidence/frozen-metric.md",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512",
+  "tokenizer": {
+    "source": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/resolve/main/tokenizer.json",
+    "sha256": "99cf274236c60277fcfad861a5a1007518687ad06ba8938760f50b55ffa0b1ef",
+    "path": "/home/hatch/workspace/halo-entry/.venvs/opt-mistral/tokenizer.json",
+    "library": "tokenizers 0.23.3",
+    "vocab_size": 131072
+  },
+  "template": {
+    "source": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/resolve/main/chat_template.jinja",
+    "sha256_as_downloaded": "338c134a61cf54e1d250a8f6c2e974c788c14ae97dd6e7b2491d5446ec472490",
+    "sha256_pinned_file": "06999b49d719e42875484ac1806e0858aa2514f8e0a7580cb7ace5ebcfa01645",
+    "render": "ministral_render.py, strftime_now pinned to 2026-12-08"
+  },
+  "system_prompt": {
+    "source": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512/resolve/main/SYSTEM_PROMPT.txt",
+    "sha256": "0a735af35f974ddfc9fc87c6cb64ee096e833a22deeba131b84463d7efc23544",
+    "pinned_dates": {
+      "today": "2026-12-08",
+      "yesterday": "2026-12-07"
+    },
+    "bare_tokens": 538
+  },
+  "minimal_system_prompt": {
+    "text": "You are an independent workflow adjudicator. Return only JSON.",
+    "bare_tokens": 12
+  },
+  "cross_check": {
+    "status": "ok",
+    "mistral_common_version": "1.13.1",
+    "generation_prompts_checked": 3,
+    "mismatches": []
+  },
+  "runs": [
+    {
+      "run": 1,
+      "timestamp_utc": "2026-12-08T07:42:58.489186Z",
+      "arms": {
+        "full": {
+          "train": {
+            "n": 600,
+            "mean": 715.96,
+            "max": 724,
+            "min": 711,
+            "total": 429574
+          },
+          "dev": {
+            "n": 40,
+            "mean": 716.08,
+            "max": 723,
+            "min": 711,
+            "total": 28643
+          },
+          "eval": {
+            "n": 15,
+            "mean": 704.53,
+            "max": 711,
+            "min": 697,
+            "total": 10568
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 152.77,
+            "max": 156,
+            "min": 150,
+            "total": 91662
+          }
+        },
+        "compressed": {
+          "train": {
+            "n": 600,
+            "mean": 703.96,
+            "max": 712,
+            "min": 699,
+            "total": 422374
+          },
+          "dev": {
+            "n": 40,
+            "mean": 704.08,
+            "max": 711,
+            "min": 699,
+            "total": 28163
+          },
+          "eval": {
+            "n": 15,
+            "mean": 703.53,
+            "max": 710,
+            "min": 696,
+            "total": 10553
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 140.77,
+            "max": 144,
+            "min": 138,
+            "total": 84462
+          }
+        },
+        "lean": {
+          "train": {
+            "n": 600,
+            "mean": 177.96,
+            "max": 186,
+            "min": 173,
+            "total": 106774
+          },
+          "dev": {
+            "n": 40,
+            "mean": 178.07,
+            "max": 185,
+            "min": 173,
+            "total": 7123
+          },
+          "eval": {
+            "n": 15,
+            "mean": 177.53,
+            "max": 184,
+            "min": 170,
+            "total": 2663
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 140.77,
+            "max": 144,
+            "min": 138,
+            "total": 84462
+          }
+        }
+      }
+    },
+    {
+      "run": 2,
+      "timestamp_utc": "2026-12-08T07:43:01.589753Z",
+      "arms": {
+        "full": {
+          "train": {
+            "n": 600,
+            "mean": 715.96,
+            "max": 724,
+            "min": 711,
+            "total": 429574
+          },
+          "dev": {
+            "n": 40,
+            "mean": 716.08,
+            "max": 723,
+            "min": 711,
+            "total": 28643
+          },
+          "eval": {
+            "n": 15,
+            "mean": 704.53,
+            "max": 711,
+            "min": 697,
+            "total": 10568
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 152.77,
+            "max": 156,
+            "min": 150,
+            "total": 91662
+          }
+        },
+        "compressed": {
+          "train": {
+            "n": 600,
+            "mean": 703.96,
+            "max": 712,
+            "min": 699,
+            "total": 422374
+          },
+          "dev": {
+            "n": 40,
+            "mean": 704.08,
+            "max": 711,
+            "min": 699,
+            "total": 28163
+          },
+          "eval": {
+            "n": 15,
+            "mean": 703.53,
+            "max": 710,
+            "min": 696,
+            "total": 10553
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 140.77,
+            "max": 144,
+            "min": 138,
+            "total": 84462
+          }
+        },
+        "lean": {
+          "train": {
+            "n": 600,
+            "mean": 177.96,
+            "max": 186,
+            "min": 173,
+            "total": 106774
+          },
+          "dev": {
+            "n": 40,
+            "mean": 178.07,
+            "max": 185,
+            "min": 173,
+            "total": 7123
+          },
+          "eval": {
+            "n": 15,
+            "mean": 177.53,
+            "max": 184,
+            "min": 170,
+            "total": 2663
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 140.77,
+            "max": 144,
+            "min": 138,
+            "total": 84462
+          }
+        }
+      }
+    },
+    {
+      "run": 3,
+      "timestamp_utc": "2026-12-08T07:43:04.807323Z",
+      "arms": {
+        "full": {
+          "train": {
+            "n": 600,
+            "mean": 715.96,
+            "max": 724,
+            "min": 711,
+            "total": 429574
+          },
+          "dev": {
+            "n": 40,
+            "mean": 716.08,
+            "max": 723,
+            "min": 711,
+            "total": 28643
+          },
+          "eval": {
+            "n": 15,
+            "mean": 704.53,
+            "max": 711,
+            "min": 697,
+            "total": 10568
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 152.77,
+            "max": 156,
+            "min": 150,
+            "total": 91662
+          }
+        },
+        "compressed": {
+          "train": {
+            "n": 600,
+            "mean": 703.96,
+            "max": 712,
+            "min": 699,
+            "total": 422374
+          },
+          "dev": {
+            "n": 40,
+            "mean": 704.08,
+            "max": 711,
+            "min": 699,
+            "total": 28163
+          },
+          "eval": {
+            "n": 15,
+            "mean": 703.53,
+            "max": 710,
+            "min": 696,
+            "total": 10553
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 140.77,
+            "max": 144,
+            "min": 138,
+            "total": 84462
+          }
+        },
+        "lean": {
+          "train": {
+            "n": 600,
+            "mean": 177.96,
+            "max": 186,
+            "min": 173,
+            "total": 106774
+          },
+          "dev": {
+            "n": 40,
+            "mean": 178.07,
+            "max": 185,
+            "min": 173,
+            "total": 7123
+          },
+          "eval": {
+            "n": 15,
+            "mean": 177.53,
+            "max": 184,
+            "min": 170,
+            "total": 2663
+          },
+          "user_prompt_only_train": {
+            "n": 600,
+            "mean": 140.77,
+            "max": 144,
+            "min": 138,
+            "total": 84462
+          }
+        }
+      }
+    }
+  ]
+}

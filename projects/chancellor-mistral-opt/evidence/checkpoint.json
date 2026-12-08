@@ -1,0 +1,10 @@
+{
+  "schema": "e5.receipt_checkpoint.v3",
+  "log_size": 4,
+  "merkle_root": "b6b3a8fe8f55a77fa600464ef568cab1dc8e46cef1380daa9e4b5a5a9b67a1a3",
+  "head_receipt_hash": "f120648ee8ca3cd9ddc055199061183a48d12d0c3d40fc294f8c6c45d02805b7",
+  "created_at": "2026-12-08T07:43:34.761688Z",
+  "sig_alg": null,
+  "signing_key": null,
+  "signature": null
+}

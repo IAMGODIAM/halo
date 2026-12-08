@@ -1,0 +1,89 @@
+# Chancellor Judge, Ministral prompt-compression entry — BASE SFT recipe.
+#
+# Base: mistralai/Ministral-3-8B-Instruct-2512, pinned revision
+# d2ff65a33fc5f72d77a65a2bc366feefd44ca320 (main HEAD, read live from
+# the Hub 2026-12-08). Task, data, and verdict taxonomy are shared
+# with the ft-meta Chancellor entry (Sarah, IAMGODIAM/halo
+# projects/chancellor/) and the ft-nemotron port — this recipe changes
+# the model, not the task. See README.md for the entry record.
+#
+# This is the BASE recipe: full judge prompts rendered through the
+# pinned Ministral template with the pinned default system prompt
+# (ministral-system-prompt.txt, dates frozen 2026-12-08). The lean
+# recipe (ministral-sft-opt.yaml) is identical except for the prompt
+# compression and the minimal system prompt; the two recipes differ
+# ONLY in data processing, so a paired comparison attributes any
+# difference to the compression.
+#
+# LoRA shape mirrors the ft-nemotron port (r64/alpha128) adapted to a
+# dense decoder: Ministral has no Mamba mixer and no MoE experts, so
+# the targets are attention (q/k/v/o) + MLP (gate/up/down). max_length
+# 1024 clears the measured full-render max of 724 tokens (see
+# evidence/token-measurements.json) with margin.
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+model_revision: d2ff65a33fc5f72d77a65a2bc366feefd44ca320
+
+# --- Dataset ---
+dataset:
+- ./projects/chancellor-mistral-opt/data/train.jsonl
+conversation_field: prompt
+test_size: 0.05
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+# Dense decoder: attention + MLP. No mixer, no experts, no MTP head
+# exist on this model, so there is nothing to exclude.
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+# --- Sequence Length & Packing ---
+max_length: 1024
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/chancellor-judge-mistral
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# The pinned template verbatim (ministral-chat.jinja) with the pinned
+# default system prompt (ministral-system-prompt.txt, dates frozen
+# 2026-12-08). Rendered by ministral_render.py. NOTE: the template
+# injects its ~538-token default system prompt AND stamps the current
+# date when no system message is passed; this recipe always passes
+# the pinned system message, so renders are deterministic.
+chat_template: projects/chancellor-mistral-opt/ministral-chat.jinja
+force_chat_template: true
+system_prompt: projects/chancellor-mistral-opt/ministral-system-prompt.txt
+pad_token: <pad>
+
+seed: 617
+save_strategy: epoch
