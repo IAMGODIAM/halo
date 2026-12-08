@@ -1,0 +1,85 @@
+# WeedID — Halo SFT config (ft-hf), seed 617.
+# VLM LoRA SFT on the frozen DeepWeeds split. Halo 1.3.0 only.
+# Adapted from the proven #17 Gemma-3-4b-it SFT pattern on box 2
+# (same base, same box, same container); frozen WeedID values govern
+# where they differ (LoRA r16/a32 per MANIFEST-FROZEN.md, NOT #17's r64/a128).
+#
+# Base: google/gemma-3-4b-it, revision 093f9f388b31de276ce2de164bdc2081324b9767
+#   (pinned by #17 from the Hub; weights reused from the #17 lane, $0 download).
+#   Loaded from the LOCAL dir /base (read-only mount of
+#   /home/ubuntu/sra17-self-report-auditor/base/gemma-3-4b-it) with
+#   HF_HUB_OFFLINE=1 — the receipt lane proved this avoids the 401 on
+#   audio_tokenizer_config.json that a Hub-ID load hits. /base carries
+#   chat_template.jinja (1,532 chars, written by #17 from chat_template.json).
+#   No LICENSE file in the repo dir; README frontmatter: license: gemma.
+#   Shard SHA256s re-verified this run: eb5fd5e9... (shard 1), fdde0e5a... (shard 2),
+#   config.json 9059f680... — all match #17's record.
+#
+# Dataset: /ck/data/weedid-sft-train.parquet — 14,002 rows, sha256
+#   58aacc147ffb649b98215e50402f332d5120922c03712e06a6cea6132dcd365b,
+#   built this run from frozen train.parquet (922a24f4...): columns
+#   [image (HF Image, 256x256 RGB), conversation]; conversation =
+#   [{user: frozen PROMPT}, {assistant: species name}]; no system message
+#   (eval has none). images_field injects the image into the first user
+#   turn ahead of its text. Label counts verified vs the frozen manifest.
+#
+# Token lengths MEASURED this run (200-row sample, Gemma processor, image
+# injected as Halo does): min 317 / mean 317.9 / p95 320 / max 320.
+# max_length 512 leaves ~60% headroom; no truncation.
+# assistant_message_template "<start_of_turn>model\n" — proven by #17 and
+# confirmed against the shipped chat_template.json (add_generation_prompt
+# emits '<start_of_turn>model\n'). Do NOT set train_on_completions_only: false.
+# test_size 0.05 — Halo 1.3.0 rejects the staged 0.0 (proven by #17);
+#   5% of 14,002 = 700 diagnostic holdout rows, eval_strategy stays "no".
+model_name_or_path: /base
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+- /ck/data/weedid-sft-train.parquet
+conversation_field: conversation
+images_field: image
+test_size: 0.05
+
+# --- LoRA (frozen: r16 / alpha 32, MANIFEST-FROZEN.md) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+# Language-model-only target regex, proven by #17 on this checkpoint
+# (238 modules matched via named_modules(); vision tower frozen).
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training (#17 proven pattern, same box/base) ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+# --- Sequence Length & Packing ---
+max_length: 512
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/weedid-gemma-3-4b-seed617
+eval_strategy: no
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+assistant_message_template: "<start_of_turn>model\n"
+
+seed: 617
+save_strategy: epoch
