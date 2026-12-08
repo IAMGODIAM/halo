@@ -42,7 +42,7 @@ The tick-1 gap is unclosed — no eval episode teaches at t1 or t2; the earliest
   - `scripts/` — paired_eval.py, core_driver.py, eval_one.py, replay.py, verify_receipt.py, devils_advocate.py, memorization_probe.py (from box /home/ubuntu/stage5-eval/scripts/)
   - `eden_rl/` — the eval harness package (from box)
   - `configs/` — task-teaching-heldout-v1.yaml, splits-v1.yaml (from box)
-  - `data-gen/` — gen_completions.py, score_completions.py, score_completions_nl.py, inject_teach.py, build_cf.py, sim_nl.py, sim_continuation.py; prompts-all.jsonl (SHA ffdbf08c…), prompts-nl.jsonl (SHA 9d88ec83…); task-teaching-v2/light-v1/rest-v1.yaml; score-base/score-report.json, score-nl/score-report.json, inject-report.json, sim-nl.json
+  - `data-gen/` — gen_completions.py, score_completions.py, score_completions_nl.py, inject_teach.py, build_cf.py, sim_nl.py, sim_continuation.py; prompts-all.jsonl filed as prompts-all-part00..06.jsonl (240 lines each; concatenated SHA ffdbf08c…; part SHAs f5db2f7d…, cf077770…, ebf78cf6…, 46480dbc…, 6da8a197…, 4f5203d7…, 9d88ec83… — part06 is byte-identical to prompts-nl.jsonl), prompts-nl.jsonl (SHA 9d88ec83…); task-teaching-v2/light-v1/rest-v1.yaml; score-base/score-report.json, score-nl/score-report.json, inject-report.json, sim-nl.json
   - `results/` — summary-r3-seed617/618/619.json (measured summaries)
 
 ## HF publication (DONE — public, verified by public read-back 2026-12-08)

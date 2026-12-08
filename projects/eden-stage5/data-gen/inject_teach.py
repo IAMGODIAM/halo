@@ -25,6 +25,12 @@ Usage:
       --light-config .../task-teaching-light-v1.yaml \
       --rest-config .../task-teaching-rest-v1.yaml \
       --out completions-all-injected.jsonl --report inject-report.json
+
+NOTE (filing, 2026-12-08): prompts-all.jsonl (1,680 lines, 5,723,731 B,
+SHA256 ffdbf08c...) is filed as 7 parts, prompts-all-part00..06.jsonl
+(240 lines each), because the single file exceeds the GitHub MCP push
+size limit. Concatenate the parts in order to reconstruct it byte-for-byte:
+  cat prompts-all-part*.jsonl > prompts-all.jsonl
 """
 import argparse, collections, json, sys
 
