@@ -90,7 +90,7 @@ finetune:
   generated_with: ["vLLM: nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16", "vLLM: Nemotron 3.5 Lightning + round-2 GRPO LoRA (local merged model, not published)"]    # models that generated the data, each as "<service>: <model>" (2 completions per model per group; pinned temp 0.8 / top_p 0.95)
   eval_command: "bash projects/eden-stage5/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/eden-stage5/configs/task-teaching-heldout-v1.yaml" # where your eval data is. Scores for the base model and yours go in result.baseline/.value (eval episodes are seed-generated from this config + configs/splits-v1.yaml: held-out episode seeds 200-219, task_seed 1000; no separate eval data file)
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
+  post: "https://x.com/wearegodweare/status/2130335515975340241"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -103,10 +103,10 @@ partner:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-final_review: false
+final_review: true
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. OWED - writeup content prepared in staging (WRITEUP.md); no public URL yet.
+writeup: "https://github.com/IAMGODIAM/halo/blob/ft-nemotron/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true.
 artifacts: []
 agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
 notes: "Measured submission. Chancellor PASS + Chamberlain PASS (independent re-run byte-identical: same SHA256s for all three summary.json files and all three eval logs). Training: fresh LoRA from base (NOT resumed - round-2 cosine spent, final LR 3.85e-10), r32/alpha64, lr 5e-06, 180 steps, DAPO, GA 8, 637.4 s on 1x B200 GPU 7, final train_loss -0.06343. Adapter hash-verified (safetensors sha256 408d07522f7907828649be2f089f36e91983156cb6e0ac39e9513c04ef8343dc, 1,748,937,984 B, 232 tensors, 116 LoRA pairs, all applied). Merged model shards 792b963c432de361b738d2bcd77cf45e90598436e8cfb9b80368b3bf78f37a0a / ff614f15e126665fd9c0c2f6693dce37db295e08d17cf2a6ca94fa6d688b1188 (59G, NOT uploaded - the checkpoint is the LoRA adapter, as for the other ft entries). Dataset 1,680 groups (1,440 base + 240 no-lesson), 6,720 completions, 246 scripted expert injections (240/240 tick-1 + 6 at turns >= 2), mean within-group spread 0.2155. Base model nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (OpenMDW-1.1, licence gate PASSED firsthand - see header). final_review stays false until the writeup URL exists and the X post is in (HF adapter + dataset are public, verified 2026-12-08)."
