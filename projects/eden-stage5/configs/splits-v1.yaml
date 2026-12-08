@@ -1,0 +1,20 @@
+# splits-v1.yaml -- train/eval/held-out seed sets (eden-rl/splits/v1).
+# Disjoint by construction: train 0-39, eval 100-119, held-out 200-219
+# (held-out family runs its own config + task_seed base 1000).
+# A seed is (world_seed, episode_seed, task_seed); the paired law is
+# same seed, two policies. The held-out family's config is
+# configs/task-teaching-heldout-v1.yaml.
+splits_version: eden-rl/splits/v1
+train:
+  world_seed: 0
+  task_seed: 0
+  episode_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+eval:
+  world_seed: 0
+  task_seed: 0
+  episode_seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119]
+heldout_family:
+  config: configs/task-teaching-heldout-v1.yaml
+  world_seed: 0
+  task_seed: 1000
+  episode_seeds: [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219]

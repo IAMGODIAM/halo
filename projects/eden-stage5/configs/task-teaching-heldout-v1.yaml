@@ -1,0 +1,37 @@
+# task-teaching-heldout-v1.yaml -- the HELD-OUT task family for eden-rl
+# Stage 2. Same shape as the v1/v2 teaching arc (4-point rubric, one
+# act per turn, tick budget 12) with a different skill, different
+# rubric names and explanations, and a different seed base (task_seed
+# 1000, episode_seeds 200-219 in splits-v1.yaml). It tests whether the
+# harness and the policies generalize across task parameters -- it
+# does NOT test across a new rubric shape (v1 has one rubric shape;
+# that is a recorded limit, not a hidden one).
+#
+# Known seam, stated plainly: delta.GUIDE_LESSON is still garden
+# text -- the Guide's lesson after `learn` names the garden rubric
+# while this config's rubric is the water node. The policy reads the
+# rubric from the config, never from the lesson text, so the seam is
+# cosmetic: it changes no coverage, no objective, no grade. A future
+# stage may build the lesson from config.rubric; v1 does not need it.
+
+task_family: teaching
+skill: keeping-a-water-node
+max_turns: 12
+tick_budget: 12
+inadmissible_budget: 3
+completion_threshold: 0.75
+turn_economy: 0.01
+inadmissible_penalty: 0.05
+fee_per_act: 9.99
+lam: 0.5
+frozen_citizen_version: frozen-v1
+
+rubric:
+  - - name-the-spring
+    - "Speak the spring's name aloud, so the water knows which one you mean."
+  - - state-its-flow
+    - "Say what the water needs -- a clear channel, a steady fall, or rest -- in plain words."
+  - - tend-without-fouling
+    - "Tend with a steady hand; never muddy, dam, or crowd what is flowing."
+  - - record-the-flow
+    - "Write the flow in the log, so the next keeper finds the work."

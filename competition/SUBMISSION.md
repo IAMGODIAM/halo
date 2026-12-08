@@ -1,45 +1,40 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-nemotron
+- Model: nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16
+- Category (optimization tracks):
+- Reference row (optimization tracks):
+- Best-use tracks: none
+- Team lead: @IAmGodIAm
+- Branch of the public fork that holds the final code: ft-nemotron
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Round 3 of EDEN Stage 5 post-trains Nemotron 3.5 Lightning with a LoRA offline-GRPO recipe in Halo (r32/alpha64, lr 5e-06, 180 steps, DAPO) on a 1,680-group preference dataset scored by a frozen ChooseLoop grader. Round 2 had perfectly learned *what* to teach but never taught at tick 1; round 3 adds 240 no-lesson groups (teach without a lesson, in states more distinguishable from the tick-0 hinge than tick 1 is) and generalises the tick-1 expert injection to any turn ≥ 1 with zero teach completions. Training is fresh from base on 1 GPU; the tuned model is served as a merged full model because vLLM 0.32.0 cannot load this EP-expert LoRA adapter.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Mean paired objective delta on the frozen held-out teaching eval (N=20 episodes per seed, 3 seeds, --determinism): base 0.0, tuned 0.7833. Per seed — 617: base 0.0 / tuned 0.775; 618: base 0.0 / tuned 0.8125; 619: base 0.0 / tuned 0.7625. Completions of 20 per seed: base 0/0/0, tuned 17/18/17 (round 2 was 2/2/2). Determinism 120/120 identical, 0 mismatches. First-teach t3–t4 49/60, never 2/60 (round 2 never 45/60). Measured on 1x B200 per server (base GPU 0:8124, tuned GPU 7:8128), pinned sampling temp 0.8 / top_p 0.95, config hash b279dc86… frozen. The mean beats round 2's +0.1542 bar by 5.1×.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash projects/eden-stage5/run_eval.sh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Fetches the base and the adapter from Hugging Face, merges the adapter onto the base, serves both, and runs the frozen eval on seeds 617/618/619. Needs 2 GPUs on one node, ~15 minutes excluding the network-bound base (~62 GB) + adapter (~1.7 GB) downloads. Training: `bash projects/eden-stage5/run_train.sh` (180 steps, ~11 minutes on 1x B200).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- https://github.com/whitecircle/halo/tree/competition
+- Base model nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16, revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (OpenMDW License 1.1 — no commercial-use or redistribution restriction)
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The tick-1 gap is unclosed: no eval episode teaches at t1 or t2; the earliest first-teach is t3. The eval is a synthetic teaching-task harness (one rubric shape, held-out skill family), not blind or independently reviewed. The base model repo is gated on Hugging Face (anonymous resolve of the pinned revision returned 401 on 2026-12-08), so a token-less rerun cannot fetch the base without prior licence acceptance. vLLM 0.32.0 and stock PEFT 0.22.0 cannot load the adapter; the tuned model must be served merged. The 59G merged model is not published; only the 1.7G LoRA adapter is the submitted checkpoint.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @IAmGodIAm, 2026-12-08

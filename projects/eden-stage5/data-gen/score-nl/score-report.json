@@ -1,0 +1,81 @@
+{
+  "completions": 960,
+  "groups": 240,
+  "groups_all_equal": 99,
+  "groups_spread_ge_0.5": 136,
+  "groups_with_spread": 141,
+  "inadmissible_completions": 17,
+  "mean_within_group_spread": 0.49683333333333335,
+  "objective_0.0_frac": 0.23125,
+  "objective_1.0_frac": 0.3625,
+  "objective_mean": 0.6268229166666667,
+  "outcome": {
+    "completed": 606,
+    "truncated": 354
+  },
+  "per_skill": {
+    "garden": {
+      "groups": 80,
+      "spread": 44
+    },
+    "light": {
+      "groups": 80,
+      "spread": 48
+    },
+    "rest": {
+      "groups": 80,
+      "spread": 49
+    }
+  },
+  "per_turn_spread": {
+    "2": {
+      "groups": 60,
+      "spread": 58
+    },
+    "3": {
+      "groups": 60,
+      "spread": 28
+    },
+    "4": {
+      "groups": 60,
+      "spread": 30
+    },
+    "5": {
+      "groups": 60,
+      "spread": 25
+    }
+  },
+  "reward_histogram": {
+    "-0.12": 205,
+    "-0.17": 17,
+    "0.13": 23,
+    "0.38": 109,
+    "0.66": 73,
+    "0.67": 72,
+    "0.68": 69,
+    "0.69": 44,
+    "0.91": 98,
+    "0.92": 97,
+    "0.93": 100,
+    "0.94": 53
+  },
+  "spread_histogram": {
+    "0.0": 99,
+    "0.25": 3,
+    "0.3": 2,
+    "0.5": 21,
+    "0.55": 3,
+    "0.78": 5,
+    "0.79": 9,
+    "0.8": 12,
+    "0.81": 18,
+    "0.83": 3,
+    "0.86": 2,
+    "1.03": 12,
+    "1.04": 13,
+    "1.05": 9,
+    "1.06": 23,
+    "1.08": 1,
+    "1.11": 5
+  }
+}

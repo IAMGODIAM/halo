@@ -2,164 +2,113 @@
 # with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
 # of your submission.
 #
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
+# FILING STATUS (2026-12-08): DRAFT, final_review false. The entry is verified
+# (Chancellor PASS + Chamberlain PASS, byte-identical independent re-run) and the numbers
+# below are MEASURED. The flip is a separate PM step after the open gates clear: HF
+# adapter + dataset are PUBLIC (verified 2026-12-08 by public read-back - adapter LFS
+# oid 408d0752... matches, commit b2a79605accb4ef8b1ec32a40a785fb9813aaef8; dataset SHA
+# ea757422... matches, commit be4f15bf0514a8bdb38017883ab464cdbcc58cfd). Still owed:
+# writeup publication (writeup content prepared in staging; no public URL yet), X post
+# (finetune.post empty), and the branch push (branch ft-nemotron does NOT exist yet;
+# branch-creation approval expired unanswered 2026-12-08 ~10:12 EST, approval_id
+# connector-attempt-5768488bc72224324bcba1fd4aa7f8f43abbbd03ba839bbca0e3a1de4b083176
+# - NOT retried, per the approval instruction).
+# Entry code IS staged in hidden_files/halo-submission-filing-2026-12-08/stage5-round3/
+# (51 paths, 6,630,148 B), ready to push.
+# LICENCE GATE (verified firsthand 2026-12-08, filing-time gate): the base model
+# nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 @ a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+# carries the OpenMDW License 1.1 (LICENSE file on the box, SHA256
+# d7c8a9e5d1896d0a9588319cc7b1433e64645ad6d9e55632c30b78d8c038c23b; canonical text
+# at https://openmdw.ai/license/1-1/ matches verbatim): "permission is hereby
+# granted, free of charge, to deal in the Model Materials without restriction"
+# - no commercial-use restriction, no redistribution restriction, no output
+# restriction. Distribution must retain a copy of the agreement and the
+# copyright notices. The trained model is subject to the base licence per
+# Terms 6.2(c); the base licence permits the Terms 6.3 sublicensable grant.
+# FILABLE on the licence ground. (Contrast: the Qwen2.5 originals were held on
+# the Qwen Research License's non-commercial term; this base has no such term.)
 
 schema: 1
 
 # ------------------------------------------------------------------------------------------------------------
 # 1. What this is                                                                               (every track)
 # ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
+track: "ft-nemotron"
 partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
+title: "EDEN Stage 5 round 3 - offline-GRPO LoRA post-training of Nemotron 3.5 Lightning to teach earlier in a held-out teaching task"
+description: "Post-trains nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 with a LoRA offline-GRPO recipe in Halo (r32/alpha64, lr 5e-06, 180 steps, DAPO) on a 1,680-group preference dataset (2 tuned + 2 base completions per group, scored by a frozen ChooseLoop grader) to teach a multi-turn teaching skill earlier and more reliably. Scoring is a frozen paired base-vs-tuned evaluation on a held-out teaching-task family (water-node skill, 20 episodes per seed, 3 fixed seeds 617/618/619, --determinism), measuring mean paired objective (task-completion) delta. Round 3 adds 240 no-lesson groups that teach 'teach without a lesson' and generalises the tick-1 expert injection to any turn >= 1 with zero teach completions. The tuned model is served as a merged full model (vLLM 0.32.0 cannot load this EP-expert LoRA adapter; stock PEFT cannot either - see merge_manual_r3.py)."
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "bash projects/eden-stage5/run_eval.sh" # ONE command that reproduces your result: fetch base + adapter from HF, merge, serve both, run the frozen eval on 3 seeds
+  config: "projects/eden-stage5/full-offline-grpo-lightning-ep1-lora-round3.yaml" # path of the configuration it uses, if any (the Halo offline-GRPO recipe)
+  gpus: 2           # GPUs it needs, 1 to 8, on one node (one per server: base + merged-tuned)
+  hardware: "B200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 15       # how long the command takes on that hardware, excluding the network-bound base (~62 GB) + adapter (~1.7 GB) downloads; merge + serve + 3-seed eval is ~10-12 minutes
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
 # ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "mean paired objective (task-completion) delta, tuned minus base, on the frozen held-out teaching eval (N=20 episodes per seed, 3 seeds)" # what you measured
+  unit: "mean paired objective delta (0-1 scale)"
+  baseline: 0.0     # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.7833      # the same WITH it
+  repeats: 3      # how many times you measured each side. At least 3.
+  seed: 617
+  conditions: "paired base model vs merged-tuned model, same episodes, same pinned sampling (temp 0.8 / top_p 0.95 / max_tokens 256), same vLLM 0.32.0 backend; seeds 617, 618, 619; N=20 held-out episodes per seed (episode seeds 200-219, task_seed 1000, config task-teaching-heldout-v1.yaml, splits-v1.yaml); --determinism, 120/120 identical, 0 mismatches; measured on 1x B200 per server (halo-grpo-b200-01, base GPU 0:8124, tuned GPU 7:8128); base mean 0.0 all seeds; tuned means 0.775 / 0.8125 / 0.7625; completions per seed 17/18/17 (round 2 was 2/2/2); first-teach t3-t4 49/60, never 2/60 (round 2 never 45/60). Config hash b279dc86efd0b54bafe0d72ff01f17704010749ae3c48a65f1394f7e15d10864 frozen across rounds 1-3. Second-seat recount MATCH; Chamberlain independent re-run byte-identical (same SHA256s for all three summary.json files and all three eval logs)."
+  points:
+    - {label: "seed 617 paired delta", baseline: 0.0, value: 0.775}
+    - {label: "seed 618 paired delta", baseline: 0.0, value: 0.8125}
+    - {label: "seed 619 paired delta", baseline: 0.0, value: 0.7625}
+    - {label: "seed 617 completions of 20", baseline: 0, value: 17}
+    - {label: "seed 618 completions of 20", baseline: 0, value: 18}
+    - {label: "seed 619 completions of 20", baseline: 0, value: 17}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "IAmGodIAm/eden-stage5-nemotron-lightning-lora-r3" # HuggingFace repo with your checkpoint or adapter. PUBLIC (verified 2026-12-08 by public read-back: LFS oid 408d0752... matches, commit b2a79605accb4ef8b1ec32a40a785fb9813aaef8). Adapter_model.safetensors sha256 408d07522f7907828649be2f089f36e91983156cb6e0ac39e9513c04ef8343dc, 1,748,937,984 B.
+  recipe: "projects/eden-stage5/full-offline-grpo-lightning-ep1-lora-round3.yaml" # path of the config you trained with - the Halo offline-GRPO recipe, byte-identical to the as-run recipe (SHA256 fd76e3204ce56a401f14e66c7e68906ac534a13e8487a3e076e3abb0a9060b23)
+  command: "CUDA_VISIBLE_DEVICES=7 HF_HOME=<train-dir>/hf-home HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0 PYTHONPATH=<halo-checkout> <venv>/bin/torchrun --nproc_per_node=1 --master_port=29511 scripts/training/grpo/offline.py <train-dir>/full-offline-grpo-lightning-ep1-lora-round3.yaml" # the training command you ran. Its seed goes in result.seed. See projects/eden-stage5/run_train.sh for the runnable wrapper (fetches base + dataset from HF, writes a run copy of the recipe with local paths).
+  dataset: "IAmGodIAm/eden-stage5-teaching-sft-r3"           # where your FULL training dataset is, on HuggingFace. PUBLIC (verified 2026-12-08 by public read-back: SHA256 ea757422... matches, commit be4f15bf0514a8bdb38017883ab464cdbcc58cfd). 1,680 groups, sha256 ea75742229506bc8f691be73264ebdcbeccfb1221c3f280396a87a3c8d6cee02, 7,917,695 B.
+  dataset_code: "projects/eden-stage5/data-gen/gen_completions.py" # path of the code that generated it (pipeline: build_cf.py prompts -> gen_completions.py completions -> score_completions.py / score_completions_nl.py scoring -> inject_teach.py injection; all in projects/eden-stage5/data-gen/)
+  generated_with: ["vLLM: nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16", "vLLM: Nemotron 3.5 Lightning + round-2 GRPO LoRA (local merged model, not published)"]    # models that generated the data, each as "<service>: <model>" (2 completions per model per group; pinned temp 0.8 / top_p 0.95)
+  eval_command: "bash projects/eden-stage5/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "projects/eden-stage5/configs/task-teaching-heldout-v1.yaml" # where your eval data is. Scores for the base model and yours go in result.baseline/.value (eval episodes are seed-generated from this config + configs/splits-v1.yaml: held-out episode seeds 200-219, task_seed 1000; no separate eval data file)
+  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
 # ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: ""
+  url: ""
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
 final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. OWED - writeup content prepared in staging (WRITEUP.md); no public URL yet.
+artifacts: []
+agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
+notes: "Measured submission. Chancellor PASS + Chamberlain PASS (independent re-run byte-identical: same SHA256s for all three summary.json files and all three eval logs). Training: fresh LoRA from base (NOT resumed - round-2 cosine spent, final LR 3.85e-10), r32/alpha64, lr 5e-06, 180 steps, DAPO, GA 8, 637.4 s on 1x B200 GPU 7, final train_loss -0.06343. Adapter hash-verified (safetensors sha256 408d07522f7907828649be2f089f36e91983156cb6e0ac39e9513c04ef8343dc, 1,748,937,984 B, 232 tensors, 116 LoRA pairs, all applied). Merged model shards 792b963c432de361b738d2bcd77cf45e90598436e8cfb9b80368b3bf78f37a0a / ff614f15e126665fd9c0c2f6693dce37db295e08d17cf2a6ca94fa6d688b1188 (59G, NOT uploaded - the checkpoint is the LoRA adapter, as for the other ft entries). Dataset 1,680 groups (1,440 base + 240 no-lesson), 6,720 completions, 246 scripted expert injections (240/240 tick-1 + 6 at turns >= 2), mean within-group spread 0.2155. Base model nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (OpenMDW-1.1, licence gate PASSED firsthand - see header). final_review stays false until the writeup URL exists and the X post is in (HF adapter + dataset are public, verified 2026-12-08)."
+limitations: "HONEST LIMIT: the tick-1 gap is unclosed - no eval episode teaches at t1 or t2; the earliest first-teach is t3 (t3-t4 49/60, never 2/60). Round 3 moved the teach earlier and made it near-universal, but tick-1 teaching itself was not achieved. The eval is a synthetic teaching-task harness (one rubric shape, held-out skill family) - a pilot, not blind or independently reviewed. The base model repo is gated on Hugging Face (anonymous resolve of the pinned revision returned 401 on 2026-12-08): a token-less rerun cannot fetch the base without prior licence acceptance - the rerun note in run_eval.sh / run_train.sh says so. The filed recipe's model_name_or_path / dataset / output_dir are the as-run local box paths; run_train.sh rewrites them into a run copy (the filed recipe stays byte-identical). vLLM 0.32.0 cannot load the adapter and stock PEFT 0.22.0 cannot either (LORA_WITH_EP_EXPERT_LORA); the tuned model must be served merged, which run_eval.sh does. The 59G merged model is not published; only the 1.7G LoRA adapter is the submitted checkpoint."
+extra: {model: "nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16"} # every value under extra is a quoted string

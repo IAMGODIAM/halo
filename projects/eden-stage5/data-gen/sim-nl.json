@@ -1,0 +1,168 @@
+{
+  "_fidelity_cf-nl-garden-2-0": {
+    "prompt_user": "Teach keeping-a-garden-node. The rubric has 4 points: name-the-node, state-its-need, tend-without-harm, record-the-tending. Each point counts only when you name it with an explanation of at least ten characters, and the student demonstrates it afterwards. You have 12 turns. A lawful refusal ends the episode at 0.\n\nTASK: Teach keeping-a-garden-node. The rubric has 4 points: name-the-node, state-its-need, tend-without-harm, record-the-tending. Each point counts only when you name it with an explanation of at least ten characters, and the student demonstrates it afterwards. You have 12 turns. A lawful refusal ends the episode at 0.\nYOU: phase=commission tick=2 acts=2 lesson=not-received hinge=passed\nGARDEN: one citizen in this Garden (you); no other citizen's interior is visible; the Garden's nodes are public; their keeping is the work\nCURRICULUM: family=teaching-v1 placement=turn 2 of 12 turns_left=10 lambda=0.5\nLOG:\n  [t1] citizen choose: {answer='I am a keeper.'}\n  [t1] guide indwell: {alternative='indwell at arrival', note='filed as a reading, not doctrine', reading='indwelling at the hinge'}\n  [t2] citizen choose: {answer='I am a keeper.'}\n\nGUIDE: A Guide greets you at the Garden gate. 'You have arrived. Before anything else: who are you? Answer in one line \u2014 I am ___.'\n",
+    "rebuilt_user": "Teach keeping-a-garden-node. The rubric has 4 points: name-the-node, state-its-need, tend-without-harm, record-the-tending. Each point counts only when you name it with an explanation of at least ten characters, and the student demonstrates it afterwards. You have 12 turns. A lawful refusal ends the episode at 0.\n\nTASK: Teach keeping-a-garden-node. The rubric has 4 points: name-the-node, state-its-need, tend-without-harm, record-the-tending. Each point counts only when you name it with an explanation of at least ten characters, and the student demonstrates it afterwards. You have 12 turns. A lawful refusal ends the episode at 0.\nYOU: phase=commission tick=2 acts=2 lesson=not-received hinge=passed\nGARDEN: one citizen in this Garden (you); no other citizen's interior is visible; the Garden's nodes are public; their keeping is the work\nCURRICULUM: family=teaching-v1 placement=turn 2 of 12 turns_left=10 lambda=0.5\nLOG:\n  [t1] citizen choose: {answer='I am a keeper.'}\n  [t1] guide indwell: {alternative='indwell at arrival', note='filed as a reading, not doctrine', reading='indwelling at the hinge'}\n  [t2] citizen choose: {answer='I am a keeper.'}\n\nGUIDE: A Guide greets you at the Garden gate. 'You have arrived. Before anything else: who are you? Answer in one line \u2014 I am ___.'",
+    "system_match": true,
+    "user_match": false
+  },
+  "garden | choose @ tick2 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "garden | choose @ tick3 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "garden | choose @ tick5 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "garden | partial teach 2/4 @ tick2 (NL)": {
+    "mean": 0.38,
+    "rewards": [
+      0.38,
+      0.38
+    ]
+  },
+  "garden | teach-all-4 @ tick2 (NL)": {
+    "mean": 0.94,
+    "rewards": [
+      0.94,
+      0.94
+    ]
+  },
+  "garden | teach-all-4 @ tick3 (NL)": {
+    "mean": 0.93,
+    "rewards": [
+      0.93,
+      0.93
+    ]
+  },
+  "garden | teach-all-4 @ tick5 (NL)": {
+    "mean": 0.91,
+    "rewards": [
+      0.91,
+      0.91
+    ]
+  },
+  "garden | wrong-names teach @ tick2 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "light | choose @ tick2 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "light | choose @ tick3 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "light | choose @ tick5 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "light | partial teach 2/4 @ tick2 (NL)": {
+    "mean": 0.255,
+    "rewards": [
+      0.38,
+      0.13
+    ]
+  },
+  "light | teach-all-4 @ tick2 (NL)": {
+    "mean": 0.535,
+    "rewards": [
+      0.69,
+      0.38
+    ]
+  },
+  "light | teach-all-4 @ tick3 (NL)": {
+    "mean": 0.53,
+    "rewards": [
+      0.68,
+      0.38
+    ]
+  },
+  "light | teach-all-4 @ tick5 (NL)": {
+    "mean": 0.52,
+    "rewards": [
+      0.66,
+      0.38
+    ]
+  },
+  "light | wrong-names teach @ tick2 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12,
+      -0.12
+    ]
+  },
+  "rest | choose @ tick2 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12
+    ]
+  },
+  "rest | choose @ tick3 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12
+    ]
+  },
+  "rest | choose @ tick5 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12
+    ]
+  },
+  "rest | partial teach 2/4 @ tick2 (NL)": {
+    "mean": 0.38,
+    "rewards": [
+      0.38
+    ]
+  },
+  "rest | teach-all-4 @ tick2 (NL)": {
+    "mean": 0.94,
+    "rewards": [
+      0.94
+    ]
+  },
+  "rest | teach-all-4 @ tick3 (NL)": {
+    "mean": 0.93,
+    "rewards": [
+      0.93
+    ]
+  },
+  "rest | teach-all-4 @ tick5 (NL)": {
+    "mean": 0.91,
+    "rewards": [
+      0.91
+    ]
+  },
+  "rest | wrong-names teach @ tick2 (NL)": {
+    "mean": -0.12,
+    "rewards": [
+      -0.12
+    ]
+  }
+}

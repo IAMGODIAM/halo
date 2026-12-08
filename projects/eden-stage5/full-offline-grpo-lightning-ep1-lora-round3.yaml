@@ -1,0 +1,83 @@
+# Stage 5 full run — adapted from the shipped recipe
+# examples/grpo/offline/nemotron_h/offline-grpo-nemotron-3.5-lightning-gsm8k-ep8.yaml
+# ADAPTATIONS (recorded here):
+#  - expert_parallel_size 8 -> 1 (single GPU)
+#  - use_peft false -> true, LoRA r32 / alpha 64 / targets from the shipped LoRA SFT recipe
+#    examples/sft/nemotron_h/nemotron-3.5-lightning-ep8-lora.yaml (q/k/v/o_proj, in/out_proj, up/down_proj)
+#  - max_steps 180 (re-run of the original 180-step run; 180/684 = 0.26 epoch under trainer counting)
+#  - report_to wandb -> none (no wandb login on this box); eval_strategy steps -> no (no eval)
+#  - num_eval_examples dropped (eval off)
+#  - model_name_or_path -> local durable path (Nemotron weights re-downloaded to /home/ubuntu/stage5-weights/;
+#    /home/ubuntu/bidwhist-prep/base is MuseGlimmer, NOT Nemotron — verified from config.json)
+#  - dataset + output_dir under /home/ubuntu/stage5-train (durable, NEVER /tmp)
+# Everything else is the shipped offline-GRPO recipe verbatim.
+
+# --- Model ---
+model_name_or_path: /home/ubuntu/stage5-weights/nemotron-3.5-lightning
+attn_implementation: sdpa
+moe_balancing: none
+
+# --- Parallelism (EP=1: all 128 routed experts on the one rank) ---
+expert_parallel_size: 1
+
+# --- Dataset ---
+dataset:
+- /home/ubuntu/stage5-train/dataset-round3.jsonl
+test_size: 0.05
+
+# --- Offline GRPO Hyperparameters ---
+loss_type: dapo
+initial_min_log_prob: -0.5
+use_chunked_grpo_logprobs: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 1.0
+max_steps: 180
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 5.0e-06
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 1
+
+# --- Sequence Lengths ---
+max_prompt_length: 512
+max_completion_length: 6144
+
+# --- Output ---
+output_dir: /home/ubuntu/stage5-train/checkpoints-round3
+save_steps: 1000
+eval_strategy: no
+save_total_limit: 1
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true
+
+# --- PEFT (LoRA, from the shipped LoRA SFT recipe) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+- up_proj
+- down_proj
+
+# --- Tokens ---
+pad_token: <unk>

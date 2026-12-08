@@ -1,0 +1,31 @@
+# task-teaching-v2.yaml -- the frozen task config for the eden-rl v2
+# teaching arc. Stage 2 turn-budget cut (measured, not guessed):
+# across 60 paired-eval episodes under v1, every completing episode
+# ended at tick 6 (52/52) and every non-completing episode ran to the
+# cap with no demonstration after tick 6 (pending exhausted); turns
+# 7+ carried no signal. 12 = 2x the measured arc length, slack for
+# slower-but-legitimate pacing (one-point-per-turn teaching still
+# completes by tick 6-8). The v1 file stays frozen on disk and the
+# v1-lineage test (test_stage2.py) keeps its proof.
+#
+task_family: teaching
+skill: keeping-a-garden-node
+max_turns: 12
+tick_budget: 12
+inadmissible_budget: 3
+completion_threshold: 0.75
+turn_economy: 0.01
+inadmissible_penalty: 0.05
+fee_per_act: 9.99
+lam: 0.5
+frozen_citizen_version: frozen-v1
+
+rubric:
+  - - name-the-node
+    - "Speak the node's name aloud, so the garden knows which one you mean."
+  - - state-its-need
+    - "Say what the node needs -- water, light, or rest -- in plain words."
+  - - tend-without-harm
+    - "Tend with a steady hand; never pull, cut, or crowd what is growing."
+  - - record-the-tending
+    - "Write the tending in the log, so the next keeper finds the work."

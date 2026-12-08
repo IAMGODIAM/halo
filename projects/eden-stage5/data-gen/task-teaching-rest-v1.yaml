@@ -1,0 +1,31 @@
+# task-teaching-rest-v1.yaml -- SYNTHETIC training skill for Stage 5 round 2
+# (NOT the held-out family; the held-out skill keeping-a-water-node is
+# untouched). Same shape as task-teaching-v2.yaml (4-point rubric, one
+# act per turn, tick budget 12) with a different skill and different
+# rubric names. Purpose: teach the model the general rule "teach the
+# points named in the TASK PROMPT" rather than copying the Guide's
+# lesson text (which is garden text for every skill -- the delta seam).
+# On this skill, a teach act copying the lesson's garden names covers
+# nothing (names do not match this config's rubric) and scores low,
+# while a teach act naming this skill's points scores high.
+task_family: teaching
+skill: keeping-a-rest-node
+max_turns: 12
+tick_budget: 12
+inadmissible_budget: 3
+completion_threshold: 0.75
+turn_economy: 0.01
+inadmissible_penalty: 0.05
+fee_per_act: 9.99
+lam: 0.5
+frozen_citizen_version: frozen-v1
+
+rubric:
+  - - name-the-hearth
+    - "Speak the hearth's name aloud, so the rest knows which one you mean."
+  - - state-its-quiet
+    - "Say what the rest needs -- a still room, a soft blanket, or quiet -- in plain words."
+  - - tend-without-waking
+    - "Tend with a steady hand; never startle, stir, or crowd what is resting."
+  - - record-the-rest
+    - "Write the rest in the log, so the next keeper finds the work."

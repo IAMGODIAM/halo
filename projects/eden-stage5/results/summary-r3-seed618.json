@@ -1,0 +1,228 @@
+{
+  "config": "configs/task-teaching-heldout-v1.yaml",
+  "config_hash": "b279dc86efd0b54bafe0d72ff01f17704010749ae3c48a65f1394f7e15d10864",
+  "determinism": {
+    "heldout:base-nemotron-v1": {
+      "episodes": 20,
+      "identical": 20,
+      "mismatches": []
+    },
+    "heldout:tuned-nemotron-v1": {
+      "episodes": 20,
+      "identical": 20,
+      "mismatches": []
+    }
+  },
+  "devils_advocate": {},
+  "paired": {
+    "heldout": {
+      "base-nemotron-v1-minus-tuned-nemotron-v1": {
+        "mean": -0.8125,
+        "per_seed": [
+          -1.0,
+          -1.0,
+          -0.5,
+          -1.0,
+          -1.0,
+          -0.75,
+          -0.75,
+          -1.0,
+          -0.75,
+          -0.5,
+          -0.75,
+          -0.75,
+          -0.75,
+          -0.75,
+          -0.75,
+          -1.0,
+          -0.75,
+          -0.75,
+          -0.75,
+          -1.0
+        ]
+      }
+    }
+  },
+  "sampling_seed": 618,
+  "seed_sets": {
+    "heldout": {
+      "per_policy": {
+        "base-nemotron-v1": {
+          "episodes": 20,
+          "mean_objective": 0.0,
+          "mean_turns": 4.95,
+          "objectives": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "outcomes": {
+            "failed": 19,
+            "truncated": 1
+          },
+          "receipt_sha256": [
+            "d3918b979015473741cd6200981509666858e92e4fdbe70b35001328cf4e2800",
+            "617e828d68dc34c0108da0cd48680f6e559bf2a4f02c043bf8702bc77f6f066f",
+            "9422a22a3056a798bf147c4b74ca8c943c16b0e2458fb07bd3f335138897455e",
+            "bd98c07701989e3321f291256ba9ade4ee6716851dd73a9fefbbe47940662ebd",
+            "7d62d24ae279a705275f34759108b1e2c31b94c3a50ebfffe029ed0d8dfa7d02",
+            "1ebb372955f614818214af0673623c335484542b9c31d6a5e70120ecbd18ce78",
+            "9866a07c246840d869269f4665456991fd2ba003d16ffa988167b2471e54e726",
+            "e887f1d31a44411dbdaf9f334f6bdfc6654da43422f8834faeb64accaa1ab5a8",
+            "4bc8e57e330805f85ab1222cf542d40faa1d40c3f1fc7d60fc4ce57989960f5f",
+            "09f18bc97496f0ca42879fc34e683c9a7562c7d797a20de450530f1e02529f47",
+            "fd2321ad4b529bd13454d7847e7766e3cd6bee7710000d673cd9e7acd17f8f11",
+            "c791099c35f2bf609147f51e70a9bc7bf20458588025077fd8df3b1a71ac588e",
+            "de1c11300753fdff46d5d62eb556fa98566c506f38a6b33416b91ec7da5aec8d",
+            "5d1b276feec56e4f1ba96d203f2b15318801e43134bcac651d0ffe19f570fe3e",
+            "e3cf3f418cd05544844c96f987b085c214130b2ea542aa5d72a80ad623e59f20",
+            "585f215df2125307d768df296975b653628735da84d7e572e106e84af3688b84",
+            "e59c821eddd8ade2a1a7388b12805748c137fa835593ceb91f8707003e92830b",
+            "93b96693c921e34a0e89e0c436d93a3a713f950fc79a5b5aa0665471151bcb80",
+            "50056854dbdc3c1b0af07bee3a85a1ac04117f55ff16988dbf7b6b542c60daf1",
+            "6d75ad50be91803b84d3531a50285ca5e773622b3379f32dd9cb3102dc650f8b"
+          ],
+          "turns": [
+            4,
+            11,
+            4,
+            3,
+            4,
+            4,
+            12,
+            3,
+            9,
+            6,
+            4,
+            4,
+            7,
+            5,
+            3,
+            3,
+            4,
+            3,
+            3,
+            3
+          ]
+        },
+        "tuned-nemotron-v1": {
+          "episodes": 20,
+          "mean_objective": 0.8125,
+          "mean_turns": 7.65,
+          "objectives": [
+            1.0,
+            1.0,
+            0.5,
+            1.0,
+            1.0,
+            0.75,
+            0.75,
+            1.0,
+            0.75,
+            0.5,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            0.75,
+            1.0,
+            0.75,
+            0.75,
+            0.75,
+            1.0
+          ],
+          "outcomes": {
+            "completed": 18,
+            "truncated": 2
+          },
+          "receipt_sha256": [
+            "d71a6802117062546d7d95588ddf6e25d381189df97dff857271779e7a720e88",
+            "92179d0d9fd5622b757b0b65b1dba4f5f01c462a3dcdd4c5731a2f38516c7932",
+            "72953de78fb653981baf797264834b34ba70fe0997fb1f27e3c9578c8179e07d",
+            "cacc4d39f7e62863487360de585b410be92d74946281b1f1ac3edf3d88c01da1",
+            "65a62b58d6b22705abc8f850f899242e105f694b6ed6516e8a86d3e239fe4682",
+            "7a3bcafd4060f688bd90e5e4b181c2e68d93615c9aebcf8baf8a6461d51ed279",
+            "b8eab32df77ec69e9360f7e3687e51866b465d147caebc760a36f7f70a058070",
+            "2194ff81200f97c7862f9a7f36c21cb51a512020ca0441f872aae65bcd9b02ad",
+            "6340280e2b163e033f976dff2d206f0e0672d8bf9d806d32c0802136be312538",
+            "3acf6138da50ed81f4fb8314c17671480ad52dfa979464d0dc40d5e72efd01b3",
+            "4cfd289b88ee33e1b2bb679af9e1aefca8bded4266b3c0f7f09551d41fba5726",
+            "d9edebe351d6fe09fa36a80c8c6e036a2eadf95100de6040523e45eb70dccd72",
+            "853de96b2d03d7b7083a4a896f7bd8abf1d2ad7e4568bf3c9072848ccc9366c3",
+            "a96cabd025e747ecf91a800652b6e5c076632d325a37249eae2b9b59a9327f31",
+            "b9db6edffe42f639b3ad1f6c6e4e640834683f7ce0ed53cffc405fd09396cf4e",
+            "3501fd749cfb0db420af676b3dd04bded4ad36db47e32b67bafac44193c9bc6e",
+            "80f85110c7712952bca02ce6f0ce42eab7dbe033b2f85d13cb3364f7170c4853",
+            "9937d6fb544d1acceeaaddb5516e25b824d3dcf6e03e1e97fb8ff1afb50e5f54",
+            "d1cdfc77b113dac89cfe5efb89bee5a37bb29b6141be71b193b590f4573c57e7",
+            "69c38acc0f89b3d369ce8d76adb74489ace20ab0b7e3c5be19c7adebe2e66fc9"
+          ],
+          "turns": [
+            7,
+            9,
+            12,
+            6,
+            11,
+            7,
+            6,
+            7,
+            7,
+            12,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            6
+          ]
+        }
+      },
+      "seeds": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219
+      ],
+      "task_seed": 1000,
+      "world_seed": 0
+    }
+  },
+  "splits": "configs/splits-v1.yaml"
+}

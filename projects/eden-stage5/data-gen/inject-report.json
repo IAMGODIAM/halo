@@ -1,0 +1,20 @@
+{
+  "injected": 246,
+  "injected_by_skill": {
+    "garden": 82,
+    "light": 81,
+    "rest": 83
+  },
+  "injected_by_turn": {
+    "1": 240,
+    "2": 3,
+    "4": 2,
+    "5": 1
+  },
+  "nl_groups": 240,
+  "nl_injected": 3,
+  "tick1_groups": 240,
+  "tick1_no_teach_before": 240,
+  "total_groups": 1680,
+  "turn_ge1_no_teach_before": 246
+}
