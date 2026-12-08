@@ -1,0 +1,77 @@
+# ft-mistral — Chancellor judge recipe, Ministral 3 8B, LoRA SFT.
+# Ported from the frozen ft-meta recipe (IAMGODIAM/halo-private
+# projects/chancellor/glimmer-sft.yaml, blob SHA
+# cbddba993d38bef6f862afa8aee67ca39986be2a) and the shipped Halo example
+# examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml.
+#
+# STAGED ONLY — NOT RUN. The SFT run and the paired eval wait on the
+# framework fetch (container image public.ecr.aws/whitecircle/halo:1.3.0 first).
+# Kill gate: Dec 9 EOD. Frozen metric: 15-case Chancellor bench exact-match,
+# base vs tuned, 3 seeds, paired, N=15 x 3 seeds — both NOT MEASURED.
+#
+# ELITE: every value below is labelled where it came from. Ported values match
+# the ft-meta recipe exactly unless noted DESIGN.
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+# model_revision: NOT PINNED — pin from the fetched checkpoint at build start
+# and record it in MANIFEST.md. Do not guess a revision.
+use_liger_kernel: false               # shipped ministral3 configs run with Liger off
+
+# --- Dataset ---
+dataset:
+- /ck/ft-mistral/train.jsonl  # PATH ADAPTATION 2026-12-07: dataset staged into the lane volume (see FINDINGS); values unchanged          # fetched at build start by fetch_data.sh (600 rows, seed 617)
+conversation_field: prompt
+test_size: 0.05                       # ported from glimmer-sft.yaml (600 rows -> 30 held out)
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64                            # ported from glimmer-sft.yaml
+lora_alpha: 128                       # ported from glimmer-sft.yaml
+# Ministral LoRA regex (agent-docs/models/ministral3.md, verified firsthand):
+# language-model layers only. The vision tower loads but takes no grads on
+# text rows (grad is None); do NOT set text_only_model: true — it is refused
+# for mistral3.
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8       # 2 x 8 = 16 effective batch, ported from glimmer-sft.yaml
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3                      # DESIGN — mirrors glimmer-sft.yaml exactly;
+                                      # confirm against the ft-meta recipe at build start
+
+# --- Sequence Length & Packing ---
+max_length: 1024                      # ported from glimmer-sft.yaml
+packing: false                        # ministral3.md: packing false as measured
+
+# --- Output ---
+output_dir: checkpoints/ft-mistral-ministral3-8b-chancellor
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# The hub template adds a date-stating default system prompt to every
+# conversation that has none. Training rows carry no system message
+# (dataset.py emits {prompt: [user, assistant]} only), so training renders
+# carry the train-day date. The EVAL harness pins an explicit system prompt
+# in code (infer_ministral.py, PINNED_SYSTEM_PROMPT) so base-vs-tuned renders
+# are identical on any day. Do NOT force a custom template here.
+# Completion marker [/INST]; the assistant span ends at </s>.
+assistant_message_template: "[/INST]"
+
+seed: 617
+save_strategy: epoch
