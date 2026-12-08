@@ -2,164 +2,94 @@
 # with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
 # of your submission.
 #
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
+# FILING STATUS (2026-12-08, recon #13 packaging lane): DRAFT, final_review false. The entry is verified
+# (second-seat recount MATCH + Chancellor-function verification PASS + Chamberlain PASS — the independent
+# re-run reproduced the lane's predictions AND scores byte-identically on all four arms). Do NOT flip
+# final_review for this entry in this run. Open gates before any flip: HF adapter + dataset publication
+# (neither exists yet), writeup publication (writeup content in-branch at competition/WRITEUP.md; no public
+# URL yet), X post (finetune.post empty), entry code in-branch (projects/recon13-structured-output/ files
+# are named here but not yet pushed), and the Chancellor audit-log receipt append (bookkeeping, owed —
+# the packaging lane's file scope did not include the driver/audit log; see packaging findings).
+# Branch: ft-gemma-13 (NEW — do NOT push to ft-gemma, which holds recon #17).
 
 schema: 1
 
 # ------------------------------------------------------------------------------------------------------------
 # 1. What this is                                                                               (every track)
 # ------------------------------------------------------------------------------------------------------------
-
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
-
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
+track: "ft-gemma"
 partner_tracks: []
-
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
-
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
-
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
+title: "Structured-Output Reliability - LoRA post-training of Gemma-3-4b-it to emit exact JSON"
+description: "Post-trains google/gemma-3-4b-it with a LoRA SFT recipe in Halo to emit exact, schema-valid JSON: given a task and an input text, it returns one JSON object with exact-match field values (classify label, extracted entities, or a tool call with arguments). Training data is synthetic and template-generated (4,500 train rows); scoring is a paired base-vs-adapter evaluation on a frozen sealed 500-row eval across three fixed seeds, measuring fully-correct rate (valid JSON AND exact-match field values, no partial credit, no LLM judge) and parse-valid rate. The base model scores 27.73% fully-correct; the adapter scores 98.20%."
+base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash projects/recon13-structured-output/run_eval.sh" # ONE command that reproduces your result
+  config: "projects/recon13-structured-output/train_trl.py" # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "B200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 70       # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
 # ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "fully-correct rate (valid JSON AND exact-match field values)" # what you measured
+  unit: "fraction of 500"
+  baseline: 0.2773     # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.982      # the same WITH it
+  repeats: 3      # how many times you measured each side. At least 3.
+  seed: 617
+  conditions: "paired base model vs LoRA adapter, same prompts, decoding and backend; seeds 617, 618, 619; N=500 per seed; eval data projects/recon13-structured-output/data/eval.jsonl (500 rows, classify 200 / entities 150 / toolcall 150, sha256 86c44de6ce89847684e339c6d7a532898fbc4157e6cfc19db3967b16ae2f9c47); temperature 0.2, max 256 new tokens, transformers backend (vLLM not installed in the Halo 1.3.0 container); measured on 1x B200 (halo-grpo-b200-02, GPU 6); base fully-correct 27.73% (416/1500), parse-valid 75.87%; tuned fully-correct 98.20% (1473/1500), parse-valid 100.00%; per-seed base 27.20% / 27.60% / 28.40%, tuned 98.20% (491/500) on EVERY seed; tuned predictions byte-identical across all three seeds (sha256 ce2065a1b844d6e90a3f5ec7023051d848397f20aac8463d38ac6248b97c0303). Per-task tuned: classify 96.00% (576/600), entities 100.00% (450/450), toolcall 99.33% (447/450). Per-task base: classify 0.50% (1/600), entities 26.89% (121/450), toolcall 64.89% (292/450). Delta (mean): fully-correct +70.47 pp, parse-valid +24.13 pp. Frozen bar: delta >= +20 pp (70.47 pp, +50.47 pp margin) AND tuned parse-valid >= 95% (100.00%, +5.00 pp margin). Second-seat recount MATCH (independent tally from the raw score JSONs + parse-validity re-derived from the raw predictions on all 3,000 rows). Chamberlain independent re-run PASS (2026-12-08 09:35-10:05 UTC, box 2 GPUs 0 + 6): re-generated tuned predictions byte-identical to the lane's on all three seeds (SHA256 ce2065a1...) and base seed 617 byte-identical (SHA256 fb6f7916...); Chamberlain scores byte-identical to the lane's scores on all four arms and the tuned aggregate identical (SHA256 9153519b...)."
+  points:
+    - {label: "seed 617 fully-correct", baseline: 0.272, value: 0.982}
+    - {label: "seed 618 fully-correct", baseline: 0.276, value: 0.982}
+    - {label: "seed 619 fully-correct", baseline: 0.284, value: 0.982}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "IAmGodIAm/recon13-structured-output-gemma-3-4b" # HuggingFace repo with your checkpoint or adapter. NOT YET PUBLISHED - adapter upload owed (HF write scope NOT VERIFIED; no write attempted). Make it public for your final submission.
+  recipe: "projects/recon13-structured-output/train_trl.py" # path of the Halo config you trained with
+  command: "bash projects/recon13-structured-output/train_run2.sh" # the training command you ran. Its seed goes in result.seed. (SFTTrainer API via train_trl.py; the `trl sft` CLI cannot load a local .jsonl path in TRL 1.14.2, so the identical frozen config ran through the API. LoRA r16/a32, dropout 0.05, lr 2e-4 cosine, warmup 17 steps, 2 epochs, per-device batch 8, grad-accum 2, bf16, max_len 1024, seed 617.)
+  dataset: "IAmGodIAm/recon13-structured-output-sft"           # where your FULL training dataset is, on HuggingFace. NOT YET PUBLISHED - dataset upload owed (train 4,500 rows, sha256 14639c3a8f4b49606ac77d75b08396ad886a368a441bbad2959030cb053760f3, local only).
+  dataset_code: "projects/recon13-structured-output/generate_dataset.py" # path of the code that generated it (stdlib, deterministic; re-running reproduces byte-identical files)
+  generated_with: []    # models that generated the data, each as "<service>: <model>" (template-generated; no model generated the data)
+  eval_command: "bash projects/recon13-structured-output/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "projects/recon13-structured-output/data/eval.jsonl" # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
 # ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: ""
+  url: ""
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
 final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. OWED - writeup content in-branch at competition/WRITEUP.md; no public URL yet.
+artifacts: []
+agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
+notes: "Measured submission. Second-seat recount MATCH + Chancellor-function verification PASS + Chamberlain PASS (all three sign-offs in hand; Chamberlain lane completed 2026-12-08 10:05 UTC, re-generated predictions AND scores byte-identical to the lane's on all four arms — see packaging findings, hidden_files/halo-recon13-packaging-2026-12-08.md). Adapter hash-verified (safetensors sha256 49c5ade4fee3d831113d40695d08574e673d6b435bc3f4e141ef8f418b724aa2, 119,280,712 B, 476/476 tensors non-zero, 29,802,496 params; recomputed independently by the second-seat recount on the workspace copy). Training: 564/564 steps, 384.19 s, train_loss 0.1524, mean_token_accuracy 0.9657. Do NOT flip final_review in this run - the PM flips only after filing gates clear."
+limitations: "CAVEATS, STATED PLAINLY (neither changes the verdict): (1) TUNED PREDICTIONS ARE BYTE-IDENTICAL ACROSS SEEDS - the same 491/500 on every seed, the same 9 misses (8 classify + 1 toolcall). At temperature 0.2 the tuned model is deterministic on this eval set, so the three seeds do not measure sampling variance; the per-seed agreement is a determinism observation, not three independent draws. (2) THE EVAL IS A FIXED 500-ROW SYNTHETIC SET - the templates are shared between train and eval splits (disjoint slot pools and eval-only phrasings, zero overlap verified), so the 98.20% measures reliability on the frozen distribution, not on unseen real-world JSON tasks. A harder, out-of-distribution eval would be needed to rank this entry against other high scorers. The base was re-run fresh on all three seeds (not re-used from another lane)."
+extra: {model: "google/gemma-3-4b-it"} # every value under extra is a quoted string
