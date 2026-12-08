@@ -1,0 +1,37 @@
+# RE-BASE (2026-12-08): Qwen/Qwen3-4B-Instruct-2507, revision cdbee75f17c01a7cc42f958dc650907174af0554, Apache 2.0. Same recipe as train-config-rework.yaml; only model path + output_dir changed.
+# Candidate #15 — TRL 1.19 SFT config (identical hyperparameters to frozen train.sh;
+# launcher changed: trl 1.19 has no `python -m trl.sft`; datasets 5.x rejects a
+# bare .jsonl path as --dataset_name, so the dataset is passed via the
+# documented `datasets:` mixture section. warmup_ratio 0.03 -> warmup_steps 2
+# (75 total steps x 0.03 = 2.25); trl 1.19 exposes no --warmup_ratio.)
+model_name_or_path: models/Qwen3-4B-Instruct-2507
+datasets:
+  - path: json
+    data_files: runs/sft_train_rework.jsonl
+    split: train
+dataset_text_field: text
+output_dir: runs/adapter_seed617_rebase
+num_train_epochs: 2
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2
+learning_rate: 0.0002
+lr_scheduler_type: cosine
+warmup_steps: 3
+logging_steps: 10
+save_strategy: "no"
+bf16: true
+max_length: 1024
+packing: false
+seed: 617
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
