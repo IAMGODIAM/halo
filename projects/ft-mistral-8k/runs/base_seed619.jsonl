@@ -1,0 +1,300 @@
+{"id": "eval-other-001", "gold": "other", "raw": "acquisition", "pred": "acquisition", "correct": false}
+{"id": "eval-acquisition-001", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-002", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-003", "gold": "acquisition", "raw": "**acquisition**", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-001", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-004", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-001", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-002", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-005", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-003", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-other-004", "gold": "other", "raw": "earnings", "pred": "earnings", "correct": false}
+{"id": "eval-leadership-change-002", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-other-005", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-006", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-003", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-001", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-bankruptcy-002", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-002", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-003", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-006", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-007", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-003", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-004", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-005", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-008", "gold": "other", "raw": "earnings", "pred": "earnings", "correct": false}
+{"id": "eval-acquisition-007", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-009", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-010", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-011", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-012", "gold": "other", "raw": "**earnings**", "pred": "earnings", "correct": false}
+{"id": "eval-leadership-change-004", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-006", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-013", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-004", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-005", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-014", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-007", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-008", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-015", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-016", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-009", "gold": "bankruptcy", "raw": "**bankruptcy**", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-006", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-010", "gold": "bankruptcy", "raw": "acquisition", "pred": "acquisition", "correct": false}
+{"id": "eval-leadership-change-005", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-007", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-017", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-008", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-009", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-011", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-018", "gold": "other", "raw": "**bankruptcy**", "pred": "bankruptcy", "correct": false}
+{"id": "eval-acquisition-010", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-019", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-011", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-012", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-008", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-020", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-013", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-014", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-015", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-012", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-021", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-009", "gold": "earnings", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-earnings-010", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-013", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-006", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-016", "gold": "acquisition", "raw": "**acquisition**", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-011", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-022", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-017", "gold": "acquisition", "raw": "**leadership change**", "pred": "leadership change", "correct": false}
+{"id": "eval-leadership-change-007", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-008", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-012", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-leadership-change-009", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-018", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-019", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-020", "gold": "acquisition", "raw": "**acquisition**", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-014", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-015", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-016", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-013", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-023", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-017", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-024", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-010", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-011", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-014", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-leadership-change-012", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-018", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-015", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-leadership-change-013", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-016", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-earnings-017", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-025", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-021", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-018", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-019", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-020", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-acquisition-022", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-023", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-014", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-019", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-acquisition-024", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-026", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-020", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-bankruptcy-021", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-027", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-022", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-028", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-025", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-029", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-015", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-other-030", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-023", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-021", "gold": "earnings", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-earnings-022", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-bankruptcy-024", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-025", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-023", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-earnings-024", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-026", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-027", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-031", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-028", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-016", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-029", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-032", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-030", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-033", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-034", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-025", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-earnings-026", "gold": "earnings", "raw": "**earnings**", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-027", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-bankruptcy-031", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-017", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-026", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-018", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-027", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-028", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-029", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-028", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-leadership-change-019", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-030", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-032", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-035", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-031", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-033", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-036", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-029", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-leadership-change-020", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-032", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-021", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-034", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-037", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-022", "gold": "leadership change", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-other-038", "gold": "other", "raw": "acquisition", "pred": "acquisition", "correct": false}
+{"id": "eval-acquisition-033", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-039", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-023", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-030", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-acquisition-034", "gold": "acquisition", "raw": "**acquisition** (Note: This is actually a **delisting** event, but since \"delisting\" isn't one of the provided options, the", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-035", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-031", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-bankruptcy-035", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-acquisition-036", "gold": "acquisition", "raw": "**acquisition**", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-032", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-033", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-other-040", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-034", "gold": "earnings", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-earnings-035", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-041", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-036", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-acquisition-037", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-036", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-042", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-037", "gold": "earnings", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-acquisition-038", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-024", "gold": "leadership change", "raw": "**Compensatory Arrangements of Certain Officers**", "pred": null, "correct": false}
+{"id": "eval-earnings-038", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-043", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-earnings-039", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-040", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-041", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-acquisition-039", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-025", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-042", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-043", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-earnings-044", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-leadership-change-026", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-045", "gold": "earnings", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-037", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-046", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-044", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-027", "gold": "leadership change", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-038", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-028", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-029", "gold": "leadership change", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-earnings-047", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-other-045", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-048", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-earnings-049", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-leadership-change-030", "gold": "leadership change", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-earnings-050", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-earnings-051", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-leadership-change-031", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-032", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-039", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-046", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-033", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-052", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-acquisition-040", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-041", "gold": "acquisition", "raw": "leadership change", "pred": "leadership change", "correct": false}
+{"id": "eval-leadership-change-034", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-035", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-040", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-047", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-acquisition-042", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-036", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-other-048", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-043", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-041", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-acquisition-044", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-037", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-other-049", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-042", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-acquisition-045", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-038", "gold": "leadership change", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-leadership-change-039", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-040", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-041", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-042", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-043", "gold": "leadership change", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-acquisition-046", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-050", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-043", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-044", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-053", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-leadership-change-044", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-045", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-045", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-046", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-047", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-other-051", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-052", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-bankruptcy-046", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-053", "gold": "other", "raw": "**other**", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-048", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-other-054", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-049", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-047", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-other-055", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-other-056", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-acquisition-047", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-057", "gold": "other", "raw": "acquisition", "pred": "acquisition", "correct": false}
+{"id": "eval-acquisition-048", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-049", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-050", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-048", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-acquisition-051", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-052", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-bankruptcy-049", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-acquisition-053", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-054", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-050", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-055", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-other-058", "gold": "other", "raw": "earnings", "pred": "earnings", "correct": false}
+{"id": "eval-other-059", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-earnings-054", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-leadership-change-051", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-056", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-057", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-acquisition-058", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-055", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-acquisition-059", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-leadership-change-052", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-050", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-earnings-056", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-leadership-change-053", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-acquisition-060", "gold": "acquisition", "raw": "acquisition", "pred": "acquisition", "correct": true}
+{"id": "eval-earnings-057", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-other-060", "gold": "other", "raw": "other", "pred": "other", "correct": true}
+{"id": "eval-leadership-change-054", "gold": "leadership change", "raw": "**leadership change**", "pred": "leadership change", "correct": true}
+{"id": "eval-earnings-058", "gold": "earnings", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-earnings-059", "gold": "earnings", "raw": "earnings", "pred": "earnings", "correct": true}
+{"id": "eval-earnings-060", "gold": "earnings", "raw": "other", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-051", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-055", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-leadership-change-056", "gold": "leadership change", "raw": "**other**", "pred": "other", "correct": false}
+{"id": "eval-bankruptcy-052", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-057", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-053", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-054", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-058", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-055", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-056", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-059", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}
+{"id": "eval-bankruptcy-057", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-058", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-059", "gold": "bankruptcy", "raw": "bankruptcy", "pred": "bankruptcy", "correct": true}
+{"id": "eval-bankruptcy-060", "gold": "bankruptcy", "raw": "**bankruptcy**", "pred": "bankruptcy", "correct": true}
+{"id": "eval-leadership-change-060", "gold": "leadership change", "raw": "leadership change", "pred": "leadership change", "correct": true}

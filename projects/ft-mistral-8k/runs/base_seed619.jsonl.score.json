@@ -1,0 +1,22 @@
+{
+  "n": 300,
+  "seed": 619,
+  "adapter": "base",
+  "accuracy": 0.8566666666666667,
+  "macro_f1": 0.8587412868983189,
+  "per_class_f1": {
+    "earnings": 0.7200000000000001,
+    "leadership change": 0.912280701754386,
+    "acquisition": 0.9508196721311476,
+    "bankruptcy": 0.9833333333333333,
+    "other": 0.7272727272727273
+  },
+  "per_class_recall": {
+    "earnings": 0.6,
+    "leadership change": 0.8666666666666667,
+    "acquisition": 0.9666666666666667,
+    "bankruptcy": 0.9833333333333333,
+    "other": 0.8666666666666667
+  },
+  "invalid": 1
+}

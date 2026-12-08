@@ -1,0 +1,22 @@
+{
+  "n": 300,
+  "seed": 619,
+  "adapter": "runs/adapter_seed619",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "per_class_f1": {
+    "earnings": 1.0,
+    "leadership change": 1.0,
+    "acquisition": 1.0,
+    "bankruptcy": 1.0,
+    "other": 1.0
+  },
+  "per_class_recall": {
+    "earnings": 1.0,
+    "leadership change": 1.0,
+    "acquisition": 1.0,
+    "bankruptcy": 1.0,
+    "other": 1.0
+  },
+  "invalid": 0
+}
