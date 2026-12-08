@@ -80,7 +80,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>" (template-generated; no model generated the data)
   eval_command: "bash projects/recon15-verifier/run_eval_rebase.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/recon15-verifier/data/eval.jsonl" # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
+  post: "https://x.com/WEAREGODWEARE/status/2130324213152047614"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
