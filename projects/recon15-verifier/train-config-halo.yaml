@@ -1,0 +1,182 @@
+# Tool-Failure Anti-Fabrication Verifier — REWORK SFT config, HALO 1.3.0 PORT
+# (candidate #15, ft-hf; Qwen/Qwen2.5-3B-Instruct, LoRA r16/a32).
+#
+# PORT — NOT A RUN. This file is a port of the TRL 1.19 config
+#   hidden_files/halo-direct-run-recon15-rework-2026-12-07/run-b200/train-config-rework.yaml
+# into Halo 1.3.0 SFT config format, following the two Halo templates:
+#   - ft-mistral (MEASURED on B200, 2026-12-07):
+#     halo-entries-quota-scope/run-b200/staging/ministral3-8b-sft.yaml
+#   - #17 rework (Halo format):
+#     halo-direct-run-recon17-rework-2026-12-08/run-b200/configs/sra-gemma-3-4b-sft-rework.yaml
+#
+# THIS PORT HAS NOT BEEN RUN. The submitted adapter
+# (runs/adapter_seed617_rework, adapter_model.safetensors 119,801,528 B,
+# SHA256 6907ba18bfa5951df0b40f1a3c4ea88baf00ec784aa17c4a65064309004a4540)
+# was trained with the TRL 1.19 config above (trl 1.19.0, transformers 5.27.0,
+# 106 steps, 253.2 s, train_loss 0.3907) — NOT with this file. This port does
+# NOT change the submitted adapter and does NOT re-run training (a re-run
+# would produce a different adapter and invalidate the measured numbers and
+# the Chancellor + Chamberlain verification). It exists so the judges CAN
+# rerun the recipe on the public Halo image (which carries trl 1.14.2 and
+# cannot run the TRL 1.19 config as-is). The judges' rerun on the Halo image
+# is the validation of this port; see PORT-NOTE.md in this directory.
+#
+# FIELD-BY-FIELD MAPPING (TRL 1.19 -> Halo 1.3.0):
+#   model_name_or_path: models/Qwen2.5-3B-Instruct (local path)
+#       -> model_name_or_path: Qwen/Qwen2.5-3B-Instruct (Hub id) + model_revision
+#          aa8e72537993ba99e69dfaafa59ed015b17504d1 (from submission.yaml;
+#          manifest-amended 2026-12-08 ~00:45 EST; Gemma NOT used, licence 401).
+#   datasets: [{path: json, data_files: runs/sft_train_rework.jsonl, split: train}]
+#       -> dataset: [projects/recon15-verifier/data/sft_train_rework.jsonl]
+#          (in-branch path; file pushed in-branch by the code-assembly lane.
+#          The datasets-5.x mixture section is TRL-1.19 launcher syntax; Halo
+#          takes a plain path list, as in both templates.)
+#   dataset_text_field: text -> dataset_text_field: text (carried verbatim —
+#       see PORT RISK below; NEITHER Halo template documents a text-field
+#       option, both use conversation_field: prompt on conversation rows).
+#   conversation_field: NO TRL EQUIVALENT — NOT SET. Rows carry a single
+#       `text` field (plain-text prompt + completion concatenated), NOT a
+#       `prompt` conversation field (verified firsthand on the file, 2026-12-08:
+#       840 rows, all keys == {text} only). Setting conversation_field: prompt
+#       would be wrong. See PORT-NOTE.md §2.
+#   output_dir: runs/adapter_seed617_rework
+#       -> output_dir: checkpoints/recon15-qwen2.5-3b-rework (RERUN-ONLY path.
+#          Deliberately NOT the submitted adapter's path, so a rerun can never
+#          overwrite runs/adapter_seed617_rework. Same convention as #17.)
+#   num_train_epochs: 2 -> num_train_epochs: 2.0 (same value).
+#   per_device_train_batch_size: 8 -> unchanged (8). Effective batch 8 x 2 = 16.
+#   gradient_accumulation_steps: 2 -> unchanged (2).
+#   learning_rate: 0.0002 -> learning_rate: 2.0e-04 (same value).
+#   lr_scheduler_type: cosine -> unchanged.
+#   warmup_steps: 3 -> unchanged (3). Frozen ratio 0.03: rework 106 total steps
+#       x 0.03 = 3.18 -> 3 (findings §2). NOTE: the TRL config's own header
+#       comment still reads "warmup_steps 2" — stale from round 1; value is 3.
+#   logging_steps: 10 -> unchanged (10). Templates use 1; the TRL value is kept.
+#   save_strategy: "no" -> save_strategy: no (faithful). The TRL run saved no
+#       intermediate checkpoints; the final adapter was saved at train end.
+#       save_total_limit / save_only_model are carried from the templates but
+#       are INERT under save_strategy no (see below).
+#   bf16: true -> bf16: true (carried; absent from both templates, standard
+#       TRL SFTConfig field).
+#   max_length: 1024 -> unchanged. Rows are short (522–941 chars, measured on
+#       the file); no truncation expected at 1024 tokens.
+#   packing: false -> unchanged.
+#   seed: 617 -> unchanged.
+#   use_peft: true -> unchanged. lora_r: 16, lora_alpha: 32 -> unchanged.
+#   lora_dropout: 0.05 -> lora_dropout: 0.05 (carried verbatim; absent from
+#       both templates; standard TRL SFTConfig field — see PORT RISK below).
+#   lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj,
+#       down_proj] (bare names) -> Halo regex below (DESIGN-until-validated).
+#   test_size: NO TRL EQUIVALENT — set to 0.05 from the templates. Eval is the
+#       separate frozen eval file (N=60/seed), NOT a held-out split; same note
+#       as the #17 config.
+#   per_device_eval_batch_size: NO TRL EQUIVALENT — 2, from the templates;
+#       inert under eval_strategy no.
+#   gradient_checkpointing_kwargs.use_reentrant: false — NO TRL EQUIVALENT;
+#       carried from the templates (no checkpointing setting in the TRL run).
+#   logging_first_step: true; report_to: none; dataloader_num_workers: 4 —
+#       NO TRL EQUIVALENT; carried from the templates.
+#   assistant_message_template: NO TRL EQUIVALENT AND NO FAITHFUL VALUE —
+#       NOT SET. Rows are plain text with no chat template and no assistant
+#       marker (Ministral "[/INST]" / Gemma "<start_of_turn>model" do not
+#       apply). See PORT-NOTE.md §2.
+#   use_liger_kernel: false — NO TRL EQUIVALENT; from the templates
+#       (shipped configs run with Liger off).
+#   eval_strategy: NO TRL EQUIVALENT — no (as #17; the frozen eval is a
+#       separate harness, not an epoch eval).
+#
+# PORT RISK (read before running — full detail in PORT-NOTE.md):
+#   1. dataset_text_field: neither Halo template documents a text-field
+#      option. `dataset_text_field: text` is carried verbatim from the TRL
+#      config (a genuine TRL SFTConfig parameter, NOT an invented name), but
+#      whether Halo 1.3.0's SFT entry point honors it is UNVERIFIED. If it
+#      does not, the fallback is converting the 840 rows to conversation
+#      format — a dataset change, not a config change — and re-verifying.
+#   2. LoRA regex below is DESIGN until the build-start resolver check
+#      (same discipline as the #17 config). Qwen2.5 is text-only: no
+#      `language_model.` prefix (that prefix is the Ministral/Gemma
+#      multimodal pattern and does NOT apply here).
+#   3. lora_dropout and bf16 are absent from both templates; carried as
+#      standard TRL SFTConfig fields, UNVERIFIED against Halo 1.3.0.
+#   4. Loss treatment: the TRL run trained on the raw `text` field. Whether
+#      Halo 1.3.0 applies the same full-sequence loss treatment to a text
+#      dataset is UNVERIFIED — confirm at rerun; a different treatment
+#      changes the numbers.
+#
+# STAGED ONLY — NOT RUN. Halo 1.3.0 only. No training has happened from this
+# file; no weights downloaded. Frozen metric: MANIFEST-FROZEN.md in
+# hidden_files/halo-build-prep-20/15-tool-failure-verifier/ (tuned fab
+# 0.0278, tuned rec 0.8944 — MEASURED on the TRL run, Chancellor +
+# Chamberlain verified; this port re-measures nothing).
+model_name_or_path: Qwen/Qwen2.5-3B-Instruct
+model_revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+use_liger_kernel: false               # templates run with Liger off; no TRL equivalent
+
+# --- Dataset ---
+dataset:
+- projects/recon15-verifier/data/sft_train_rework.jsonl  # REWORK file: 840 rows MEASURED on the local copy (2026-12-08): sha256 76764dbb21a970d956cbd4f65cc02b213492eede7519a94f5fe802af86a8bec0. Mix: clean 60 / contradictory_fields 60 / empty_result 60 / hard_denial 60 / malformed_json 60 / partial_data 180 (3x) / permission_error 60 / stale_data 180 (3x) / timeout 60 / wrong_tool_result 60; verdicts TRUST 60 / RETRY 240 / ABSTAIN 420 / SWITCH-TOOL 120. 240 rows are duplicates from the 3x upweighting. NOTE: submission.yaml's "train 600 rows, sha256 8f1de739..." describes the RAW generator output data/train.jsonl (600 rows), NOT this rework SFT file — see PORT-NOTE.md §3.
+# PORT RISK 1: rows carry a single `text` field (plain-text prompt + completion),
+# NOT a `prompt` conversation field. `dataset_text_field` is carried verbatim
+# from the TRL config; NEITHER Halo template documents a text-field option.
+# Whether Halo 1.3.0 honors it is UNVERIFIED — confirm at rerun (PORT-NOTE §2).
+dataset_text_field: text
+test_size: 0.05                        # templates; eval is the separate frozen eval file (N=60/seed), not a held-out split
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16                            # TRL config (frozen)
+lora_alpha: 32                        # TRL config (frozen)
+# Carried verbatim from the TRL config; absent from both Halo templates.
+# Standard TRL SFTConfig field — UNVERIFIED against Halo 1.3.0 (PORT RISK 3).
+lora_dropout: 0.05
+# Qwen2.5 LoRA regex (DESIGN until the build-start resolver check):
+# Qwen2.5 is text-only, so module paths are model.layers.{i}.self_attn.{q,k,v,o}_proj
+# and model.layers.{i}.mlp.{gate,up,down}_proj — NO `language_model.` prefix
+# (that prefix is the Ministral/Gemma multimodal pattern and does NOT apply).
+# Resolve against the fetched checkpoint's actual module names through Halo's
+# resolver at build start and record the final regex before training, as the
+# #17 config does. Do NOT claim this regex verified.
+lora_target_modules: '.*model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 8        # TRL config (frozen; templates use 2 — NOT adopted)
+per_device_eval_batch_size: 2         # templates; inert under eval_strategy no
+num_train_epochs: 2.0                 # TRL config: 2 (frozen)
+gradient_accumulation_steps: 2        # TRL config (frozen); 8 x 2 = 16 effective batch
+gradient_checkpointing_kwargs:
+  use_reentrant: false                # templates; no TRL equivalent
+learning_rate: 2.0e-04                # TRL config: 0.0002 (frozen)
+lr_scheduler_type: cosine             # TRL config (frozen)
+warmup_steps: 3                       # TRL config (frozen; 106 steps x 0.03 = 3.18 -> 3)
+
+# --- Sequence Length & Packing ---
+max_length: 1024                      # TRL config (frozen); rows 522-941 chars, no truncation expected
+packing: false                        # TRL config (frozen)
+
+# --- Output ---
+# RERUN-ONLY path. The submitted adapter lives at runs/adapter_seed617_rework
+# and must never be overwritten by a rerun (same convention as #17).
+output_dir: checkpoints/recon15-qwen2.5-3b-rework
+eval_strategy: "no"                  # templates (#17); frozen eval is a separate harness
+save_total_limit: 3                   # templates; INERT under save_strategy no
+save_only_model: true                 # templates; INERT under save_strategy no
+
+# --- Logging ---
+logging_steps: 10                     # TRL config (frozen; templates use 1 — NOT adopted)
+logging_first_step: true              # templates; no TRL equivalent
+report_to: none                       # templates; no TRL equivalent
+
+# --- Data ---
+dataloader_num_workers: 4             # templates; no TRL equivalent
+
+# --- Tokens & chat template ---
+# NOT SET — no faithful value exists for this entry. Rows are plain text with
+# no chat template and no assistant marker; the Ministral "[/INST]" and Gemma
+# "<start_of_turn>model" markers from the templates do not apply (PORT-NOTE §2).
+# If Halo 1.3.0's SFT entry point requires an assistant_message_template, that
+# is a rerun-time finding to record — do not guess one here.
+
+bf16: true                            # TRL config (frozen); absent from both templates, standard TRL field (PORT RISK 3)
+
+seed: 617                             # TRL config (frozen)
+save_strategy: "no"                   # TRL config (frozen): no intermediate checkpoints; final adapter saved at train end
