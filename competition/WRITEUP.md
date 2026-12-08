@@ -1,11 +1,12 @@
 # Tool-Failure Anti-Fabrication Verifier — ft-hf writeup
 
 **Track:** ft-hf. **Team lead:** @IAMGODIAM.
-**Base model:** Qwen/Qwen2.5-3B-Instruct (Apache 2.0), revision
+**Base model:** Qwen/Qwen2.5-3B-Instruct (Qwen Research License (non-commercial)), revision
 aa8e72537993ba99e69dfaafa59ed015b17504d1.
 **Status:** MEASURED, Chancellor PASS + Chamberlain PASS, second-seat recount MATCH 6/6.
-Draft filing (final_review false) pending HF adapter + dataset publication, writeup URL,
-X post, and a Halo-config port of the training recipe.
+HELD — NOT FILABLE (PM hold, 2026-12-08): the Qwen Research License is non-commercial-only
+and conflicts with the competition terms (§6.1 warranty, §6.3 sublicensable grant); the
+entry will not be filed until the PM directs otherwise (re-base, clarification, or override).
 
 ## What we did and why
 
@@ -85,7 +86,7 @@ are local-only today; both will be public on Hugging Face for the final submissi
 
 - White Circle Halo, competition branch (Apache-2.0):
   https://github.com/whitecircle/halo/tree/competition.
-- Base model Qwen/Qwen2.5-3B-Instruct (Apache 2.0), revision above. (Gemma-3-4b-it was
+- Base model Qwen/Qwen2.5-3B-Instruct (Qwen Research License (non-commercial)), revision above. (Gemma-3-4b-it was
   the first-choice base but was NOT used — licence gate HTTP 401; the substitution is
   recorded in the frozen-manifest amendment.)
 
