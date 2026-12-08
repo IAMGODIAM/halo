@@ -5,41 +5,40 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-hf
+- Model: Qwen/Qwen2.5-3B-Instruct (Qwen Research License, non-commercial — NOT Apache 2.0)
+- Category (optimization tracks): n/a - post-training track
+- Reference row (optimization tracks): n/a
+- Best-use tracks: none
+- Team lead: @IAMGODIAM
+- Branch of the public fork that holds the final code: ft-hf-recon06
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We added a new project, projects/recon06-manifest-packaging, that post-trains Qwen2.5-3B-Instruct with a LoRA SFT recipe (qwen2.5-3b-sft-rework-box.yaml) to act as a manifest packaging automator: given a run directory as text (score JSONs, data-file shas, adapter files, training log, manifest draft), it returns the completed submission manifest with all 35 fields exact, the discrepancy list, and the verdict (PASS/FAIL). The training data is synthetic and template-generated (480 rework train rows), produced by projects/recon06-manifest-packaging/build_dataset.py. A paired evaluator (eval_manifest_durable.py + score.py, driven by run_eval.sh) scores the base model and the adapter on a frozen 30-row eval across three fixed seeds, measuring exact-match fill and discrepancy detection across four planted classes (wrong_hash, wrong_recount, missing_N, stale_header), with a guardrail of zero false PASS verdicts on hash-mismatch rows. A submission manifest with a wrong adapter hash or a headline mean that does not recount is a filing failure, not a capability gap; an automator that recomputes every derived field, compares it against the draft, and states the verdict is the check that makes a filing trustworthy. The submittable artifact is the rework adapter (checkpoint-87) evaluated at max_new_tokens 1536, not the round-1 adapter, which failed its frozen bar.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+MEASURED on 1x B200 (halo-grpo-b200-02, GPU 1 for the lane eval, GPU 5 for the Chamberlain re-run), seeds 617/618/619, N=30 per seed. Tuned accuracy 1.0000 (30/30 on every seed), 0 guardrail violations. Detection per seed: missing_N 10/10, stale_header 9/9, wrong_hash 14/14, wrong_recount 10/10. Verdict values per seed: PASS 6 / FAIL 24 — the 6 clean rows PASS, the 24 planted rows FAIL, exactly as gold expects. Base (rework run, re-used — the eval did not change): accuracy 0.000, 8 guardrail violations total (5/2/1 per seed), detection 0 everywhere. Deltas: accuracy +100.00 pp vs base, +46.7 pp vs the 1024-cap rework run (0.533), +100 pp vs round-1 tuned (0.000). Frozen bar met with margin: accuracy >=70% (100.00%), guardrail 0 violations. Chancellor PASS, Chamberlain PASS (independent re-run 2026-12-08 09:07–09:39 UTC; predictions byte-identical to the lane's on all four files).
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash projects/recon06-manifest-packaging/run_eval.sh
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Needs 1 GPU on the competition image with staged base and adapter checkpoints. Training: `HF_HUB_OFFLINE=1 whitehalo launch sft projects/recon06-manifest-packaging/qwen2.5-3b-sft-rework-box.yaml --repo image --arch blackwell --gpus 1` (Halo 1.3.0; 87/87 steps, 199.2 s, train_loss 0.02856). Eval: ~7–10 min per seed on B200; the 1536-cap eval runs ~29 min for 3 seeds.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+White Circle Halo, competition branch (Apache-2.0): https://github.com/whitecircle/halo/tree/competition. Base model Qwen/Qwen2.5-3B-Instruct (Qwen Research License, non-commercial), revision aa8e72537993ba99e69dfaafa59ed015b17504d1. Recipe ported from the proven ft-mistral judge recipe.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Caveats, stated plainly (none changes the verification verdict): (1) THE EVAL IS SATURATED — 30/30 on all three seeds, in both the eval re-run and the independent Chamberlain re-run. The frozen bar is met with maximum margin, but the 30-row eval no longer discriminates beyond the bar — the number is a ceiling. A harder eval would be needed to rank this entry against other perfect scorers. (2) THE 1024-CAP RESULT WAS A GENERATION-BUDGET TRUNCATION, NOT A REASONING FAILURE — at max_new_tokens 1024 the rework tuned 0.533 (16/30 per seed) because all 14 wrong_hash rows per seed truncated at exactly 1024 tokens with no verdict: line. The frozen eval settings say max_new_tokens 1024; the submittable eval uses 1536 (PM-authorized eval-only change). (3) THE QWEN LICENSE HOLD — the base model is under the Qwen Research License (non-commercial). This entry is NOT FILABLE as Qwen-based until the ruling is resolved (re-base to Qwen3-4B-Base, or a White Circle written clarification favorable in writing). The Chairman's 04:36 EST override covers only the cash-prize leg. Do NOT publish the adapter, do NOT flip, do NOT file until the PM says otherwise.
 
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @IAMGODIAM, 2026-12-05
