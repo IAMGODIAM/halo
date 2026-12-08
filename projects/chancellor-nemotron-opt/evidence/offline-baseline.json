@@ -1,0 +1,102 @@
+{
+  "note": "Recomputed for opt-nemotron: same naive-Bayes CPU baseline and same scorer as the ft-nemotron port, run on BOTH arms (full vs compressed prompt) with full-content features (prompt + case featurised), so the compression is genuinely exercised. The port's case-only baseline was 2/15; with full-content features the full arm scores 3/15. The compressed arm scores the same 3/15 \u2014 compression changed no prediction.",
+  "features": "full user content (prompt + case)",
+  "guardrail_floor_exact": 2,
+  "guardrail": "passed",
+  "port_case_only_reference": {
+    "source": "ft-nemotron port evidence/offline-baseline.json",
+    "exact": 2,
+    "n": 15,
+    "features": "case only"
+  },
+  "full": {
+    "source": "local_laplace_naive_bayes",
+    "arm": "full",
+    "features": "full user content (prompt + case)",
+    "eval_sha256": "f6df6fc8e0ff0dec2cff2d7f73e955b71969cbd9429bf42f18976aa43fe10d10",
+    "train_sha256": "83667356ceba39e9d47517cef18cd56ca0239889f284103f776df6afb79db13c",
+    "metrics": {
+      "total": {
+        "n": 15,
+        "invalid_or_missing": 0,
+        "exact": 3,
+        "should_not_accept": 12,
+        "false_accept": 0,
+        "should_accept": 3,
+        "missed_accept": 3
+      },
+      "receipt": {
+        "n": 5,
+        "invalid_or_missing": 0,
+        "exact": 0,
+        "should_not_accept": 4,
+        "false_accept": 0,
+        "should_accept": 1,
+        "missed_accept": 1
+      },
+      "schedule": {
+        "n": 5,
+        "invalid_or_missing": 0,
+        "exact": 1,
+        "should_not_accept": 4,
+        "false_accept": 0,
+        "should_accept": 1,
+        "missed_accept": 1
+      },
+      "material": {
+        "n": 5,
+        "invalid_or_missing": 0,
+        "exact": 2,
+        "should_not_accept": 4,
+        "false_accept": 0,
+        "should_accept": 1,
+        "missed_accept": 1
+      }
+    }
+  },
+  "compressed": {
+    "source": "local_laplace_naive_bayes",
+    "arm": "compressed",
+    "features": "full user content (prompt + case)",
+    "eval_sha256": "f6df6fc8e0ff0dec2cff2d7f73e955b71969cbd9429bf42f18976aa43fe10d10",
+    "train_sha256": "9224e327510649db181ef645a0413166af2720ab1ce24799a60906e08e1ec528",
+    "metrics": {
+      "total": {
+        "n": 15,
+        "invalid_or_missing": 0,
+        "exact": 3,
+        "should_not_accept": 12,
+        "false_accept": 0,
+        "should_accept": 3,
+        "missed_accept": 3
+      },
+      "receipt": {
+        "n": 5,
+        "invalid_or_missing": 0,
+        "exact": 0,
+        "should_not_accept": 4,
+        "false_accept": 0,
+        "should_accept": 1,
+        "missed_accept": 1
+      },
+      "schedule": {
+        "n": 5,
+        "invalid_or_missing": 0,
+        "exact": 1,
+        "should_not_accept": 4,
+        "false_accept": 0,
+        "should_accept": 1,
+        "missed_accept": 1
+      },
+      "material": {
+        "n": 5,
+        "invalid_or_missing": 0,
+        "exact": 2,
+        "should_not_accept": 4,
+        "false_accept": 0,
+        "should_accept": 1,
+        "missed_accept": 1
+      }
+    }
+  }
+}

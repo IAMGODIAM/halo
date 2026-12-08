@@ -1,0 +1,275 @@
+{
+  "tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+  "tokenizer_source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/resolve/a9904d24bcc1d289a1950fa9d2b978c47cf903b9/tokenizer.json",
+  "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+  "model_revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+  "runs": [
+    {
+      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "model_revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "tokenizer_source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/resolve/a9904d24bcc1d289a1950fa9d2b978c47cf903b9/tokenizer.json",
+      "tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "tokenizer_vocab_size": 131072,
+      "prompt_chars_full": 450,
+      "prompt_chars_compressed": 373,
+      "splits": {
+        "train": {
+          "full": {
+            "n": 600,
+            "total_tokens": 113974,
+            "mean_tokens": 189.95666666666668,
+            "max_tokens": 198,
+            "min_tokens": 185,
+            "mean_chars": 838.035,
+            "max_chars": 867
+          },
+          "compressed": {
+            "n": 600,
+            "total_tokens": 107974,
+            "mean_tokens": 179.95666666666668,
+            "max_tokens": 188,
+            "min_tokens": 175,
+            "mean_chars": 748.035,
+            "max_chars": 777
+          },
+          "saving": {
+            "mean_tokens_saved": 10.0,
+            "mean_tokens_saved_pct": 5.264358537912155,
+            "max_tokens_saved": 10,
+            "total_tokens_saved_per_epoch": 6000.0
+          }
+        },
+        "dev": {
+          "full": {
+            "n": 40,
+            "total_tokens": 7603,
+            "mean_tokens": 190.075,
+            "max_tokens": 197,
+            "min_tokens": 185,
+            "mean_chars": 838.25,
+            "max_chars": 864
+          },
+          "compressed": {
+            "n": 40,
+            "total_tokens": 7203,
+            "mean_tokens": 180.075,
+            "max_tokens": 187,
+            "min_tokens": 175,
+            "mean_chars": 748.25,
+            "max_chars": 774
+          },
+          "saving": {
+            "mean_tokens_saved": 10.0,
+            "mean_tokens_saved_pct": 5.261081152176772,
+            "max_tokens_saved": 10,
+            "total_tokens_saved_per_epoch": 400.0
+          }
+        },
+        "eval": {
+          "full": {
+            "n": 15,
+            "total_tokens": 2678,
+            "mean_tokens": 178.53333333333333,
+            "max_tokens": 185,
+            "min_tokens": 171,
+            "mean_chars": 803.3333333333334,
+            "max_chars": 827
+          },
+          "compressed": {
+            "n": 15,
+            "total_tokens": 2543,
+            "mean_tokens": 169.53333333333333,
+            "max_tokens": 176,
+            "min_tokens": 162,
+            "mean_chars": 726.3333333333334,
+            "max_chars": 750
+          },
+          "saving": {
+            "mean_tokens_saved": 9.0,
+            "mean_tokens_saved_pct": 5.041075429424944,
+            "max_tokens_saved": 9,
+            "total_tokens_saved_per_epoch": 135.0
+          }
+        }
+      }
+    },
+    {
+      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "model_revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "tokenizer_source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/resolve/a9904d24bcc1d289a1950fa9d2b978c47cf903b9/tokenizer.json",
+      "tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "tokenizer_vocab_size": 131072,
+      "prompt_chars_full": 450,
+      "prompt_chars_compressed": 373,
+      "splits": {
+        "train": {
+          "full": {
+            "n": 600,
+            "total_tokens": 113974,
+            "mean_tokens": 189.95666666666668,
+            "max_tokens": 198,
+            "min_tokens": 185,
+            "mean_chars": 838.035,
+            "max_chars": 867
+          },
+          "compressed": {
+            "n": 600,
+            "total_tokens": 107974,
+            "mean_tokens": 179.95666666666668,
+            "max_tokens": 188,
+            "min_tokens": 175,
+            "mean_chars": 748.035,
+            "max_chars": 777
+          },
+          "saving": {
+            "mean_tokens_saved": 10.0,
+            "mean_tokens_saved_pct": 5.264358537912155,
+            "max_tokens_saved": 10,
+            "total_tokens_saved_per_epoch": 6000.0
+          }
+        },
+        "dev": {
+          "full": {
+            "n": 40,
+            "total_tokens": 7603,
+            "mean_tokens": 190.075,
+            "max_tokens": 197,
+            "min_tokens": 185,
+            "mean_chars": 838.25,
+            "max_chars": 864
+          },
+          "compressed": {
+            "n": 40,
+            "total_tokens": 7203,
+            "mean_tokens": 180.075,
+            "max_tokens": 187,
+            "min_tokens": 175,
+            "mean_chars": 748.25,
+            "max_chars": 774
+          },
+          "saving": {
+            "mean_tokens_saved": 10.0,
+            "mean_tokens_saved_pct": 5.261081152176772,
+            "max_tokens_saved": 10,
+            "total_tokens_saved_per_epoch": 400.0
+          }
+        },
+        "eval": {
+          "full": {
+            "n": 15,
+            "total_tokens": 2678,
+            "mean_tokens": 178.53333333333333,
+            "max_tokens": 185,
+            "min_tokens": 171,
+            "mean_chars": 803.3333333333334,
+            "max_chars": 827
+          },
+          "compressed": {
+            "n": 15,
+            "total_tokens": 2543,
+            "mean_tokens": 169.53333333333333,
+            "max_tokens": 176,
+            "min_tokens": 162,
+            "mean_chars": 726.3333333333334,
+            "max_chars": 750
+          },
+          "saving": {
+            "mean_tokens_saved": 9.0,
+            "mean_tokens_saved_pct": 5.041075429424944,
+            "max_tokens_saved": 9,
+            "total_tokens_saved_per_epoch": 135.0
+          }
+        }
+      }
+    },
+    {
+      "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "model_revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
+      "tokenizer_source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/resolve/a9904d24bcc1d289a1950fa9d2b978c47cf903b9/tokenizer.json",
+      "tokenizer_sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7",
+      "tokenizer_vocab_size": 131072,
+      "prompt_chars_full": 450,
+      "prompt_chars_compressed": 373,
+      "splits": {
+        "train": {
+          "full": {
+            "n": 600,
+            "total_tokens": 113974,
+            "mean_tokens": 189.95666666666668,
+            "max_tokens": 198,
+            "min_tokens": 185,
+            "mean_chars": 838.035,
+            "max_chars": 867
+          },
+          "compressed": {
+            "n": 600,
+            "total_tokens": 107974,
+            "mean_tokens": 179.95666666666668,
+            "max_tokens": 188,
+            "min_tokens": 175,
+            "mean_chars": 748.035,
+            "max_chars": 777
+          },
+          "saving": {
+            "mean_tokens_saved": 10.0,
+            "mean_tokens_saved_pct": 5.264358537912155,
+            "max_tokens_saved": 10,
+            "total_tokens_saved_per_epoch": 6000.0
+          }
+        },
+        "dev": {
+          "full": {
+            "n": 40,
+            "total_tokens": 7603,
+            "mean_tokens": 190.075,
+            "max_tokens": 197,
+            "min_tokens": 185,
+            "mean_chars": 838.25,
+            "max_chars": 864
+          },
+          "compressed": {
+            "n": 40,
+            "total_tokens": 7203,
+            "mean_tokens": 180.075,
+            "max_tokens": 187,
+            "min_tokens": 175,
+            "mean_chars": 748.25,
+            "max_chars": 774
+          },
+          "saving": {
+            "mean_tokens_saved": 10.0,
+            "mean_tokens_saved_pct": 5.261081152176772,
+            "max_tokens_saved": 10,
+            "total_tokens_saved_per_epoch": 400.0
+          }
+        },
+        "eval": {
+          "full": {
+            "n": 15,
+            "total_tokens": 2678,
+            "mean_tokens": 178.53333333333333,
+            "max_tokens": 185,
+            "min_tokens": 171,
+            "mean_chars": 803.3333333333334,
+            "max_chars": 827
+          },
+          "compressed": {
+            "n": 15,
+            "total_tokens": 2543,
+            "mean_tokens": 169.53333333333333,
+            "max_tokens": 176,
+            "min_tokens": 162,
+            "mean_chars": 726.3333333333334,
+            "max_chars": 750
+          },
+          "saving": {
+            "mean_tokens_saved": 9.0,
+            "mean_tokens_saved_pct": 5.041075429424944,
+            "max_tokens_saved": 9,
+            "total_tokens_saved_per_epoch": 135.0
+          }
+        }
+      }
+    }
+  ]
+}

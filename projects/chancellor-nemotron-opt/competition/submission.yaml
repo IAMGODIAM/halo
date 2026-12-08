@@ -1,0 +1,85 @@
+# Chancellor Judge, Nemotron faster/leaner — draft submission manifest.
+# Status: DRAFT. final_review is FALSE. Do NOT file this submission.
+# Token numbers are CPU-MEASURED (real Nemotron tokenizer, 3 runs,
+# all agreeing exactly). GPU step-time / memory are NOT MEASURED
+# (null below) until the GPU paired run.
+track: opt-nemotron
+base_commit: b33183caa566f75af85d7d9d71b53f28ac91bd47
+optimization:
+  category: data-processing
+  description: >-
+    Prompt compression for the Chancellor Judge Nemotron SFT recipe:
+    the judge's full prompt (system instruction + evidence framing)
+    is compressed to a shorter equivalent — redundant system lines
+    dropped, evidence framing compacted, all five verdict labels,
+    all five reason labels, the precedence order, and the
+    decision/reason fields intact — so each training example costs
+    fewer tokens. Same base, same LoRA, same data rows, same labels,
+    same assistant answers; only the user prompts are shorter and
+    the lean recipe pads to max_length 256 instead of 1024.
+finetune:
+  base:
+    repo: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+  recipe: projects/chancellor-nemotron-opt/nemotron-sft-opt.yaml
+  base_recipe: projects/chancellor-nemotron-opt/nemotron-sft.yaml
+  dataset: IAmGodIAm/chancellor-judge-sft
+  dataset_reason: >-
+    The optimization is judge-prompt-specific: it compresses the
+    Chancellor judge's task prompt and case framing. FineWeb does
+    not exercise the judge prompt structure, so it cannot measure
+    this saving. The Chancellor judge SFT data (600 train / 40 dev /
+    15 eval) is the data the recipe trains on.
+results:
+  tokens:
+    tokenizer:
+      repo: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+      revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+      file_sha256: 623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7
+      vocab_size: 131072
+    runs: 3
+    runs_agree: true
+    train:
+      n: 600
+      mean_tokens_full: 189.96
+      mean_tokens_compressed: 179.96
+      mean_tokens_saved: 10.0
+      mean_tokens_saved_pct: 5.26
+      max_tokens_full: 198
+      max_tokens_compressed: 188
+      total_tokens_saved_per_epoch: 6000
+    dev:
+      n: 40
+      mean_tokens_full: 190.07
+      mean_tokens_compressed: 180.07
+      mean_tokens_saved: 10.0
+      mean_tokens_saved_pct: 5.26
+      max_tokens_full: 197
+      max_tokens_compressed: 187
+    eval:
+      n: 15
+      mean_tokens_full: 178.53
+      mean_tokens_compressed: 169.53
+      mean_tokens_saved: 9.0
+      mean_tokens_saved_pct: 5.04
+      max_tokens_full: 185
+      max_tokens_compressed: 176
+    prompt_chars_full: 450
+    prompt_chars_compressed: 373
+  guardrail:
+    method: local_laplace_naive_bayes (same scorer as the ft-nemotron port, full-content features)
+    eval_n: 15
+    floor_exact: 2
+    full_exact: 3
+    compressed_exact: 3
+    full_false_accept: 0
+    compressed_false_accept: 0
+    verdict: passed
+  gpu:
+    sft_step_time_saved_pct: null  # NOT MEASURED — needs the GPU paired run
+    memory_saved_pct: null  # NOT MEASURED — needs the GPU paired run
+    judge_quality_after_sft: null  # NOT MEASURED — needs the GPU paired eval
+  receipts: projects/chancellor-nemotron-opt/evidence/receipts.jsonl
+  checkpoint: projects/chancellor-nemotron-opt/evidence/checkpoint.json
+  measurements: projects/chancellor-nemotron-opt/evidence/token-measurements.json
+final_review: false

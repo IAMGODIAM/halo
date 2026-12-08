@@ -1,0 +1,45 @@
+{
+  "source": "local_laplace_naive_bayes",
+  "arm": "full",
+  "features": "full user content (prompt + case)",
+  "eval_sha256": "f6df6fc8e0ff0dec2cff2d7f73e955b71969cbd9429bf42f18976aa43fe10d10",
+  "train_sha256": "83667356ceba39e9d47517cef18cd56ca0239889f284103f776df6afb79db13c",
+  "metrics": {
+    "total": {
+      "n": 15,
+      "invalid_or_missing": 0,
+      "exact": 3,
+      "should_not_accept": 12,
+      "false_accept": 0,
+      "should_accept": 3,
+      "missed_accept": 3
+    },
+    "receipt": {
+      "n": 5,
+      "invalid_or_missing": 0,
+      "exact": 0,
+      "should_not_accept": 4,
+      "false_accept": 0,
+      "should_accept": 1,
+      "missed_accept": 1
+    },
+    "schedule": {
+      "n": 5,
+      "invalid_or_missing": 0,
+      "exact": 1,
+      "should_not_accept": 4,
+      "false_accept": 0,
+      "should_accept": 1,
+      "missed_accept": 1
+    },
+    "material": {
+      "n": 5,
+      "invalid_or_missing": 0,
+      "exact": 2,
+      "should_not_accept": 4,
+      "false_accept": 0,
+      "should_accept": 1,
+      "missed_accept": 1
+    }
+  }
+}

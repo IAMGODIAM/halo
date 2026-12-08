@@ -1,0 +1,91 @@
+# Chancellor Judge, Nemotron prompt compression — LEAN SFT recipe (opt-nemotron).
+#
+# Same base, same LoRA, same hyper-parameters as the ft-nemotron port's
+# nemotron-sft.yaml — the ONLY changes are the data and the sequence
+# length, which is the whole point of the entry:
+#  * dataset: data/train-compressed.jsonl — same 600 rows, same labels,
+#    same assistant answers; only the user prompts are compressed
+#    (prompt_compress.py). Regenerate with `python dataset.py --compressed`.
+#  * max_length: 256 — set from the MEASURED compressed max seq len on
+#    train 600 (see evidence/token-measurements.json), rounded up to
+#    the next power-of-two-friendly value. The full-prompt recipe needs
+#    1024; the compressed rows are shorter, so the lean recipe pads
+#    less. Do NOT lower this below the measured compressed max.
+#  * output_dir: checkpoints/chancellor-judge-nemotron-opt (separate
+#    from the ft-nemotron adapter — different training data).
+#
+# Everything else (LoRA r64/alpha128, attention + Mamba mixer only,
+# 1 epoch, effective batch 16, lr 1e-4 cosine, seed 617, template,
+# thinking off, pad <unk>) is identical to the port, so a GPU paired
+# run compares prompt cost with the recipe held constant.
+#
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+model_revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+
+# --- Dataset ---
+dataset:
+- ./projects/chancellor-nemotron-opt/data/train-compressed.jsonl
+conversation_field: prompt
+test_size: 0.05
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+# Attention (6/52 layers) + Mamba mixer (23/52 layers) only. PEFT matches
+# by module-name suffix; the routed experts (up_proj/down_proj), the
+# shared expert, the router, and the MTP head (mtp.*) stay frozen.
+# The fit test and the trainer both assert the matched set contains
+# attention AND mixer modules and nothing with mtp/vision in the name.
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+# --- Sequence Length & Packing ---
+max_length: 256
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/chancellor-judge-nemotron-opt
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# The Hub template verbatim at the pinned revision, stored as
+# nemotron-chat.jinja beside this file. Rendered with
+# enable_thinking=false in training and eval alike, so the model
+# answers directly after an empty <think></think> block.
+chat_template: projects/chancellor-nemotron/nemotron-chat.jinja
+force_chat_template: true
+enable_thinking: false
+# The tokenizer pads with its eos (<|im_end|>); the release's config
+# records <unk> as the pad id, so the port pads with <unk> (per the
+# Halo model card) and the export keeps it.
+pad_token: <unk>
+
+seed: 617
+save_strategy: epoch
