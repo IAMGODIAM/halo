@@ -72,10 +72,10 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "IAmGodIAm/recon15-tool-failure-verifier-lora-qwen3" # HuggingFace repo with your checkpoint or adapter. NOT YET PUBLISHED - adapter upload owed (HF write scope NOT VERIFIED; no write attempted). Make it public for your final submission.
+  checkpoint: "IAmGodIAm/recon15-tool-failure-verifier-lora-rebase" # HuggingFace repo with your checkpoint or adapter. NOT YET PUBLISHED - adapter upload owed (HF write scope NOT VERIFIED; no write attempted). Make it public for your final submission.
   recipe: "projects/recon15-verifier/train-config-rebase.yaml" # path of the config you trained with - TRL 1.19 config, NOT a Halo config (see filing limitation at the top of this file)
   command: "CUDA_VISIBLE_DEVICES=7 ./venv/bin/trl sft --config projects/recon15-verifier/train-config-rebase.yaml" # the training command you ran. Its seed goes in result.seed.
-  dataset: "IAmGodIAm/recon15-tool-failure-sft"           # where your FULL training dataset is, on HuggingFace. NOT YET PUBLISHED - dataset upload owed (train 600 rows, sha256 8f1de7395dfe4158a6d1a04b10b0c649cb5bc706c0e26d8953d8dc07fba0bd3c, local only; same data as the Qwen entry).
+  dataset: "IAmGodIAm/recon15-tool-failure-sft-rebase"           # where your FULL training dataset is, on HuggingFace. NOT YET PUBLISHED - dataset upload owed (train 600 rows, sha256 8f1de7395dfe4158a6d1a04b10b0c649cb5bc706c0e26d8953d8dc07fba0bd3c, local only; same data as the Qwen entry).
   dataset_code: "projects/recon15-verifier/generate_dataset.py" # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>" (template-generated; no model generated the data)
   eval_command: "bash projects/recon15-verifier/run_eval_rebase.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
@@ -96,7 +96,7 @@ partner:
 final_review: false
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. OWED - writeup content prepared in staging (WRITEUP.md); no public URL yet.
+writeup: "https://github.com/IAMGODIAM/halo/blob/ft-hf-15-rebase/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. OWED - writeup content prepared in staging (WRITEUP.md); no public URL yet.
 artifacts: []
 agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
 notes: "Measured submission. RE-BASE of the Qwen #15 entry (Qwen2.5-3B-Instruct, Qwen Research License non-commercial, NOT FILABLE) onto Qwen/Qwen3-4B-Instruct-2507, revision cdbee75f17c01a7cc42f958dc650907174af0554, Apache 2.0 — same frozen metric, same eval set, same seeds. Chancellor PASS + Chamberlain PASS (byte-identical reproduction on the independent re-run, box 2 GPU 7). Second-seat recount MATCH 6/6. The submittable artifact is the REBASE adapter (runs/adapter_seed617_rebase), not the Qwen rework adapter. Adapter hash-verified (safetensors sha256 1d0b91a934388c4ef763d232b426f2c10dd0192486f05b6ff9d64fda34b3cd2e, 132,187,888 B). Training: 106 steps, 257.8 s, loss 0.3508. First re-base attempt completed the SFT+eval and errored on a runtime restart drain 5 s after the last eval output; the second attempt adopted that completed run after firsthand re-verification of every artifact and did not retrain. final_review stays false until the HF adapter and dataset are public, the writeup URL exists, and the X post is in."
