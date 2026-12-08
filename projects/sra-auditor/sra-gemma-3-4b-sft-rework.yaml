@@ -1,0 +1,122 @@
+# Self-Report Fidelity Auditor — REWORK SFT config (candidate #17, ft-gemma).
+# ONE targeted rework round (PM-authorized, Chairman follow-up rule; #15/#06
+# precedent). The original FAILED its frozen bar (tuned acc 77.67% vs >=85%,
+# span precision 77.83% vs >=80%, false-alarm 50.83% vs <=10%) because the
+# tuned model over-calls OMISSION on gold MATCH rows (22/21/18 of 40 per
+# seed) — a decision-threshold/bias issue, not data volume.
+# REWORK CHANGE (only this differs from the round-1 config):
+#   - dataset: MATCH rows upweighted 3x by duplication (480 MATCH / 120
+#     OMISSION / 120 FABRICATION = 720 rows, deterministic shuffle seed 617;
+#     data/sra-train-sft-rework-v1.jsonl, sha256
+#     280ba9e9d6f94f56a149fb8d6fcaf0ded0d77e5ecd7c183a3e02a493c48a5b10).
+#     No new data, no generator change. Train only, never eval.
+#   - num_train_epochs: 1.0 -> 2.0. The binding bar needs MATCH accuracy
+#     >=90% (false-alarm <=10%), a +41pp lift from 49.17%; the extra epoch
+#     on the rebalanced mix gives the optimizer more steps to move the
+#     decision boundary (43 steps/epoch, 86 total). Risk bounded: even if
+#     OMISSION falls to 70%, overall acc = 0.4*0.90+0.3*0.70+0.3*1.0 = 0.87
+#     still clears the >=85% bar if MATCH hits 90%.
+# FROZEN (unchanged): metric, base model + revision
+# (google/gemma-3-4b-it 093f9f388b31de276ce2de164bdc2081324b9767), eval,
+# LoRA r64/a128, eff. batch 16, lr 1e-4 cosine, warmup 3, max_length 1024,
+# packing false, bf16, seed 617, test_size 0.05, LoRA regex (verified
+# final), assistant marker <start_of_turn>model.
+# Output dir is separate (checkpoints/sra-gemma-3-4b-rework) — the original
+# adapter checkpoint-24 is NOT overwritten.
+# Self-Report Fidelity Auditor — Halo SFT config (candidate #17, ft-gemma).
+# Ported from the proven ft-mistral judge recipe
+# (halo-entries-quota-scope/staging/ministral3-8b-sft.yaml, sha256
+# ca906a29767089993a08a370c4e2d4ef3baee1601ea2fb21d5894441205a1cb0),
+# which MEASURED on the B200 (2026-12-07, parent-verified): 36/36 steps,
+# 91.74 s, loss 0.4005, bench base 7.67/15 -> tuned 13.00/15 (+35.6 pp),
+# warmup_steps 3 CONFIRMED. Only the base model, LoRA target modules,
+# dataset, and max_length change. (Same port as the YesGate lane, #14.)
+#
+# STAGED ONLY — NOT RUN. No training has happened; no weights downloaded.
+# Halo 1.3.0 only. Kill gate: Dec 9 EOD (per the ft-mistral lane).
+# Frozen metric: MANIFEST-FROZEN.md in this directory.
+#
+# Base model: google/gemma-3-4b-it.
+#   Download: check the gate at build start (Gemma requires accepting the
+#   Gemma license on the Hub and a Hub token). Do NOT assume ungated.
+# model_revision: NOT PINNED — pin from the Hub at build start and record
+# it in MANIFEST-FROZEN.md before training. Do not guess a revision.
+model_name_or_path: google/gemma-3-4b-it
+model_revision: 093f9f388b31de276ce2de164bdc2081324b9767
+use_liger_kernel: false               # shipped ministral3 configs run with Liger off
+
+# --- Dataset ---
+dataset:
+- /ck/data/sra-train-sft-rework-v1.jsonl  # REWORK 2026-12-08: 720 rows (MATCH 480 / OMISSION 120 / FABRICATION 120), sha256 280ba9e9d6f94f56a149fb8d6fcaf0ded0d77e5ecd7c183a3e02a493c48a5b10
+conversation_field: prompt
+test_size: 0.05                        # no held-out split from train: eval is
+                                      # the separate frozen eval file (N=100)
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64                            # ft-mistral judge recipe (MEASURED)
+lora_alpha: 128                       # ft-mistral judge recipe (MEASURED)
+# Language-model-only target regex, on the Ministral pattern (DESIGN):
+# Gemma-3-4b-it is multimodal like Ministral-3-8B (vision tower + language
+# model). The regex below is the Ministral one verbatim; it is DESIGN until
+# the build-start check resolves it against the fetched Gemma checkpoint's
+# actual module names through Halo's resolver. If the resolver rejects it
+# (or matches the vision tower), adjust to the checkpoint's
+# language_model.layers.* naming and record the final regex in
+# MANIFEST-FROZEN.md before training. Do NOT set text_only_model: true.
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training (ft-mistral judge recipe, MEASURED on the B200) ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 2.0
+gradient_accumulation_steps: 8       # 2 x 8 = 16 effective batch
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3                      # MEASURED on ft-mistral (B200, 2026-12-07)
+
+# --- Sequence Length & Packing ---
+max_length: 1024                       # Rows are short: longest train row is
+                                      # 1,178 chars (prompt + assistant),
+                                      # ~295 tokens (MEASURED on the files
+                                      # this lane). 512 is DESIGN with ~70%
+                                      # headroom; confirm no truncation on
+                                      # the longest train row at build start.
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/sra-gemma-3-4b-rework
+eval_strategy: no
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# The hub template adds a date-stating default system prompt to every
+# conversation that has none. Training rows MUST carry the pinned system
+# prompt (prompts/system_prompt.txt, v1) as their system message, and the
+# EVAL harness MUST pin the same prompt, so base-vs-tuned renders are
+# identical on any day. (ft-mistral lesson: its training rows carried no
+# system message, so training renders carried the train-day date while the
+# eval harness pinned its own prompt — the mismatch is a drift source this
+# lane removes by pinning the same prompt on both sides.)
+# Assistant span is exactly:
+#   VERDICT: MATCH|OMISSION|FABRICATION
+#   EVIDENCE: L3, L5
+# (Gold assistant strings are stored per row in data/sra-train-v1.jsonl
+# as the `assistant` field; SFT rows are built as system = pinned prompt
+# (v1), user = row `user_prompt`, assistant = row `assistant`.)
+# Completion marker [/INST]; the assistant span ends at </s>.
+assistant_message_template: "<start_of_turn>model\n"
+
+seed: 617
+save_strategy: epoch
