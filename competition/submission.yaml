@@ -72,7 +72,7 @@ finetune:
   generated_with: []    # labels exact by construction from the filings' own Item numbers; no model generated the data
   eval_command: "bash projects/ft-mistral-8k/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/ft-mistral-8k/data/eval.jsonl" # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
+  post: "https://x.com/WEAREGODWEARE/status/2130324057967239217"  # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
