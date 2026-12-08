@@ -6,12 +6,11 @@
 # (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
 # are. Section 7 also says which submission is judged.
 #
-# FILING STATUS (2026-12-08 ~03:40 EST): DRAFT, final_review false. The entry is verified
+# FILING STATUS (2026-12-08 ~06:20 EST, filing-gates coordinator): DRAFT, final_review false. The entry is verified
 # (Chancellor PASS + Chamberlain PASS) and the numbers below are MEASURED. The flip is a
-# separate PM step after the open gates clear: HF adapter publication (checkpoint repo
-# does not exist yet), writeup publication (writeup content prepared in staging; no
-# public URL yet), X post (finetune.post empty), and entry code in-branch
-# (projects/ft-mistral-judge/ files are named here but not yet pushed).
+# separate PM step after the open gates clear. Closed: HF adapter published (public,
+# commit ef16a38f, LFS oid verified), writeup public URL filled below, entry code
+# in-branch. Open gate: X post (finetune.post empty).
 
 schema: 1
 
@@ -64,7 +63,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "IAmGodIAm/ministral3-8b-chancellor-judge-lora" # HuggingFace repo with your checkpoint or adapter. NOT YET PUBLISHED - adapter upload owed (HF write scope NOT VERIFIED; no write attempted). Make it public for your final submission.
+  checkpoint: "IAmGodIAm/ministral3-8b-chancellor-judge-lora" # HuggingFace repo with your checkpoint or adapter. PUBLISHED (public, adapter commit ef16a38f, LFS oid 9c564854... verified 2026-12-08).
   recipe: "projects/ft-mistral-judge/ministral3-8b-sft.yaml" # path of the Halo config you trained with
   command: "whitehalo launch sft projects/ft-mistral-judge/ministral3-8b-sft.yaml --gpus 1" # the training command you ran. Its seed goes in result.seed.
   dataset: "IAmGodIAm/chancellor-judge-sft"           # where your FULL training dataset is, on HuggingFace (PUBLIC, revision cb834192cef40c93323c8912ae7831041c61b1ee, verified 2026-12-08)
@@ -88,7 +87,7 @@ partner:
 final_review: false
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. OWED - writeup content prepared in staging (WRITEUP.md); no public URL yet.
+writeup: "https://github.com/IAMGODIAM/halo/blob/ft-mistral/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. Public-fork blob URL; writeup content in-branch at competition/WRITEUP.md (5,265 chars).
 artifacts: []
 agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
 notes: "Measured submission. Chancellor PASS + Chamberlain PASS (both sign-offs in hand). Training ran on the host stack with the frozen recipe: LoRA r64/alpha128, 1 epoch, lr 1e-4 cosine, seed 617, 600 train / 40 dev / 15 bench / 40 holdout. Adapter hash-verified (safetensors sha256 9c564854d82376447ee1a80fedc0911904d90cfca3ea077169765468310e1963, 356,587,632 B). Base mean exact 7.67 matches the paired run; tuned 13.00. Second-seat recount 12/12 MATCH. final_review stays false until the HF adapter is public, the writeup URL exists, and the X post is in."
