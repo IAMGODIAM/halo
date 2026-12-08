@@ -1,0 +1,35 @@
+# Chancellor Judge, Nemotron port — draft submission manifest.
+# Status: DRAFT. final_review is FALSE. Do NOT file this submission.
+# Results are blank (NOT MEASURED) until the paired eval runs on the GPU.
+finetune:
+  base:
+    repo: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+    revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+  adapter:
+    repo: IAmGodIAm/chancellor-judge-nemotron-lora
+    revision: null  # TBD at publish time — record the Hub revision here.
+  recipe: projects/chancellor-nemotron/nemotron-sft.yaml
+  dataset: IAmGodIAm/chancellor-judge-sft
+results:
+  eval:
+    n: 15
+    base_exact: null  # NOT MEASURED
+    tuned_exact: null  # NOT MEASURED
+    seeds:
+      617: null
+      618: null
+      619: null
+  holdout:
+    n: 40
+    base_exact: null  # NOT MEASURED
+    tuned_exact: null  # NOT MEASURED
+    seeds:
+      617: null
+      618: null
+      619: null
+  false_accepts_tuned: null  # NOT MEASURED
+  receipts: projects/chancellor-nemotron/evidence/receipts.jsonl
+  checkpoint: projects/chancellor-nemotron/evidence/checkpoint.json
+final_review: false
+finetune:
+  post: ""

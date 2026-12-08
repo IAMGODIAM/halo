@@ -1,0 +1,55 @@
+# H100 fit variant — STEP 1 of the fit try sequence (see fit/README.md).
+# Derived from ../nemotron-sft.yaml (the frozen recipe). Free moves only:
+# micro-batch 2 -> 1 with accumulation 8 -> 16 (effective batch unchanged at 16),
+# gradient checkpointing ON. Nothing that changes the trained artifact.
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+model_revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+
+dataset:
+- ./projects/chancellor-nemotron/data/train.jsonl
+conversation_field: prompt
+test_size: 0.05
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+max_length: 1024
+packing: false
+
+output_dir: checkpoints/chancellor-nemotron-h100fit
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+dataloader_num_workers: 4
+
+chat_template: projects/chancellor-nemotron/nemotron-chat.jinja
+force_chat_template: true
+enable_thinking: false
+pad_token: <unk>
+
+seed: 617
+save_strategy: epoch

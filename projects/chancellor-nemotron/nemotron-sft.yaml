@@ -1,0 +1,92 @@
+# Chancellor Judge, Nemotron port — frozen SFT recipe (single-GPU adaptation).
+#
+# Base: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16, pinned revision
+# a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (read live from the Hub 2026-12-07;
+# model card: agent-docs/models/nemotron-h.md on the competition branch).
+# Task, data, and verdict taxonomy are shared with the ft-meta Chancellor
+# entry (Sarah, IAMGODIAM/halo projects/chancellor/) — the port changes the
+# model, not the task. See README.md for the port record and the deviations.
+#
+# Deviations from the Halo ep8 LoRA recipe (examples/sft/nemotron_h/
+# nemotron-3.5-lightning-ep8-lora.yaml), stated not hidden:
+#  * Single GPU, no expert parallelism: the ep8 recipe trains on 8 GPUs
+#    with native grouped expert-LoRA (up_proj/down_proj peeled into the
+#    EP layers). This port LoRAs attention (q/k/v/o) + Mamba (in/out_proj)
+#    only and leaves the routed experts, the shared expert, the router,
+#    and the MTP head frozen. That is a recipe choice, not an oversight:
+#    the EP machinery is Halo's trainer, not a standalone script.
+#  * LoRA r64/alpha128 (the ft-meta entry's shape), not the ep8 recipe's
+#    r32/alpha64 — the paired comparison holds the recipe constant
+#    across the two model families.
+#  * max_length 1024 (the ft-meta shape), not 16384 — the judge rows are
+#    short; the fit test's preflight measures the real token lengths.
+model_name_or_path: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+model_revision: a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+
+# --- Dataset ---
+dataset:
+- ./projects/chancellor-nemotron/data/train.jsonl
+conversation_field: prompt
+test_size: 0.05
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+# Attention (6/52 layers) + Mamba mixer (23/52 layers) only. PEFT matches
+# by module-name suffix; the routed experts (up_proj/down_proj), the
+# shared expert, the router, and the MTP head (mtp.*) stay frozen.
+# The fit test and the trainer both assert the matched set contains
+# attention AND mixer modules and nothing with mtp/vision in the name.
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+# --- Sequence Length & Packing ---
+max_length: 1024
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/chancellor-judge-nemotron
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# The Hub template verbatim at the pinned revision, stored as
+# nemotron-chat.jinja beside this file. Rendered with
+# enable_thinking=false in training and eval alike, so the model
+# answers directly after an empty <think></think> block.
+chat_template: projects/chancellor-nemotron/nemotron-chat.jinja
+force_chat_template: true
+enable_thinking: false
+# The tokenizer pads with its eos (<|im_end|>); the release's config
+# records <unk> as the pad id, so the port pads with <unk> (per the
+# Halo model card) and the export keeps it.
+pad_token: <unk>
+
+seed: 617
+save_strategy: epoch
