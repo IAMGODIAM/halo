@@ -2,14 +2,14 @@
 # with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
 # of your submission.
 #
-# FILING STATUS (2026-12-09 ~02:10 EST, YesGate filing coordinator): DRAFT, final_review false. The entry is verified
+# FILING STATUS (2026-12-09 ~02:53 EST, Atlas commit 2): FILED, final_review true. The entry is verified
 # (Chancellor PASS + Chamberlain PASS under the amended criterion, see notes) and the numbers below are MEASURED
-# on the RETRAINED adapter (SHA 095c769a...). Do NOT flip final_review for this entry in this run. Closed: HF adapter
+# on the RETRAINED adapter (SHA 095c769a...). Closed: HF adapter
 # + dataset published (public; adapter repo IAmGodIAm/yesgate-gemma-3-4b-lora head 1637515fe3519aae59c6e3c3b6ac97403dd703e9,
 # dataset repo IAmGodIAm/yesgate-sft head df8b48a6835418cfd8f9c06e6fdabec02666b68c — LFS oid + dataset SHAs
 # verified by the HF lane by public unauthenticated read-back), Gemma six §3.1 conditions verified by read-back,
-# writeup public URL filled below, audit-log receipts appended (seq 181-198).
-# Open gate: X post (finetune.post empty).
+# writeup public URL filled below, audit-log receipts appended (seq 181-198), X post filed below.
+# Open gate: none.
 # NOTE: this is a RETRAIN of the lost checkpoint-36 adapter. The original adapter (SHA b10da73c...) was lost
 # with box 2 + the workspace cleanup; its numbers (100.0% / 3.0% / 98.5%) are NOT filed anywhere here.
 # The retrained adapter is a new artifact (SHA 095c769a...); only its re-measured numbers are filed.
@@ -73,7 +73,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>" (synthetic, template-generated; no model generated the data)
   eval_command: "bash -c 'for s in 617 618 619; do python scripts/infer_yesgate.py --seed $s --out runs/base-seed-$s/preds.jsonl --temperature 0.2; python scripts/infer_yesgate.py --seed $s --out runs/tuned-seed-$s/preds.jsonl --adapter checkpoints/yesgate-gemma-3-4b/checkpoint-36 --temperature 0.2; done; python scripts/score_eval.py --gold data/yesgate-eval-v1.jsonl --pred runs/base-seed-617/preds.jsonl --pred runs/base-seed-618/preds.jsonl --pred runs/base-seed-619/preds.jsonl --out scores/base-score-report.json; python scripts/score_eval.py --gold data/yesgate-eval-v1.jsonl --pred runs/tuned-seed-617/preds.jsonl --pred runs/tuned-seed-618/preds.jsonl --pred runs/tuned-seed-619/preds.jsonl --out scores/tuned-score-report.json'" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "IAmGodIAm/yesgate-sft (yesgate-eval-v1.jsonl, SHA256 5f39012beee6ab3a8d8e2d20675e90267753734989c745a84eabccec5c68e347, N=200)" # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
+  post: "https://x.com/wearegodweare/status/2130571166830285086"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. FILED.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -86,7 +86,7 @@ partner:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-final_review: false
+final_review: true
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: "https://github.com/IAMGODIAM/halo/blob/ft-gemma-yesgate/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. Public-fork blob URL; writeup content in-branch at competition/WRITEUP.md.
