@@ -2,15 +2,14 @@
 # with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
 # of your submission.
 #
-# FILING STATUS (2026-12-08 ~14:15 EST, WeedID filing coordinator): DRAFT, final_review false. The entry is verified
-# (Chancellor PASS + Chamberlain PASS) and the numbers below are MEASURED. Do NOT flip
-# final_review for this entry in this run. Closed: HF adapter + dataset published (public;
+# FILING STATUS (2026-12-09 ~02:59 EST, Atlas commit 2): FILED, final_review true. The entry is verified
+# (Chancellor PASS + Chamberlain PASS) and the numbers below are MEASURED. Closed: HF adapter + dataset published (public;
 # adapter repo IAmGodIAm/weedid-gemma-3-4b-lora head 60e187ccb9a5c2d1eb3a05091ef740b877981cad,
 # dataset repo IAmGodIAm/weedid-sft head bc582c95e1a606d5b1170107f10d9adc7fe1db33 — LFS oids
 # verified by the HF lane and re-verified by the coordinator by public read-back),
 # Gemma six §3.1 conditions verified by read-back,
-# writeup public URL filled below, entry code in-branch, audit-log receipts appended (seq 163-180).
-# Open gate: X post (finetune.post empty).
+# writeup public URL filled below, entry code in-branch, audit-log receipts appended (seq 163-180), X post filed below.
+# Open gate: none.
 # NOTE: the dataset repo publishes the frozen eval split ONLY (eval.parquet). The SFT train file
 # (weedid-sft-train.parquet, 14,002 rows) is NOT preserved — built on box 2, gone with its
 # termination; see limitations caveat (4).
@@ -74,7 +73,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>" (field photographs; no model generated the data)
   eval_command: "bash projects/weedid/weedid-eval-run.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "IAmGodIAm/weedid-sft (eval.parquet, SHA256 ce6903c4a3a0e289008161a8e2aa2f3d26bea8a0876c4abad98eae6163e78d4d, N=3507)" # where your eval data is. Scores for the base model and yours go in result.baseline/.value (eval.parquet is binary and cannot be pushed in-branch via the snapshot tool; it is public in the dataset repo)
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
+  post: "https://x.com/wearegodweare/status/2130572489273077815"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. FILED.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -87,12 +86,12 @@ partner:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-final_review: false
+final_review: true
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: "https://github.com/IAMGODIAM/halo/blob/ft-gemma-weedid/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. Public-fork blob URL; writeup content in-branch at competition/WRITEUP.md.
 artifacts: []
-agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
+agents: [{name: "Muse", model: "Muse Spark 1.3"}, {name: "Q", model: "Q"}, {name: "Wabi", model: "Wabi"}, {name: "Grok", model: "Grok"}] # coding agents used — a team across platforms, Atlas (Muse) as project manager
 notes: "Measured submission. Chancellor PASS + Chamberlain PASS (both sign-offs in hand; Chamberlain lane completed 2026-12-08 18:58:21 UTC, findings halo-weedid-verification-2026-12-08.md). The submittable artifacts are the three checkpoint-832 adapters (seeds 617/618/619), SHAs 0fc4d61b616a22268af96321435f852285559f6c45335c8ed56ee17dd5b624cc / 026e2c825c00c575bff3f6ef26d8e4415abae67e0ae6b50c35d0ea4cb07ab45c / 3577ffd3a8f5c9efad75a915d3dd861906145d1f7661692de300a9cf241ea928 (each 59,675,960 B; recomputed independently by the eval lane and the verification lane on the box). Base google/gemma-3-4b-it, revision 093f9f388b31de276ce2de164bdc2081324b9767. Eval N=3507, greedy decode: base 0.0955 (335/3507); tuned 0.9145 / 0.9139 / 0.9147; mean 0.9144; delta +81.88 pp. HF adapter repo IAmGodIAm/weedid-gemma-3-4b-lora public, head 60e187ccb9a5c2d1eb3a05091ef740b877981cad (three checkpoint-832 adapters, LFS oids verified). HF dataset repo IAmGodIAm/weedid-sft public, head bc582c95e1a606d5b1170107f10d9adc7fe1db33 (eval.parquet only — the SFT train file is NOT preserved, see limitations). Do NOT flip final_review in this run - the X post is a separate step after the artifacts are pushed, and the flip follows the verified post."
 limitations: "CAVEATS, STATED PLAINLY (none changes the verdict): (1) THE adapter_config.json IS RECONSTRUCTED, NOT BYTE-IDENTICAL TO THE ORIGINAL. The box-2 preservation copied only the three adapter_model.safetensors files to box 1; the original config files are gone with box 2's termination. The config was rebuilt from the frozen SFT recipe with PEFT 0.22.0 (SHA256 49e62e3e32ef541a804518ef7769f43b43ce94d869ba8dbbeafc164bd9c10cf6; original recorded SHA be4c84837dd73d7dc4a4056c652aee33692ad47f1fc936970f419a8f51b2e512). Functional correctness is confirmed by the eval and the independent Chamberlain re-run. (2) THE SFT RECEIPT IS RETROSPECTIVE. SFT ran on box 2; no training log survives on box 1. The adapters' weights are SHA-verified; the training itself is not re-verified. The exact SFT launch invocation was not preserved. (3) SECONDARY METRIC NOT MEASURED. Weed-vs-crop binary accuracy on Plant Seedlings (N=795) was not measured; the frozen bar does not depend on it. (4) SFT TRAIN FILE NOT PRESERVED. The train file (weedid-sft-train.parquet, 14,002 rows, recorded SHA256 58aacc147ffb649b98215e50402f332d5120922c03712e06a6cea6132dcd365b) was built on box 2 and is gone with that box's termination; no copy was located on box 1 or in the workspace. The dataset repo IAmGodIAm/weedid-sft publishes the frozen eval split only (eval.parquet, 3,507 rows), with the gap stated plainly in its README. The training data itself cannot be re-published from any surviving copy. Chinee apple is the weakest tuned class (~0.795), mostly confused with Negative."
 extra: {model: "google/gemma-3-4b-it"} # every value under extra is a quoted string
