@@ -74,7 +74,7 @@ finetune:
   generated_with: []    # template-generated data from our own code; no model generated the data
   eval_command: "bash projects/ft-mistral-alt6/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/ft-mistral-alt6/data/eval.jsonl" # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""  # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. NOT YET POSTED — draft in competition/X-POST-DRAFT.md.
+  post: "https://x.com/wearegodweare/status/2131162193496310175"  # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
