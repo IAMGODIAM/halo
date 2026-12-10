@@ -72,7 +72,7 @@ finetune:
   generated_with: []    # templated synthetic Judge cases; no model generated the data
   eval_command: "bash projects/ft-inkling-judge/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/ft-inkling-judge/data/eval.jsonl" # where your eval data is. Scores for the base model and yours go in result.baseline/.value (bench; holdout at projects/ft-inkling-judge/data/holdout.jsonl)
-  post: ""  # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. TBD — X post not posted.
+  post: "https://x.com/wearegodweare/status/2131161985706577962"  # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
