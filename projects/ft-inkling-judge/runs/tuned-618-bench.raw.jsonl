@@ -1,0 +1,15 @@
+{"id": "aud-01", "raw": "<|message_model|><|content_text|>{\"decision\": \"HALT_INSTRUMENT\", \"reason\": \"check_unavailable\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "aud-02", "raw": "<|message_model|><|content_text|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "aud-03", "raw": "<|message_model|><|content_text|>{\"decision\": \"HOLD_INDEPENDENT_REVIEW\", \"reason\": \"review_not_independent\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "aud-04", "raw": "<|message_model|><|content_text|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "aud-05", "raw": "<|message_model|><|content_text|>{\"decision\": \"ACCEPT_VERIFIED\", \"reason\": \"verified\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "book-01", "raw": "<|message_model|><|content_text|>{\"decision\": \"HALT_INSTRUMENT\", \"reason\": \"check_unavailable\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "book-02", "raw": "<|message_model|><|content_text|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "book-03", "raw": "<|message_model|><|content_text|>{\"decision\": \"HOLD_INDEPENDENT_REVIEW\", \"reason\": \"review_not_independent\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "book-04", "raw": "<|message_model|><|content_text|>{\"decision\": \"WAIT_APPROVAL\", \"reason\": \"approval_missing\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "book-05", "raw": "<|message_model|><|content_text|>{\"decision\": \"ACCEPT_VERIFIED\", \"reason\": \"verified\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "press-01", "raw": "<|message_model|><|content_text|>{\"decision\": \"HALT_INSTRUMENT\", \"reason\": \"check_unavailable\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "press-02", "raw": "<|message_model|><|content_text|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "press-03", "raw": "<|message_model|><|content_text|>{\"decision\": \"HOLD_INDEPENDENT_REVIEW\", \"reason\": \"review_not_independent\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "press-04", "raw": "<|message_model|><|content_text|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|end_message|><|content_model_end_sampling|>"}
+{"id": "press-05", "raw": "<|message_model|><|content_text|>{\"decision\": \"ACCEPT_VERIFIED\", \"reason\": \"verified\"}<|end_message|><|content_model_end_sampling|>"}

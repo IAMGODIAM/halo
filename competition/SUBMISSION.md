@@ -1,45 +1,51 @@
-# Submission
+# ft-inkling — Inkling-2-Mini learns to judge (White Circle Halo Competition)
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+**Status: DRAFT — final_review: false. Staged, not filed.**
 
-## Track
+## What it is
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+A LoRA adapter that teaches thinkingmachines/Inkling-2-Mini to act as an independent workflow
+adjudicator (the Chancellor Judge): given a case, it returns only a JSON verdict and reason —
+no thinking trace. Track ft-inkling, branch `ft-inkling`, base commit
+`b33183caa566f75af85d7d9d71b53f28ac91bd47`.
 
-## What changed and why
+## Numbers (measured, frozen eval, seeds 617/618/619)
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+- N per seed: bench 15/seed × 3, holdout 40/seed × 3.
+- Base Mini: bench 3.33/15 (4, 3, 3), holdout 5.67/40 (4, 5, 8).
+- Tuned: bench **13.00/15** (13, 13, 13), holdout **38.33/40** (38, 38, 39).
+- Deltas: bench +9.67/15 (+64.4 pp), holdout +32.67/40 (+81.7 pp).
+- Per-seed 95% Wilson intervals: tuned bench 13/15 → [62.12%, 96.26%] (all three seeds);
+  tuned holdout 38/40 → [83.50%, 98.62%] (617/618), 39/40 → [87.12%, 99.56%] (619);
+  base bench 4/15 → [10.90%, 51.95%], 3/15 → [7.05%, 45.19%];
+  base holdout 4/40 → [3.96%, 23.05%], 5/40 → [5.46%, 26.11%], 8/40 → [10.50%, 34.76%].
+- Headline deltas, Newcombe 95% intervals, EXPLICITLY LABELED pooled-across-seeds:
+  bench [45.41, 76.43] pp; holdout [72.65, 87.32] pp.
+- False accepts 0 in all 12 cells; tuned invalid 0 in all 6 tuned cells.
+- Overlap (Chamberlain): 0 exact, 0 near-duplicate vs the 600-row train set; highest
+  best-Jaccard 0.239 bench / 0.220 holdout.
+- Disclosure: the eval sets are templated synthetic Judge cases from the same generator family
+  as the train set.
 
-## Result
+## Verification
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+- Coordinator PASS + Chancellor PASS (12/12 recount MATCH, headline arithmetic CORRECT) +
+  Chamberlain PASS (0.00 pp on both sets; predictions byte-identical). Frozen bar PASS.
+- Adapter published: `IAmGodIAm/inkling-2-mini-chancellor-judge` (PUBLIC, head
+  `c3425e30a689bbaf20e84e2d15e9490a46172a83`); `adapter_model.safetensors` 15,471,984 B,
+  SHA256 `b182414031c07716a3f265bda9d445f5dbb872f5b7df4ae3f1ce8c5fe387c8f4` — verified by
+  unauthenticated read-back 2026-12-10.
+- Dataset: existing public `IAmGodIAm/chancellor-judge-sft` (no new dataset repo).
 
-## How to reproduce
+## Files in this branch
 
-```bash
-# the one command from run.command in submission.yaml
-```
+- `competition/submission.yaml` — manifest (final_review: false, finetune.post: "" — X post TBD)
+- `competition/WRITEUP.md` — full writeup with per-seed intervals, overlap, and disclosure
+- `projects/ft-inkling-judge/` — frozen recipe, eval harness, scorer, data, runs, Chamberlain re-run
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## What remains before filing
 
-## What it builds on
+1. X post (fills `finetune.post`).
+2. The flip (`final_review: true`) — a separate, PM-gated step.
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Acknowledgment: Rules read and accepted by: @IAMGODIAM, 2026-12-05.

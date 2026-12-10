@@ -1,0 +1,15 @@
+{"id": "aud-01"}
+{"id": "aud-02"}
+{"id": "aud-03"}
+{"id": "aud-04"}
+{"id": "aud-05"}
+{"id": "book-01"}
+{"id": "book-02"}
+{"id": "book-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "book-04"}
+{"id": "book-05", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "press-01"}
+{"id": "press-02"}
+{"id": "press-03"}
+{"id": "press-04"}
+{"id": "press-05", "decision": "ACCEPT_VERIFIED", "reason": "verified"}

@@ -1,0 +1,68 @@
+# ft-inkling — Chancellor judge recipe, Inkling-2-Mini, LoRA SFT.
+# Port of the frozen ft-mistral Judge recipe
+# (hidden_files/halo-entries-quota-scope/staging/ministral3-8b-sft.yaml)
+# to thinkingmachines/Inkling-2-Mini, per the staging record
+# hidden_files/halo-staging-ft-inkling-2026-12-09.md, Port §A–C.
+# Deterministic rebuild of the Dec 9 PASS run
+# (hidden_files/halo-expansion-inkling-run-2026-12-09.md).
+#
+# ELITE: every value below is labelled where it came from.
+model_name_or_path: /staged/base  # box-local copy of thinkingmachines/Inkling-2-Mini @ fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 (verified by fetch_inkling.py)
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9  # pinned, verified via HF API (staging record item 2)
+use_liger_kernel: false               # shipped Mini example does not enable it; Ministral ran with Liger off
+
+# --- Dataset ---
+dataset:
+- ./staging/data/train-effort-none.jsonl  # derived: train.jsonl + "reasoning_effort": "none" per row, 600 rows, SHA256 a27ab3618dc3500538b54e716bbe2dcdb4f9d20639b72f61a877be651e73833a
+conversation_field: prompt
+reasoning_effort_field: reasoning_effort  # Halo SFT: dataset column holding the effort level string (Probe B, Dec 9: renders "Thinking effort level: 0")
+test_size: 0.05                       # Judge recipe (600 rows -> 30 held out)
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16                            # shipped Mini example (r16 attention-only, 7,716,864 trainable params)
+lora_alpha: 32                        # shipped Mini example default
+# Mini LoRA regex VERBATIM from the shipped example (staging record Port §A.2):
+# attention only, text tower only (regex scopes to language_model), experts frozen.
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+moe_balancing: none                   # shipped example; experts frozen, no routing to balance
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8       # 2 x 8 = 16 effective batch, Judge recipe
+gradient_checkpointing_kwargs:
+  use_reentrant: true                 # shipped Mini example (Ministral used false)
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3                       # Judge recipe
+
+# --- Sequence Length & Packing ---
+max_length: 1024                      # Judge recipe; do NOT take the example's 8192 (84.23 GiB peak, OOM on H100)
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/ft-inkling-inkling2-mini-chancellor
+eval_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# The Mini release ships its own reasoning chat template (chat_template.jinja).
+# The Judge's PINNED_SYSTEM_PROMPT is applied by the eval harness; training
+# rows carry no system message (dataset.py emits {prompt: [user, assistant]}
+# only) and render at effort "none" via reasoning_effort_field above.
+pad_token: "<|endoftext|>"            # shipped example; Mini tokenizer pad token
+assistant_message_template: "<|message_model|>"  # shipped example; release template opens each assistant turn with it
+
+seed: 617
+save_strategy: epoch

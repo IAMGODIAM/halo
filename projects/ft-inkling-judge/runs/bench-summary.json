@@ -1,0 +1,91 @@
+{
+  "cells": {
+    "base-617-bench": {
+      "exact": 4,
+      "n": 15,
+      "invalid": 11,
+      "false_accept": 0
+    },
+    "base-617-holdout": {
+      "exact": 4,
+      "n": 40,
+      "invalid": 36,
+      "false_accept": 0
+    },
+    "base-618-bench": {
+      "exact": 3,
+      "n": 15,
+      "invalid": 12,
+      "false_accept": 0
+    },
+    "base-618-holdout": {
+      "exact": 5,
+      "n": 40,
+      "invalid": 35,
+      "false_accept": 0
+    },
+    "base-619-bench": {
+      "exact": 3,
+      "n": 15,
+      "invalid": 12,
+      "false_accept": 0
+    },
+    "base-619-holdout": {
+      "exact": 8,
+      "n": 40,
+      "invalid": 32,
+      "false_accept": 0
+    },
+    "tuned-617-bench": {
+      "exact": 13,
+      "n": 15,
+      "invalid": 0,
+      "false_accept": 0
+    },
+    "tuned-617-holdout": {
+      "exact": 38,
+      "n": 40,
+      "invalid": 0,
+      "false_accept": 0
+    },
+    "tuned-618-bench": {
+      "exact": 13,
+      "n": 15,
+      "invalid": 0,
+      "false_accept": 0
+    },
+    "tuned-618-holdout": {
+      "exact": 38,
+      "n": 40,
+      "invalid": 0,
+      "false_accept": 0
+    },
+    "tuned-619-bench": {
+      "exact": 13,
+      "n": 15,
+      "invalid": 0,
+      "false_accept": 0
+    },
+    "tuned-619-holdout": {
+      "exact": 39,
+      "n": 40,
+      "invalid": 0,
+      "false_accept": 0
+    }
+  },
+  "means": {
+    "base_bench": 3.3333333333333335,
+    "base_holdout": 5.666666666666667,
+    "tuned_bench": 13.0,
+    "tuned_holdout": 38.333333333333336
+  },
+  "bench_n": 15,
+  "holdout_n": 40,
+  "seeds": [
+    617,
+    618,
+    619
+  ],
+  "bar": "tuned beats base on both sets every seed",
+  "verdict": "PASS"
+}
