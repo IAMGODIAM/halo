@@ -1,0 +1,300 @@
+{"id": "eval-0000", "prediction": " (case-sensitive)\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/stations :: elevation_m"}
+{"id": "eval-0001", "prediction": " (camelCase)\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/invoices :: customer_id"}
+{"id": "eval-0002", "prediction": " (camelCase)\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/invoices :: due_date"}
+{"id": "eval-0003", "prediction": " (case-sensitive)\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/members/{id} :: memberSince"}
+{"id": "eval-0004", "prediction": " \u2014 camelCase format\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/observations :: recorded_at"}
+{"id": "eval-0005", "prediction": " (camelCase)\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/alerts/{id} :: station_id"}
+{"id": "eval-0006", "prediction": ""}
+{"id": "eval-0007", "prediction": " (case-sensitive)\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/alerts/{id} :: station_id"}
+{"id": "eval-0008", "prediction": " (case-sensitive)\n\nCLASS: BREAKING\nSURFACE: RESPONSE FIELD /v1/loans/{id} :: bookId"}
+{"id": "eval-0009", "prediction": " (case-sensitive)\n\nCLASS: BREAKING\nSURFACE: RESPONSE PATCH /v1/loans/{id} :: bookId"}
+{"id": "eval-0010", "prediction": " (camelCase)\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/loans/{id} :: book_id"}
+{"id": "eval-0011", "prediction": " \u2014 snake_case \u2192 camelCase\n\nCLASS: BREAKING\nSURFACE: FIELD /v1/observations :: tempC"}
+{"id": "eval-0012", "prediction": " (case-sensitive)\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/forecasts :: station_id"}
+{"id": "eval-0013", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY PARAMETER /v1/books :: author"}
+{"id": "eval-0014", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY PARAMETER GET /v1/forecasts :: station_id"}
+{"id": "eval-0015", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY PARAMETER GET /v1/invoices :: status"}
+{"id": "eval-0016", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAMETER /v1/invoices :: status"}
+{"id": "eval-0017", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAM station_id :: GET /v1/forecasts"}
+{"id": "eval-0018", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAM author :: GET /v1/books"}
+{"id": "eval-0019", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAM available :: GET /v1/books"}
+{"id": "eval-0020", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY PARAMETER /v1/invoices :: status"}
+{"id": "eval-0021", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAMETER GET /v1/forecasts :: days"}
+{"id": "eval-0022", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAMETER GET /v1/forecasts :: days"}
+{"id": "eval-0023", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY PARAMETER GET /v1/forecasts :: days"}
+{"id": "eval-0024", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAM member_id :: GET /v1/loans"}
+{"id": "eval-0025", "prediction": "\n\nCLASS: BREAKING\nSURFACE: QUERY_PARAM station_id :: GET /v1/forecasts"}
+{"id": "eval-0026", "prediction": ""}
+{"id": "eval-0027", "prediction": " in POST /v1/observations\n\nCLASS: BREAKING\nSURFACE: FIELD POST /v1/observations :: temp_c"}
+{"id": "eval-0028", "prediction": ""}
+{"id": "eval-0029", "prediction": " \u2014 now accepts \"low\", \"medium\", \"high\", and \"very high\" instead of numeric values.\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/observations :: humidity"}
+{"id": "eval-0030", "prediction": ""}
+{"id": "eval-0031", "prediction": " \u2014 now accepts \"low\", \"medium\", \"high\" and \"very_high\" values.\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/observations :: request field \"humidity\""}
+{"id": "eval-0032", "prediction": ""}
+{"id": "eval-0033", "prediction": ""}
+{"id": "eval-0034", "prediction": ""}
+{"id": "eval-0035", "prediction": ""}
+{"id": "eval-0036", "prediction": ""}
+{"id": "eval-0037", "prediction": ""}
+{"id": "eval-0038", "prediction": ""}
+{"id": "eval-0039", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD PATCH /v1/loans/{id} :: response.body.book_id"}
+{"id": "eval-0040", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/stations :: field name"}
+{"id": "eval-0041", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/books :: response field \"id\""}
+{"id": "eval-0042", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/books :: field isbn"}
+{"id": "eval-0043", "prediction": "\n\nCLASS: BREAKING\nSURFACE: RESPONSE /v1/plans :: name"}
+{"id": "eval-0044", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/invoices :: status"}
+{"id": "eval-0045", "prediction": "\n\nCLASS: BREAKING\nSURFACE: RESPONSE /v1/observations :: temp_c"}
+{"id": "eval-0046", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/invoices :: field id"}
+{"id": "eval-0047", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/invoices :: amount"}
+{"id": "eval-0048", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/members/{id} :: field active"}
+{"id": "eval-0049", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/invoices :: response field \"currency\""}
+{"id": "eval-0050", "prediction": "\n\nCLASS: BREAKING\nSURFACE: RESPONSE /v1/alerts :: active"}
+{"id": "eval-0051", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/subscriptions/{id} :: field id"}
+{"id": "eval-0052", "prediction": ""}
+{"id": "eval-0053", "prediction": ""}
+{"id": "eval-0054", "prediction": ""}
+{"id": "eval-0055", "prediction": ""}
+{"id": "eval-0056", "prediction": ""}
+{"id": "eval-0057", "prediction": ""}
+{"id": "eval-0058", "prediction": ""}
+{"id": "eval-0059", "prediction": ""}
+{"id": "eval-0060", "prediction": ""}
+{"id": "eval-0061", "prediction": ""}
+{"id": "eval-0062", "prediction": ""}
+{"id": "eval-0063", "prediction": ""}
+{"id": "eval-0064", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/plans :: interval"}
+{"id": "eval-0065", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/invoices :: field status"}
+{"id": "eval-0066", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/alerts :: field severity"}
+{"id": "eval-0067", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/plans :: interval"}
+{"id": "eval-0068", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/plans :: field interval"}
+{"id": "eval-0069", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/alerts :: severity"}
+{"id": "eval-0070", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/invoices :: field status"}
+{"id": "eval-0071", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/invoices :: field status"}
+{"id": "eval-0072", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/subscriptions/{id} :: status"}
+{"id": "eval-0073", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/forecasts :: condition"}
+{"id": "eval-0074", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/forecasts :: condition"}
+{"id": "eval-0075", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/invoices :: status"}
+{"id": "eval-0076", "prediction": "\n\nCLASS: BREAKING\nSURFACE: ENDPOINT /v1/plans :: GET"}
+{"id": "eval-0077", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/alerts"}
+{"id": "eval-0078", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/loans :: none"}
+{"id": "eval-0079", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/forecasts"}
+{"id": "eval-0080", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/stations :: endpoint"}
+{"id": "eval-0081", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET :: /v1/subscriptions/{id}"}
+{"id": "eval-0082", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD PATCH :: subscriptions/{id}"}
+{"id": "eval-0083", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/loans"}
+{"id": "eval-0084", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET :: /v1/subscriptions/{id}"}
+{"id": "eval-0085", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/loans :: none"}
+{"id": "eval-0086", "prediction": "\n\nCLASS: BREAKING\nSURFACE: ENDPOINT PATCH /v1/loans/{id}"}
+{"id": "eval-0087", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/plans :: endpoint"}
+{"id": "eval-0088", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/plans :: auth"}
+{"id": "eval-0089", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/observations :: auth"}
+{"id": "eval-0090", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/observations :: auth"}
+{"id": "eval-0091", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/invoices :: auth"}
+{"id": "eval-0092", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/plans :: auth"}
+{"id": "eval-0093", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD PATCH /v1/subscriptions/{id} :: auth"}
+{"id": "eval-0094", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/books :: auth"}
+{"id": "eval-0095", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD PATCH /v1/loans/{id} :: auth"}
+{"id": "eval-0096", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/members/{id} :: auth"}
+{"id": "eval-0097", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/loans :: auth"}
+{"id": "eval-0098", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/members/{id} :: auth"}
+{"id": "eval-0099", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD PATCH /v1/subscriptions/{id} :: auth"}
+{"id": "eval-0100", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/books :: tags"}
+{"id": "eval-0101", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/stations :: tags"}
+{"id": "eval-0102", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/alerts/{id} :: request_id"}
+{"id": "eval-0103", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/stations :: request_id"}
+{"id": "eval-0104", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/members/{id} :: locale"}
+{"id": "eval-0105", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/subscriptions/{id} :: version"}
+{"id": "eval-0106", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/invoices :: metadata"}
+{"id": "eval-0107", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/books :: version"}
+{"id": "eval-0108", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE PATCH /v1/loans/{id} :: updated_at"}
+{"id": "eval-0109", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/invoices :: request_id"}
+{"id": "eval-0110", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/invoices :: request_id"}
+{"id": "eval-0111", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/loans :: field tags"}
+{"id": "eval-0112", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/plans :: tags"}
+{"id": "eval-0113", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE /v1/plans :: updated_at"}
+{"id": "eval-0114", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: RESPONSE PATCH /v1/subscriptions/{id} :: tags"}
+{"id": "eval-0115", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/alerts/{id} :: offset"}
+{"id": "eval-0116", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/stations :: offset"}
+{"id": "eval-0117", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/plans :: fields"}
+{"id": "eval-0118", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/loans :: limit"}
+{"id": "eval-0119", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/observations :: limit"}
+{"id": "eval-0120", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER PATCH /v1/subscriptions/{id} :: include_archived"}
+{"id": "eval-0121", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/invoices :: fields"}
+{"id": "eval-0122", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER GET /v1/members/{id} :: offset"}
+{"id": "eval-0123", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/invoices :: offset"}
+{"id": "eval-0124", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY_PARAM include_archived :: boolean"}
+{"id": "eval-0125", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER GET /v1/loans :: include_archived"}
+{"id": "eval-0126", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/loans :: sort"}
+{"id": "eval-0127", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/invoices :: limit"}
+{"id": "eval-0128", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/plans :: limit"}
+{"id": "eval-0129", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/plans :: sort"}
+{"id": "eval-0130", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/forecasts :: condition"}
+{"id": "eval-0131", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/invoices :: field status"}
+{"id": "eval-0132", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/alerts :: field severity"}
+{"id": "eval-0133", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/invoices :: field status"}
+{"id": "eval-0134", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: FIELD severity :: POST /v1/alerts"}
+{"id": "eval-0135", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/plans :: field interval"}
+{"id": "eval-0136", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/alerts :: field severity"}
+{"id": "eval-0137", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER `condition` :: GET /v1/forecasts"}
+{"id": "eval-0138", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/plans :: field interval"}
+{"id": "eval-0139", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/alerts :: field severity"}
+{"id": "eval-0140", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: FIELD status :: GET /v1/subscriptions/{id}"}
+{"id": "eval-0141", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/alerts :: field severity"}
+{"id": "eval-0142", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/forecasts :: field condition"}
+{"id": "eval-0143", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER GET /v1/forecasts :: condition"}
+{"id": "eval-0144", "prediction": " introduced\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/books :: deprecated"}
+{"id": "eval-0145", "prediction": "\n\nCLASS: BREAKING\nSURFACE: ENDPOINT /v1/invoices :: deprecated"}
+{"id": "eval-0146", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/members/{id} :: deprecated"}
+{"id": "eval-0147", "prediction": " introduced\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/invoices :: deprecated"}
+{"id": "eval-0148", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD POST /v1/observations :: deprecated"}
+{"id": "eval-0149", "prediction": "\nCLASS: BREAKING\nSURFACE: METHOD PATCH /v1/subscriptions/{id} :: deprecated"}
+{"id": "eval-0150", "prediction": " introduced\n\nCLASS: BREAKING\nSURFACE: ENDPOINT /v1/invoices :: deprecated"}
+{"id": "eval-0151", "prediction": " provided\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/loans"}
+{"id": "eval-0152", "prediction": " introduced\n\nCLASS: NON-BREAKING\nSURFACE: ENDPOINT POST /v1/books :: deprecated"}
+{"id": "eval-0153", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/members/{id} :: deprecated"}
+{"id": "eval-0154", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/alerts/{id} :: deprecated"}
+{"id": "eval-0155", "prediction": "\n\nCLASS: BREAKING\nSURFACE: METHOD PATCH /v1/subscriptions/{id} :: deprecated"}
+{"id": "eval-0156", "prediction": "\nCLASS: BREAKING\nSURFACE: METHOD GET /v1/subscriptions/{id} :: deprecated"}
+{"id": "eval-0157", "prediction": " introduced\n\nCLASS: BREAKING\nSURFACE: ENDPOINT POST /v1/loans :: deprecated"}
+{"id": "eval-0158", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER severity :: GET /v1/alerts/{id}"}
+{"id": "eval-0159", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/invoices :: field id"}
+{"id": "eval-0160", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PATH /v1/subscriptions/{id} :: id"}
+{"id": "eval-0161", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER id :: /v1/books"}
+{"id": "eval-0162", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER /v1/stations :: id"}
+{"id": "eval-0163", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER /v1/stations :: name"}
+{"id": "eval-0164", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER plan_id :: GET /v1/subscriptions/{id}"}
+{"id": "eval-0165", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: FIELD POST /v1/books :: id"}
+{"id": "eval-0166", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER station_id :: GET /v1/alerts/{id}"}
+{"id": "eval-0167", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: FIELD /v1/alerts :: id"}
+{"id": "eval-0168", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: FIELD customer_id :: POST /v1/invoices"}
+{"id": "eval-0169", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD PATCH /v1/loans/{id} :: field book_id"}
+{"id": "eval-0170", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER /v1/invoices :: currency"}
+{"id": "eval-0171", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: PARAMETER station_id :: GET /v1/alerts/{id}"}
+{"id": "eval-0172", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: REQUEST FIELD `dry_run` :: POST /v1/books"}
+{"id": "eval-0173", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD PATCH /v1/subscriptions/{id} :: metadata"}
+{"id": "eval-0174", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/invoices :: notes"}
+{"id": "eval-0175", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: REQUEST BODY :: metadata"}
+{"id": "eval-0176", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/observations :: tags"}
+{"id": "eval-0177", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD PATCH /v1/loans/{id} :: dry_run"}
+{"id": "eval-0178", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/invoices :: field tags"}
+{"id": "eval-0179", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: REQUEST FIELD dry_run :: POST /v1/loans"}
+{"id": "eval-0180", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/invoices :: notes"}
+{"id": "eval-0181", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/plans :: field tags"}
+{"id": "eval-0182", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/plans :: field tags"}
+{"id": "eval-0183", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: REQUEST FIELD metadata :: POST /v1/books"}
+{"id": "eval-0184", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST :: /v1/alerts"}
+{"id": "eval-0185", "prediction": " added\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/plans :: field tags"}
+{"id": "eval-0186", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/subscriptions/{id} :: query_params, response.total"}
+{"id": "eval-0187", "prediction": " body.\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/books :: page, per_page; RESPONSE FIELD /v1/books :: total"}
+{"id": "eval-0188", "prediction": " body\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/subscriptions/{id} :: query_params, response_body"}
+{"id": "eval-0189", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/alerts/{id} :: page, per_page"}
+{"id": "eval-0190", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/forecasts :: page, per_page\nSURFACE: RESPONSE FIELD /v1/forecasts :: total"}
+{"id": "eval-0191", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/members/{id} :: page,per_page"}
+{"id": "eval-0192", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/books :: page, per_page | RESPONSE /v1/books :: total"}
+{"id": "eval-0193", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/subscriptions/{id} :: query_params, response_body"}
+{"id": "eval-0194", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/books :: page, per_page"}
+{"id": "eval-0195", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY /v1/members/{id} :: page,per_page"}
+{"id": "eval-0196", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/plans :: query_params, response.total"}
+{"id": "eval-0197", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/subscriptions/{id} :: page,per_page"}
+{"id": "eval-0198", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD GET /v1/invoices :: query_params, response_field"}
+{"id": "eval-0199", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: QUERY PARAMETER /v1/books :: page, per_page; RESPONSE FIELD /v1/books :: total"}
+{"id": "eval-0200", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/invoices/{id}/void"}
+{"id": "eval-0201", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/holds :: holds"}
+{"id": "eval-0202", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id}/acknowledge"}
+{"id": "eval-0203", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT POST /v1/loans/{id}/renew"}
+{"id": "eval-0204", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/climate :: monthly_climate_normals"}
+{"id": "eval-0205", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/subscriptions :: POST"}
+{"id": "eval-0206", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: METHOD /v1/invoices/{id}/void"}
+{"id": "eval-0207", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id}/acknowledge"}
+{"id": "eval-0208", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/payments ::"}
+{"id": "eval-0209", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/fines ::"}
+{"id": "eval-0210", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/holds :: holds"}
+{"id": "eval-0211", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/holds ::"}
+{"id": "eval-0212", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/payments ::"}
+{"id": "eval-0213", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/climate :: monthly_climate_normals"}
+{"id": "eval-0214", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/fines :: POST"}
+{"id": "eval-0215", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/climate :: monthly_climate_normals"}
+{"id": "eval-0216", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/payments ::"}
+{"id": "eval-0217", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/credits :: POST"}
+{"id": "eval-0218", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/credits"}
+{"id": "eval-0219", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id}/acknowledge"}
+{"id": "eval-0220", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/books/{id}"}
+{"id": "eval-0221", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT PATCH /v1/stations/{id} :: location"}
+{"id": "eval-0222", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT PATCH /v1/stations/{id} :: location"}
+{"id": "eval-0223", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/plans/{id} :: price"}
+{"id": "eval-0224", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT DELETE /v1/invoices/{id}"}
+{"id": "eval-0225", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id} :: none"}
+{"id": "eval-0226", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id} :: DELETE"}
+{"id": "eval-0227", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/stations/{id} :: location"}
+{"id": "eval-0228", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT DELETE /v1/members/{id} :: none"}
+{"id": "eval-0229", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT PATCH /v1/books/{id}"}
+{"id": "eval-0230", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT DELETE /v1/invoices/{id}"}
+{"id": "eval-0231", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT DELETE /v1/invoices/{id}"}
+{"id": "eval-0232", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: METHOD DELETE /v1/members/{id}"}
+{"id": "eval-0233", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/members/{id} :: DELETE"}
+{"id": "eval-0234", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/stations/{id} :: location"}
+{"id": "eval-0235", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id} :: DELETE"}
+{"id": "eval-0236", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT DELETE /v1/invoices/{id} :: none"}
+{"id": "eval-0237", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/members/{id}"}
+{"id": "eval-0238", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id}"}
+{"id": "eval-0239", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: METHOD /v1/members/{id} :: DELETE"}
+{"id": "eval-0240", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/authors :: none"}
+{"id": "eval-0241", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/authors ::"}
+{"id": "eval-0242", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/tax-rates ::"}
+{"id": "eval-0243", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/recommendations :: POST"}
+{"id": "eval-0244", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/exports ::"}
+{"id": "eval-0245", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/tax-rates ::"}
+{"id": "eval-0246", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/webhooks"}
+{"id": "eval-0247", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/webhooks"}
+{"id": "eval-0248", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/webhooks :: none"}
+{"id": "eval-0249", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/tax-rates ::"}
+{"id": "eval-0250", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/recommendations :: POST"}
+{"id": "eval-0251", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/radar :: layers"}
+{"id": "eval-0252", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/radar ::"}
+{"id": "eval-0253", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/recommendations :: -"}
+{"id": "eval-0254", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/webhooks"}
+{"id": "eval-0255", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/webhooks"}
+{"id": "eval-0256", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/authors ::"}
+{"id": "eval-0257", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/authors :: authors"}
+{"id": "eval-0258", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/tax-rates ::"}
+{"id": "eval-0259", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/authors :: none"}
+{"id": "eval-0260", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT alert.issued :: POST /v1/webhooks"}
+{"id": "eval-0261", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/webhooks :: event"}
+{"id": "eval-0262", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT alert.issued :: POST /v1/webhooks"}
+{"id": "eval-0263", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT alert.expired :: POST /v1/webhooks"}
+{"id": "eval-0264", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT `payment.failed` :: POST /v1/webhooks"}
+{"id": "eval-0265", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: METHOD POST /v1/webhooks :: event"}
+{"id": "eval-0266", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT `hold.ready` :: POST /v1/webhooks"}
+{"id": "eval-0267", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT payment.failed :: webhook"}
+{"id": "eval-0268", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: EVENT loan.overdue :: POST /v1/webhooks"}
+{"id": "eval-0269", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/webhooks :: event"}
+{"id": "eval-0270", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: EVENT /v1/webhooks :: payment.failed"}
+{"id": "eval-0271", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: EVENT subscription.cancelled :: /v1/webhooks"}
+{"id": "eval-0272", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: EVENT subscription.cancelled :: /v1/webhooks"}
+{"id": "eval-0273", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT hold.ready :: POST /v1/webhooks"}
+{"id": "eval-0274", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT station.offline :: POST /v1/webhooks"}
+{"id": "eval-0275", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT invoice.paid :: webhook"}
+{"id": "eval-0276", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT `invoice.paid` :: /v1/webhooks"}
+{"id": "eval-0277", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT `hold.ready` :: POST /v1/webhooks"}
+{"id": "eval-0278", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: EVENT subscription.cancelled :: /v1/webhooks"}
+{"id": "eval-0279", "prediction": "\n\nCLASS: NON-BREAKING\nSURFACE: EVENT station.offline :: POST /v1/webhooks"}
+{"id": "eval-0280", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/plans/{id}/subscribers"}
+{"id": "eval-0281", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id}/history"}
+{"id": "eval-0282", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/subscriptions/{id}/invoices"}
+{"id": "eval-0283", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/subscriptions/{id}/invoices"}
+{"id": "eval-0284", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/books/{id}/loans ::"}
+{"id": "eval-0285", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/plans/{id}/subscribers"}
+{"id": "eval-0286", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/subscriptions/{id}/invoices"}
+{"id": "eval-0287", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/subscriptions/{id}/invoices"}
+{"id": "eval-0288", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/books/{id}/loans"}
+{"id": "eval-0289", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/stations/{id}/forecasts"}
+{"id": "eval-0290", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/plans/{id}/subscribers"}
+{"id": "eval-0291", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/plans/{id}/subscribers"}
+{"id": "eval-0292", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/books/{id}/loans"}
+{"id": "eval-0293", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id}/history"}
+{"id": "eval-0294", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/stations/{id}/forecasts"}
+{"id": "eval-0295", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/plans/{id}/subscribers"}
+{"id": "eval-0296", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/books/{id}/loans"}
+{"id": "eval-0297", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/members/{id}/loans"}
+{"id": "eval-0298", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/members/{id}/loans :: GET"}
+{"id": "eval-0299", "prediction": "\n\nCLASS: NEW-FEATURE\nSURFACE: ENDPOINT /v1/alerts/{id}/history"}

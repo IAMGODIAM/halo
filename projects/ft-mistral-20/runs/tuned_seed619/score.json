@@ -1,0 +1,49 @@
+{
+  "n": 300,
+  "accuracy": 1.0,
+  "correct": 300,
+  "macro_f1": 1.0,
+  "per_class": {
+    "BREAKING": {
+      "n": 100,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "NON-BREAKING": {
+      "n": 100,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "NEW-FEATURE": {
+      "n": 100,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "breaking_recall": 1.0,
+  "non_breaking_precision": 1.0,
+  "surface_accuracy": 1.0,
+  "surface_correct": 300,
+  "fully_correct_rate": 1.0,
+  "fully_correct": 300,
+  "unparseable": 0,
+  "arm": "tuned",
+  "seed": 619,
+  "predictions_file": "runs/tuned_seed619/predictions.jsonl",
+  "missing_ids": 0
+}

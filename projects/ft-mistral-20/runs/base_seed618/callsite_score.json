@@ -1,0 +1,9 @@
+{
+  "n": 39,
+  "correct": 11,
+  "exact_match_rate": 0.2821,
+  "arm": "base",
+  "seed": 618,
+  "predictions_file": "runs/base_seed618/callsite.jsonl",
+  "missing_ids": 261
+}

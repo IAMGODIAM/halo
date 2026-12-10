@@ -1,0 +1,77 @@
+# API Breaking-Change Classifier (candidate #20, ft-mistral) — Ministral 3 8B LoRA SFT.
+# REPO version — adapted from the box yaml (api-breaking-ministral3-8b-sft.box.yaml)
+# that actually fired on the H100 box. Frozen values unchanged: LoRA r64/α128,
+# 2 epochs, eff. batch 16 (2 x 8), lr 1e-4 cosine, warmup 3, max_length 1024,
+# packing false, seed 617.
+#
+# Deliberate adaptations vs the box yaml (paths only — no recipe change):
+# - model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16 (HF ID;
+#   the box used a local copy at /ck/base, revision fb3313d27dd71163eb24636a1845883489b542f2).
+# - dataset: data/train-conv.jsonl (in-repo; the box used /ck/train-conv.jsonl).
+#   1,689 rows, sha256 2bc0102e1bbb451887c94dffaed4083a6968a38b7c2a03872561957f75702c5d.
+# - output_dir: checkpoints/api-breaking-ministral-3-8b (relative; the box used
+#   the absolute /ck/checkpoints/api-breaking-ministral-3-8b).
+# All other values are the frozen recipe (see MANIFEST-FROZEN.md).
+#
+# Base model: mistralai/Ministral-3-8B-Instruct-2512-BF16.
+#   Revision CONFIRMED fb3313d27dd71163eb24636a1845883489b542f2 (hash-matched
+#   vs HF at that revision, 2026-12-08 08:41 UTC).
+#   License: Apache 2.0 (pinned-revision README.md; no LICENSE file exists
+#   in the repo at this revision).
+# Halo 1.3.0 only.
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+- data/train-conv.jsonl              # 1,689 rows, sha256 2bc0102e…
+conversation_field: prompt
+test_size: 0.05                     # Halo 1.3.0 rejects 0.0; proven 0.05
+
+# --- LoRA (ft-mistral judge pattern, MEASURED) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+# Language-model layers only (judge-proven on this exact base).
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training (ft-mistral judge pattern) ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 2.0
+gradient_accumulation_steps: 8     # 2 x 8 = 16 effective batch
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 3
+
+# --- Sequence Length & Packing ---
+max_length: 1024
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/api-breaking-ministral-3-8b
+eval_strategy: no
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# Ministral chat template emits [INST] before assistant content.
+# The [/INST] marker is CORRECT for this base — do NOT change it to the
+# Qwen marker <|im_start|>assistant or the Gemma marker
+# <start_of_turn>model. Verified to render via
+# tokenizer.apply_chat_template before firing (see run notes).
+assistant_message_template: "[/INST]"
+
+seed: 617
+save_strategy: epoch

@@ -1,0 +1,39 @@
+{"id": "eval-0000", "prediction": " CORRECTED: resp[\"elevationM\"]"}
+{"id": "eval-0001", "prediction": " CORRECTED: resp[\"customerId\"]"}
+{"id": "eval-0002", "prediction": "CORRECTED: resp[\"dueDate\"]"}
+{"id": "eval-0003", "prediction": " CORRECTED: resp[\"memberSince\"]"}
+{"id": "eval-0004", "prediction": " CORRECTED: resp[\"recordedAt\"]"}
+{"id": "eval-0005", "prediction": " CORRECTED: resp[\"stationId\"]"}
+{"id": "eval-0006", "prediction": " CORRECTED: resp[\"currentPeriodEnd\"]"}
+{"id": "eval-0007", "prediction": " CORRECTED: resp[\"stationId\"]"}
+{"id": "eval-0008", "prediction": " CORRECTED: resp[\"bookId\"]"}
+{"id": "eval-0009", "prediction": " CORRECTED: resp[\"bookId\"]"}
+{"id": "eval-0010", "prediction": " CORRECTED: resp[\"bookId\"]"}
+{"id": "eval-0011", "prediction": "CORRECTED: resp[\"tempC\"]"}
+{"id": "eval-0012", "prediction": " CORRECTED: resp[\"stationId\"]"}
+{"id": "eval-0013", "prediction": " CORRECTED: client.get(\"/v1/books\")"}
+{"id": "eval-0014", "prediction": " CORRECTED: client.get(\"/v1/forecasts\")"}
+{"id": "eval-0015", "prediction": " CORRECTED: client.get(\"/v1/invoices\")"}
+{"id": "eval-0016", "prediction": " CORRECTED: client.get(\"/v1/invoices\")"}
+{"id": "eval-0017", "prediction": "CORRECTED: client.get(\"/v1/forecasts\")"}
+{"id": "eval-0018", "prediction": "CORRECTED: client.get(\"/v1/books\")"}
+{"id": "eval-0019", "prediction": " CORRECTED: client.get(\"/v1/books\")"}
+{"id": "eval-0020", "prediction": "CORRECTED: client.get(\"/v1/invoices\")"}
+{"id": "eval-0021", "prediction": " CORRECTED: client.get(\"/v1/forecasts\")"}
+{"id": "eval-0022", "prediction": " CORRECTED: client.get(\"/v1/forecasts\")"}
+{"id": "eval-0023", "prediction": " CORRECTED: client.get(\"/v1/forecasts\")"}
+{"id": "eval-0024", "prediction": "CORRECTED: client.get(\"/v1/loans\")"}
+{"id": "eval-0025", "prediction": " CORRECTED: client.get(\"/v1/forecasts\")"}
+{"id": "eval-0026", "prediction": "CORRECTED: payload = {\"price\": \"100\"}"}
+{"id": "eval-0027", "prediction": " CORRECTED: payload = {\"temp_c\": 10}"}
+{"id": "eval-0028", "prediction": " CORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0029", "prediction": " CORRECTED: payload = {\"humidity\": \"100\"}"}
+{"id": "eval-0030", "prediction": " CORRECTED: payload = {\"price\": \"100\"}"}
+{"id": "eval-0031", "prediction": " CORRECTED: payload = {\"humidity\": \"100\"}"}
+{"id": "eval-0032", "prediction": " CORRECTED: payload = {\"amount\": \"100\"}"}
+{"id": "eval-0033", "prediction": " CORRECTED: payload = {\"amount\": \"100\"}"}
+{"id": "eval-0034", "prediction": "CORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0035", "prediction": " CORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0036", "prediction": " CORRECTED: payload = {\"amount\": \"100\"}"}
+{"id": "eval-0037", "prediction": " CORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0038", "prediction": " CORRECTED: payload = {\"amount\": \"100\"}"}

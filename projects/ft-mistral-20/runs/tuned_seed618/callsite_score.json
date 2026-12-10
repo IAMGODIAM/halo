@@ -1,0 +1,9 @@
+{
+  "n": 39,
+  "correct": 39,
+  "exact_match_rate": 1.0,
+  "arm": "tuned",
+  "seed": 618,
+  "predictions_file": "runs/tuned_seed618/callsite.jsonl",
+  "missing_ids": 261
+}

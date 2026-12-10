@@ -1,0 +1,45 @@
+{
+  "arm": "base",
+  "seeds": [
+    617,
+    618,
+    619
+  ],
+  "n_per_seed": 300,
+  "accuracy_mean": 0.8433,
+  "accuracy_per_seed": [
+    0.8433,
+    0.84,
+    0.8467
+  ],
+  "macro_f1_mean": 0.878,
+  "macro_f1_per_seed": [
+    0.8769,
+    0.8754,
+    0.8816
+  ],
+  "breaking_recall_mean": 0.7767,
+  "breaking_recall_per_seed": [
+    0.77,
+    0.79,
+    0.77
+  ],
+  "non_breaking_precision_mean": 0.8599,
+  "non_breaking_precision_per_seed": [
+    0.8654,
+    0.8544,
+    0.8598
+  ],
+  "surface_accuracy_mean": 0.8211,
+  "surface_accuracy_per_seed": [
+    0.8233,
+    0.8233,
+    0.8167
+  ],
+  "fully_correct_rate_mean": 0.7545,
+  "fully_correct_rate_per_seed": [
+    0.7567,
+    0.75,
+    0.7567
+  ]
+}

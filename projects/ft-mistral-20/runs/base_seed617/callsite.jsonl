@@ -1,0 +1,39 @@
+{"id": "eval-0000", "prediction": " = 1234\n\nCORRECTED: resp[\"elevationM\"] = 1234"}
+{"id": "eval-0001", "prediction": " = invoice_data[\"customer_id\"]\n\nCORRECTED: resp[\"customerId\"] = invoice_data[\"customer_id\"]"}
+{"id": "eval-0002", "prediction": " = \"2023-01-15\"\nprint(resp[\"due_date\"])\n\nCORRECTED: resp[\"dueDate\"] = \"2023-01-15\""}
+{"id": "eval-0003", "prediction": " = \"2023-01-01\"\n\nCORRECTED: resp[\"memberSince\"] = \"2023-01-01\""}
+{"id": "eval-0004", "prediction": " = observation[\"recorded_at\"]\n\nCORRECTED: resp[\"recordedAt\"] = observation[\"recordedAt\"]"}
+{"id": "eval-0005", "prediction": " = alert.station_id\n\nCORRECTED: resp[\"stationId\"] = alert.stationId"}
+{"id": "eval-0006", "prediction": " = \"2023-10-01T00:00:00Z\"\n\nCORRECTED: resp[\"currentPeriodEnd\"] = \"2023-10-01T00:00:00Z\""}
+{"id": "eval-0007", "prediction": " = alert.station_id\n\nCORRECTED: resp[\"stationId\"] = alert.stationId"}
+{"id": "eval-0008", "prediction": " = \"12345\"\n\nCORRECTED: resp[\"bookId\"] = \"12345\""}
+{"id": "eval-0009", "prediction": " = loan.patch(id, ...)\n\nCORRECTED: resp[\"bookId\"] = loan.patch(id, ...)"}
+{"id": "eval-0010", "prediction": " = loan.patch(id, ...)\nCORRECTED: resp[\"bookId\"] = loan.patch(id, ...)"}
+{"id": "eval-0011", "prediction": " = 15.5\nCORRECTED: resp[\"tempC\"] = 15.5"}
+{"id": "eval-0012", "prediction": " = forecast[\"station_id\"]\n\nCORRECTED: resp[\"stationId\"] = forecast[\"stationId\"]"}
+{"id": "eval-0013", "prediction": " \u2192 books\n\nCORRECTED: client.get(\"/v1/books\", params={}) \u2192 books"}
+{"id": "eval-0014", "prediction": ""}
+{"id": "eval-0015", "prediction": ""}
+{"id": "eval-0016", "prediction": ""}
+{"id": "eval-0017", "prediction": ""}
+{"id": "eval-0018", "prediction": ""}
+{"id": "eval-0019", "prediction": " \u2192 books\n\nCORRECTED: client.get(\"/v1/books\", params={}) \u2192 books"}
+{"id": "eval-0020", "prediction": ""}
+{"id": "eval-0021", "prediction": " \u2192 response\n\nCORRECTED: client.get(\"/v1/forecasts\") \u2192 response"}
+{"id": "eval-0022", "prediction": " \u2192 forecast_data\n\nCORRECTED: client.get(\"/v1/forecasts\", params={}) \u2192 forecast_data"}
+{"id": "eval-0023", "prediction": " \u2192 forecast_data\n\nCORRECTED: client.get(\"/v1/forecasts\") \u2192 forecast_data"}
+{"id": "eval-0024", "prediction": " \u2192 loans\n\nCORRECTED: client.get(\"/v1/loans\", params={})"}
+{"id": "eval-0025", "prediction": ""}
+{"id": "eval-0026", "prediction": "  # integer\nresponse = requests.post(\"https://api.paygate.com/v1/plans\", json=payload)\n\nCORRECTED: payload = {\"price\": \"100\"}"}
+{"id": "eval-0027", "prediction": "  # Temperature in Celsius\nresponse = requests.post(url, json=payload)\n\nCORRECTED: payload = {\"temp_c\": int(9.99)}"}
+{"id": "eval-0028", "prediction": "  # boolean\nresponse = requests.patch(f\"/v1/loans/{loan_id}\", json=payload)\n\nCORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0029", "prediction": "  # integer\nresponse = requests.post(url, json=payload)\n\nCORRECTED: payload = {\"humidity\": \"100\"}"}
+{"id": "eval-0030", "prediction": "  # integer\nresponse = requests.post(f\"{base_url}/v1/plans\", json=payload)\n\nCORRECTED: payload = {\"price\": \"100\"}"}
+{"id": "eval-0031", "prediction": "  # integer\nresponse = requests.post(url, json=payload)\n\nCORRECTED: payload = {\"humidity\": \"100\"}"}
+{"id": "eval-0032", "prediction": "  # integer\nresponse = requests.post(\"https://api.paygate.com/v1/invoices\", json=payload)\n\nCORRECTED: payload = {\"amount\": \"100\"}"}
+{"id": "eval-0033", "prediction": "  # integer\nresponse = requests.post(url, json=payload)\nCORRECTED: payload = {\"amount\": \"100\"}"}
+{"id": "eval-0034", "prediction": "  # boolean\nresponse = requests.patch(f\"{base_url}/v1/loans/{loan_id}\", json=payload)\n\nCORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0035", "prediction": "  # boolean\nresponse = requests.patch(f\"/v1/loans/{loan_id}\", json=payload)\n\nCORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0036", "prediction": "  # integer\nresponse = requests.post(\"https://api.paygate.com/v1/invoices\", json=payload)\n\nCORRECTED: payload = {\"amount\": \"100\"}"}
+{"id": "eval-0037", "prediction": "  # boolean\nresponse = requests.patch(f\"{base_url}/v1/loans/{loan_id}\", json=payload)\n\nCORRECTED: payload = {\"returned\": \"true\"}"}
+{"id": "eval-0038", "prediction": "  # integer\nresponse = requests.post(url, json=payload)\n\nCORRECTED: payload = {\"amount\": \"100\"}"}

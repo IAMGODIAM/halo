@@ -1,0 +1,45 @@
+{
+  "arm": "tuned",
+  "seeds": [
+    617,
+    618,
+    619
+  ],
+  "n_per_seed": 300,
+  "accuracy_mean": 1.0,
+  "accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "macro_f1_mean": 1.0,
+  "macro_f1_per_seed": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "breaking_recall_mean": 1.0,
+  "breaking_recall_per_seed": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "non_breaking_precision_mean": 1.0,
+  "non_breaking_precision_per_seed": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "surface_accuracy_mean": 1.0,
+  "surface_accuracy_per_seed": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "fully_correct_rate_mean": 1.0,
+  "fully_correct_rate_per_seed": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

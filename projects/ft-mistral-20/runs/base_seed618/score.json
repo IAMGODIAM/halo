@@ -1,0 +1,49 @@
+{
+  "n": 300,
+  "accuracy": 0.84,
+  "correct": 252,
+  "macro_f1": 0.8754,
+  "per_class": {
+    "BREAKING": {
+      "n": 100,
+      "tp": 79,
+      "fp": 9,
+      "fn": 21,
+      "precision": 0.8977,
+      "recall": 0.79,
+      "f1": 0.8404,
+      "accuracy": 0.79
+    },
+    "NON-BREAKING": {
+      "n": 100,
+      "tp": 88,
+      "fp": 15,
+      "fn": 12,
+      "precision": 0.8544,
+      "recall": 0.88,
+      "f1": 0.867,
+      "accuracy": 0.88
+    },
+    "NEW-FEATURE": {
+      "n": 100,
+      "tp": 85,
+      "fp": 0,
+      "fn": 15,
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189,
+      "accuracy": 0.85
+    }
+  },
+  "breaking_recall": 0.79,
+  "non_breaking_precision": 0.8544,
+  "surface_accuracy": 0.8233,
+  "surface_correct": 247,
+  "fully_correct_rate": 0.75,
+  "fully_correct": 225,
+  "unparseable": 24,
+  "arm": "base",
+  "seed": 618,
+  "predictions_file": "runs/base_seed618/predictions.jsonl",
+  "missing_ids": 0
+}
