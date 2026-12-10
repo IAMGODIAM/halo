@@ -1,0 +1,53 @@
+{
+  "n": 80,
+  "exact_match": 1.0,
+  "exact_matches": 80,
+  "invalid_predictions": 0,
+  "per_item_f1": {
+    "authz": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0
+    },
+    "indexes": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0
+    },
+    "rate_limit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0
+    },
+    "monitoring": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "mean_per_item_f1": 1.0,
+  "frozen_bar": {
+    "exact_match_min": 0.7,
+    "delta_vs_base_min_pp": 15
+  },
+  "majority_baselines": {
+    "all_none": {
+      "exact_match": 0.0625
+    },
+    "all_four_items": {
+      "exact_match": 0.0625
+    }
+  }
+}

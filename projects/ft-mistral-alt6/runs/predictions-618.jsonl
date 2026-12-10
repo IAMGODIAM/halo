@@ -1,0 +1,80 @@
+{"id": "alt6-eval-0001", "prediction": "none"}
+{"id": "alt6-eval-0002", "prediction": "authz, indexes, rate_limit"}
+{"id": "alt6-eval-0003", "prediction": "monitoring"}
+{"id": "alt6-eval-0004", "prediction": "authz, indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0005", "prediction": "authz, indexes"}
+{"id": "alt6-eval-0006", "prediction": "rate_limit, monitoring"}
+{"id": "alt6-eval-0007", "prediction": "indexes, monitoring"}
+{"id": "alt6-eval-0008", "prediction": "rate_limit"}
+{"id": "alt6-eval-0009", "prediction": "indexes, rate_limit"}
+{"id": "alt6-eval-0010", "prediction": "indexes"}
+{"id": "alt6-eval-0011", "prediction": "rate_limit"}
+{"id": "alt6-eval-0012", "prediction": "authz, rate_limit"}
+{"id": "alt6-eval-0013", "prediction": "authz"}
+{"id": "alt6-eval-0014", "prediction": "authz, monitoring"}
+{"id": "alt6-eval-0015", "prediction": "rate_limit"}
+{"id": "alt6-eval-0016", "prediction": "authz, indexes, monitoring"}
+{"id": "alt6-eval-0017", "prediction": "authz, rate_limit"}
+{"id": "alt6-eval-0018", "prediction": "monitoring"}
+{"id": "alt6-eval-0019", "prediction": "authz, indexes, monitoring"}
+{"id": "alt6-eval-0020", "prediction": "authz, rate_limit, monitoring"}
+{"id": "alt6-eval-0021", "prediction": "authz, rate_limit, monitoring"}
+{"id": "alt6-eval-0022", "prediction": "rate_limit, monitoring"}
+{"id": "alt6-eval-0023", "prediction": "rate_limit"}
+{"id": "alt6-eval-0024", "prediction": "indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0025", "prediction": "authz, indexes"}
+{"id": "alt6-eval-0026", "prediction": "indexes"}
+{"id": "alt6-eval-0027", "prediction": "authz"}
+{"id": "alt6-eval-0028", "prediction": "none"}
+{"id": "alt6-eval-0029", "prediction": "authz, indexes"}
+{"id": "alt6-eval-0030", "prediction": "indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0031", "prediction": "indexes, monitoring"}
+{"id": "alt6-eval-0032", "prediction": "authz, indexes"}
+{"id": "alt6-eval-0033", "prediction": "authz"}
+{"id": "alt6-eval-0034", "prediction": "monitoring"}
+{"id": "alt6-eval-0035", "prediction": "none"}
+{"id": "alt6-eval-0036", "prediction": "rate_limit, monitoring"}
+{"id": "alt6-eval-0037", "prediction": "rate_limit, monitoring"}
+{"id": "alt6-eval-0038", "prediction": "authz, rate_limit, monitoring"}
+{"id": "alt6-eval-0039", "prediction": "indexes, rate_limit"}
+{"id": "alt6-eval-0040", "prediction": "authz, indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0041", "prediction": "rate_limit"}
+{"id": "alt6-eval-0042", "prediction": "authz, indexes, monitoring"}
+{"id": "alt6-eval-0043", "prediction": "authz, indexes, monitoring"}
+{"id": "alt6-eval-0044", "prediction": "indexes, rate_limit"}
+{"id": "alt6-eval-0045", "prediction": "authz, monitoring"}
+{"id": "alt6-eval-0046", "prediction": "authz, indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0047", "prediction": "indexes"}
+{"id": "alt6-eval-0048", "prediction": "authz, indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0049", "prediction": "indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0050", "prediction": "rate_limit, monitoring"}
+{"id": "alt6-eval-0051", "prediction": "authz, indexes, rate_limit"}
+{"id": "alt6-eval-0052", "prediction": "indexes, monitoring"}
+{"id": "alt6-eval-0053", "prediction": "authz, rate_limit"}
+{"id": "alt6-eval-0054", "prediction": "authz, monitoring"}
+{"id": "alt6-eval-0055", "prediction": "authz, indexes, rate_limit"}
+{"id": "alt6-eval-0056", "prediction": "authz, indexes, rate_limit"}
+{"id": "alt6-eval-0057", "prediction": "authz, rate_limit"}
+{"id": "alt6-eval-0058", "prediction": "monitoring"}
+{"id": "alt6-eval-0059", "prediction": "authz, rate_limit, monitoring"}
+{"id": "alt6-eval-0060", "prediction": "authz, rate_limit"}
+{"id": "alt6-eval-0061", "prediction": "authz"}
+{"id": "alt6-eval-0062", "prediction": "authz, indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0063", "prediction": "authz, monitoring"}
+{"id": "alt6-eval-0064", "prediction": "indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0065", "prediction": "authz, rate_limit, monitoring"}
+{"id": "alt6-eval-0066", "prediction": "indexes"}
+{"id": "alt6-eval-0067", "prediction": "none"}
+{"id": "alt6-eval-0068", "prediction": "indexes, rate_limit"}
+{"id": "alt6-eval-0069", "prediction": "indexes, monitoring"}
+{"id": "alt6-eval-0070", "prediction": "indexes"}
+{"id": "alt6-eval-0071", "prediction": "authz, indexes, monitoring"}
+{"id": "alt6-eval-0072", "prediction": "authz"}
+{"id": "alt6-eval-0073", "prediction": "authz, monitoring"}
+{"id": "alt6-eval-0074", "prediction": "authz, indexes"}
+{"id": "alt6-eval-0075", "prediction": "indexes, monitoring"}
+{"id": "alt6-eval-0076", "prediction": "indexes, rate_limit, monitoring"}
+{"id": "alt6-eval-0077", "prediction": "none"}
+{"id": "alt6-eval-0078", "prediction": "indexes, rate_limit"}
+{"id": "alt6-eval-0079", "prediction": "authz, indexes, rate_limit"}
+{"id": "alt6-eval-0080", "prediction": "monitoring"}

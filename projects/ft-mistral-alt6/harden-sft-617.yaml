@@ -1,0 +1,66 @@
+# Harden — Production-Readiness Auditor (alt6, ft-mistral) — SFT recipe, seed 617.
+# Adapted from the PROVEN ft-mistral alt5 config (same base, same pattern,
+# completed on box 1 GPU 7). Deliberate deltas vs alt5 (all recorded):
+# - num_train_epochs: 1.0 (brief AND MANIFEST-FROZEN.md agree: 1 epoch).
+# - test_size: 0.05 (brief: Halo 1.3.0 rejects 0.0). Expect
+#   "Num examples = 304" in the training log (320 x 0.95) and 19 steps/seed
+#   (304 / effective batch 16).
+# - dataset: alt6 converted train file (conversational shape; the frozen
+#   train.jsonl rows are plain {"code","label","missing"}, which would crash
+#   Halo exactly as #02 crashed — conversation_field: prompt iterates the
+#   string). Converted to the proven {"prompt": [{user},{assistant}]} shape;
+#   code preserved byte-for-byte, label sets preserved.
+# - warmup_steps: 1 (brief: warmup 3%; 3% of 19 total steps = 0.57 -> 1).
+# - output_dir: absolute path inside this lane's mounted dir.
+# - seed/output_dir per run (617/618/619); this file is seed 617.
+# Halo 1.3.0 only. GPU: box 1 GPU 7 (--gpus device=7).
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+model_revision: fb3313d27dd71163eb24636a1845883489b542f2
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+- /home/ubuntu/alt6-harden/train-conv.jsonl
+conversation_field: prompt
+test_size: 0.05
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 1
+
+# --- Sequence Length & Packing ---
+max_length: 1024
+packing: false
+
+# --- Output ---
+output_dir: /home/ubuntu/alt6-harden/checkpoints/seed-617
+eval_strategy: no
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+assistant_message_template: "[/INST]"
+
+seed: 617
+save_strategy: epoch

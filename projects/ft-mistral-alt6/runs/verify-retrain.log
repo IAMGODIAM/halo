@@ -1,0 +1,51 @@
+--- base: first 6 raw predictions ---
+  alt6-eval-0001 gold=[] pred='authz,none,none,none'
+  alt6-eval-0002 gold=['authz', 'indexes', 'rate_limit'] pred='authz,indexes,rate_limit'
+  alt6-eval-0003 gold=['monitoring'] pred='authz,none,none,none'
+  alt6-eval-0004 gold=['authz', 'indexes', 'monitoring', 'rate_limit'] pred='authz,indexes,rate_limit,monitoring'
+  alt6-eval-0005 gold=['authz', 'indexes'] pred='authz,indexes,none,none'
+  alt6-eval-0006 gold=['monitoring', 'rate_limit'] pred='authz,rate_limit,monitoring'
+  distinct prediction strings: 10
+--- 617: first 6 raw predictions ---
+  alt6-eval-0001 gold=[] pred='none'
+  alt6-eval-0002 gold=['authz', 'indexes', 'rate_limit'] pred='authz, indexes, rate_limit'
+  alt6-eval-0003 gold=['monitoring'] pred='monitoring'
+  alt6-eval-0004 gold=['authz', 'indexes', 'monitoring', 'rate_limit'] pred='authz, indexes, rate_limit, monitoring'
+  alt6-eval-0005 gold=['authz', 'indexes'] pred='authz, indexes'
+  alt6-eval-0006 gold=['monitoring', 'rate_limit'] pred='rate_limit, monitoring'
+  distinct prediction strings: 16
+--- 618: first 6 raw predictions ---
+  alt6-eval-0001 gold=[] pred='none'
+  alt6-eval-0002 gold=['authz', 'indexes', 'rate_limit'] pred='authz, indexes, rate_limit'
+  alt6-eval-0003 gold=['monitoring'] pred='monitoring'
+  alt6-eval-0004 gold=['authz', 'indexes', 'monitoring', 'rate_limit'] pred='authz, indexes, rate_limit, monitoring'
+  alt6-eval-0005 gold=['authz', 'indexes'] pred='authz, indexes'
+  alt6-eval-0006 gold=['monitoring', 'rate_limit'] pred='rate_limit, monitoring'
+  distinct prediction strings: 16
+--- 619: first 6 raw predictions ---
+  alt6-eval-0001 gold=[] pred='none'
+  alt6-eval-0002 gold=['authz', 'indexes', 'rate_limit'] pred='authz, indexes, rate_limit'
+  alt6-eval-0003 gold=['monitoring'] pred='monitoring'
+  alt6-eval-0004 gold=['authz', 'indexes', 'monitoring', 'rate_limit'] pred='authz, indexes, rate_limit, monitoring'
+  alt6-eval-0005 gold=['authz', 'indexes'] pred='authz, indexes'
+  alt6-eval-0006 gold=['monitoring', 'rate_limit'] pred='rate_limit, monitoring'
+  distinct prediction strings: 16
+--- base: 3 invalid examples ---
+  alt6-eval-0001 gold=[] pred='authz,none,none,none'
+  alt6-eval-0003 gold=['monitoring'] pred='authz,none,none,none'
+  alt6-eval-0005 gold=['authz', 'indexes'] pred='authz,indexes,none,none'
+--- tuned 617: sample across the file (rows 1,9,17,25,41,57,73,80) ---
+  alt6-eval-0001 gold=[] pred='none'
+  alt6-eval-0009 gold=['indexes', 'rate_limit'] pred='indexes, rate_limit'
+  alt6-eval-0017 gold=['authz', 'rate_limit'] pred='authz, rate_limit'
+  alt6-eval-0025 gold=['authz', 'indexes'] pred='authz, indexes'
+  alt6-eval-0041 gold=['rate_limit'] pred='rate_limit'
+  alt6-eval-0057 gold=['authz', 'rate_limit'] pred='authz, rate_limit'
+  alt6-eval-0073 gold=['authz', 'monitoring'] pred='authz, monitoring'
+  alt6-eval-0080 gold=['monitoring'] pred='monitoring'
+--- SECOND-SEAT RECOUNT (independent re-implementation) ---
+  base: exact 20/80 = 0.2500  invalid 35
+  617: exact 80/80 = 1.0000  invalid 0
+  618: exact 80/80 = 1.0000  invalid 0
+  619: exact 80/80 = 1.0000  invalid 0
+RECOUNT-DONE
