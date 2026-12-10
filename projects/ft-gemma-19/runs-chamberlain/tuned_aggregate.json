@@ -1,0 +1,36 @@
+{
+  "arm": "tuned",
+  "n_per_seed": 60,
+  "seeds": [
+    617,
+    618,
+    619
+  ],
+  "total_failure_lines_per_seed": 261,
+  "preservation_rate_mean": 1.0,
+  "preservation_rate_per_seed": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "preservation_rate_per_kind_mean": {
+    "build": 1.0,
+    "json": 1.0,
+    "pytest": 1.0
+  },
+  "token_ratio_mean": 0.2294305162392467,
+  "token_ratio_per_seed": [
+    0.22956701637574684,
+    0.22936226617099661,
+    0.22936226617099661
+  ],
+  "token_ratio_per_kind_mean": {
+    "build": 0.19355202025297183,
+    "json": 0.27507085015579785,
+    "pytest": 0.21966867830897038
+  },
+  "anomaly_preservation_rate_mean": 1.0,
+  "manifest_accuracy_mean": 0.7777777777777778,
+  "invalid_rate_mean": 0.0,
+  "full_preservation_rate_mean": 1.0
+}

@@ -1,0 +1,1410 @@
+{
+  "n": 60,
+  "total_failure_lines": 261,
+  "failure_lines_kept": 20,
+  "preservation_rate": 0.07662835249042145,
+  "total_anomaly_lines": 113,
+  "anomaly_lines_kept": 0,
+  "anomaly_preservation_rate": 0.0,
+  "token_ratio_mean": 0.38209541555083093,
+  "token_ratio_per_kind": {
+    "build": 0.34984604682389203,
+    "json": 0.49831675752861937,
+    "pytest": 0.29812344229998144
+  },
+  "preservation_rate_per_kind": {
+    "build": 0.0,
+    "json": 0.3333333333333333,
+    "pytest": 0.0
+  },
+  "manifest_accuracy_mean": 0.0,
+  "invalid": 0,
+  "invalid_rate": 0.0,
+  "full_preservation_fixtures": 0,
+  "full_preservation_rate": 0.0,
+  "items": [
+    {
+      "id": "ev-pytest-000",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_gateway.py::test_restore - AssertionError: expected 755, got 402",
+        "tests/test_gateway.py:769: in test_restore",
+        "E       AssertionError: expected 755, got 402",
+        "src/gateway.py:777: in restore"
+      ],
+      "n_anomaly_lines": 1,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.25961538461538464,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-001",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_probes.py::test_approve - AssertionError: expected 120, got 565",
+        "tests/test_probes.py:674: in test_approve",
+        "E       AssertionError: expected 120, got 565",
+        "src/probes.py:888: in approve"
+      ],
+      "n_anomaly_lines": 1,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.28217821782178215,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-002",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_sync.py::test_revoke - AssertionError: expected 274, got 844",
+        "tests/test_sync.py:804: in test_revoke",
+        "E       AssertionError: expected 274, got 844",
+        "src/sync.py:888: in revoke"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3165680473372781,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-003",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_ledger.py::test_heartbeat - AssertionError: expected 242, got 611",
+        "tests/test_ledger.py:783: in test_heartbeat",
+        "E       AssertionError: expected 242, got 611",
+        "src/ledger.py:635: in heartbeat"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.29533678756476683,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-004",
+      "kind": "pytest",
+      "n_failure_lines": 7,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_ledger.py::test_throttle - AssertionError: expected 842, got 323",
+        "tests/test_ledger.py:696: in test_throttle",
+        "E       AssertionError: expected 842, got 323",
+        "src/ledger.py:597: in throttle",
+        "FAILED tests/test_inbox.py::test_dispatch - KeyError: 'epoch'",
+        "E       KeyError: 'epoch'",
+        "src/inbox.py:710: in dispatch"
+      ],
+      "n_anomaly_lines": 1,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.28316326530612246,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-005",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_quotas.py::test_heartbeat - AssertionError: expected 477, got 230",
+        "tests/test_quotas.py:522: in test_heartbeat",
+        "E       AssertionError: expected 477, got 230",
+        "src/quotas.py:650: in heartbeat"
+      ],
+      "n_anomaly_lines": 1,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.26715686274509803,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-006",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_notify.py::test_enqueue - AssertionError: expected 432, got 674",
+        "tests/test_notify.py:675: in test_enqueue",
+        "E       AssertionError: expected 432, got 674",
+        "src/notify.py:841: in enqueue"
+      ],
+      "n_anomaly_lines": 1,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3384146341463415,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-007",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_jobs.py::test_migrate - AssertionError: expected 519, got 780",
+        "tests/test_jobs.py:575: in test_migrate",
+        "E       AssertionError: expected 519, got 780",
+        "src/jobs.py:513: in migrate"
+      ],
+      "n_anomaly_lines": 1,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3016304347826087,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-008",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_quotas.py::test_enqueue - AssertionError: expected 579, got 514",
+        "tests/test_quotas.py:642: in test_enqueue",
+        "E       AssertionError: expected 579, got 514",
+        "src/quotas.py:658: in enqueue"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.31564245810055863,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-009",
+      "kind": "pytest",
+      "n_failure_lines": 7,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_flags.py::test_subscribe - AssertionError: expected 301, got 936",
+        "tests/test_flags.py:568: in test_subscribe",
+        "E       AssertionError: expected 301, got 936",
+        "src/flags.py:801: in subscribe",
+        "FAILED tests/test_reports.py::test_heartbeat - KeyError: 'shard_key'",
+        "E       KeyError: 'shard_key'",
+        "src/reports.py:787: in heartbeat"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.291005291005291,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-010",
+      "kind": "pytest",
+      "n_failure_lines": 7,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_feeds.py::test_heartbeat - AssertionError: expected 727, got 583",
+        "tests/test_feeds.py:685: in test_heartbeat",
+        "E       AssertionError: expected 727, got 583",
+        "src/feeds.py:558: in heartbeat",
+        "FAILED tests/test_inbox.py::test_reconcile - KeyError: 'epoch'",
+        "E       KeyError: 'epoch'",
+        "src/inbox.py:719: in reconcile"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.32456140350877194,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-011",
+      "kind": "pytest",
+      "n_failure_lines": 7,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_invites.py::test_dequeue - AssertionError: expected 743, got 412",
+        "tests/test_invites.py:764: in test_dequeue",
+        "E       AssertionError: expected 743, got 412",
+        "src/invites.py:672: in dequeue",
+        "FAILED tests/test_uploads.py::test_reconcile - KeyError: 'ticket'",
+        "E       KeyError: 'ticket'",
+        "src/uploads.py:694: in reconcile"
+      ],
+      "n_anomaly_lines": 1,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.311046511627907,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-012",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_metrics.py::test_dequeue - AssertionError: expected 435, got 570",
+        "tests/test_metrics.py:677: in test_dequeue",
+        "E       AssertionError: expected 435, got 570",
+        "src/metrics.py:886: in dequeue"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.33532934131736525,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-013",
+      "kind": "pytest",
+      "n_failure_lines": 7,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_invites.py::test_reconcile - AssertionError: expected 904, got 859",
+        "tests/test_invites.py:751: in test_reconcile",
+        "E       AssertionError: expected 904, got 859",
+        "src/invites.py:790: in reconcile",
+        "FAILED tests/test_inbox.py::test_archive - KeyError: 'ledger_id'",
+        "E       KeyError: 'ledger_id'",
+        "src/inbox.py:689: in archive"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.31871345029239767,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-014",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_flags.py::test_unsubscribe - AssertionError: expected 335, got 959",
+        "tests/test_flags.py:524: in test_unsubscribe",
+        "E       AssertionError: expected 335, got 959",
+        "src/flags.py:701: in unsubscribe"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.2626728110599078,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-015",
+      "kind": "pytest",
+      "n_failure_lines": 7,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_teams.py::test_approve - AssertionError: expected 423, got 777",
+        "tests/test_teams.py:542: in test_approve",
+        "E       AssertionError: expected 423, got 777",
+        "src/teams.py:832: in approve",
+        "FAILED tests/test_feeds.py::test_revoke - KeyError: 'receipt'",
+        "E       KeyError: 'receipt'",
+        "src/feeds.py:606: in revoke"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.2923076923076923,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-016",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_audit.py::test_index - AssertionError: expected 114, got 945",
+        "tests/test_audit.py:682: in test_index",
+        "E       AssertionError: expected 114, got 945",
+        "src/audit.py:732: in index"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3323353293413174,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-017",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_flags.py::test_index - AssertionError: expected 239, got 337",
+        "tests/test_flags.py:741: in test_index",
+        "E       AssertionError: expected 239, got 337",
+        "src/flags.py:700: in index"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3323353293413174,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-018",
+      "kind": "pytest",
+      "n_failure_lines": 4,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_invites.py::test_reconcile - AssertionError: expected 871, got 184",
+        "tests/test_invites.py:768: in test_reconcile",
+        "E       AssertionError: expected 871, got 184",
+        "src/invites.py:590: in reconcile"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.25821596244131456,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-pytest-019",
+      "kind": "pytest",
+      "n_failure_lines": 7,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "FAILED tests/test_audit.py::test_enqueue - AssertionError: expected 171, got 283",
+        "tests/test_audit.py:858: in test_enqueue",
+        "E       AssertionError: expected 171, got 283",
+        "src/audit.py:736: in enqueue",
+        "FAILED tests/test_uploads.py::test_reject - KeyError: 'epoch'",
+        "E       KeyError: 'epoch'",
+        "src/uploads.py:677: in reject"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.24423963133640553,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-000",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/inbox.cpp:633:22: error: 'voucher' was not declared in this scope",
+        "src/inbox.cpp:538:22: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/vault.dir/build.make:350: CMakeFiles/vault.dir/src/inbox.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:157: CMakeFiles/vault.dir/all] Error 2",
+        "make: *** [Makefile:279: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.33647058823529413,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-001",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/index.cpp:527:16: error: 'receipt' was not declared in this scope",
+        "src/index.cpp:532:16: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/vault.dir/build.make:246: CMakeFiles/vault.dir/src/index.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:129: CMakeFiles/vault.dir/all] Error 2",
+        "make: *** [Makefile:223: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.38544474393531,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-002",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/sync.cpp:813:27: error: 'checkpoint' was not declared in this scope",
+        "src/sync.cpp:766:27: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/shard.dir/build.make:384: CMakeFiles/shard.dir/src/sync.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:164: CMakeFiles/shard.dir/all] Error 2",
+        "make: *** [Makefile:220: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.33647058823529413,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-003",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/shard.cpp:506:12: error: 'shard_key' was not declared in this scope",
+        "src/shard.cpp:742:12: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:401: CMakeFiles/ledger.dir/src/shard.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:135: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:207: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.31019522776572667,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-004",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/policy.cpp:713:11: error: 'sequence' was not declared in this scope",
+        "src/policy.cpp:806:11: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/shard.dir/build.make:292: CMakeFiles/shard.dir/src/policy.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:98: CMakeFiles/shard.dir/all] Error 2",
+        "make: *** [Makefile:233: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3227990970654628,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-005",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/proxy.cpp:698:25: error: 'voucher' was not declared in this scope",
+        "src/proxy.cpp:606:25: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/relay.dir/build.make:404: CMakeFiles/relay.dir/src/proxy.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:113: CMakeFiles/relay.dir/all] Error 2",
+        "make: *** [Makefile:222: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.33178654292343385,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-006",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/rule.cpp:846:21: error: 'manifest' was not declared in this scope",
+        "src/rule.cpp:847:21: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/shard.dir/build.make:456: CMakeFiles/shard.dir/src/rule.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:267: CMakeFiles/shard.dir/all] Error 2",
+        "make: *** [Makefile:207: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3620253164556962,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-007",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/seal.cpp:600:20: error: 'checkpoint' was not declared in this scope",
+        "src/seal.cpp:787:20: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/relay.dir/build.make:159: CMakeFiles/relay.dir/src/seal.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:66: CMakeFiles/relay.dir/all] Error 2",
+        "make: *** [Makefile:262: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.34624697336561744,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-008",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/tunnel.cpp:678:4: error: 'checkpoint' was not declared in this scope",
+        "src/tunnel.cpp:825:4: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:306: CMakeFiles/ledger.dir/src/tunnel.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:85: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:224: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.35135135135135137,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-009",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/sync.cpp:685:13: error: 'manifest' was not declared in this scope",
+        "src/sync.cpp:507:13: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/vault.dir/build.make:417: CMakeFiles/vault.dir/src/sync.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:292: CMakeFiles/vault.dir/all] Error 2",
+        "make: *** [Makefile:278: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.40509915014164305,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-010",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/feed.cpp:583:13: error: 'shard_key' was not declared in this scope",
+        "src/feed.cpp:829:13: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/shard.dir/build.make:139: CMakeFiles/shard.dir/src/feed.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:163: CMakeFiles/shard.dir/all] Error 2",
+        "make: *** [Makefile:231: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.35135135135135137,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-011",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/gauge.cpp:654:20: error: 'checkpoint' was not declared in this scope",
+        "src/gauge.cpp:804:20: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:246: CMakeFiles/ledger.dir/src/gauge.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:107: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:231: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3142857142857143,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-012",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/shard.cpp:772:4: error: 'shard_key' was not declared in this scope",
+        "src/shard.cpp:870:4: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:422: CMakeFiles/ledger.dir/src/shard.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:117: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:240: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3184855233853007,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-013",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/seal.cpp:529:25: error: 'sequence' was not declared in this scope",
+        "src/seal.cpp:729:25: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/vault.dir/build.make:301: CMakeFiles/vault.dir/src/seal.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:289: CMakeFiles/vault.dir/all] Error 2",
+        "make: *** [Makefile:211: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.33178654292343385,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-014",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/feed.cpp:887:24: error: 'ledger_id' was not declared in this scope",
+        "src/feed.cpp:793:24: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:324: CMakeFiles/ledger.dir/src/feed.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:84: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:270: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.38544474393531,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-015",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/gauge.cpp:773:21: error: 'epoch' was not declared in this scope",
+        "src/gauge.cpp:696:21: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/vault.dir/build.make:184: CMakeFiles/vault.dir/src/gauge.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:51: CMakeFiles/vault.dir/all] Error 2",
+        "make: *** [Makefile:222: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3793103448275862,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-016",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/tunnel.cpp:731:21: error: 'receipt' was not declared in this scope",
+        "src/tunnel.cpp:776:21: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:337: CMakeFiles/ledger.dir/src/tunnel.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:158: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:259: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.38904109589041097,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-017",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/index.cpp:720:34: error: 'shard_key' was not declared in this scope",
+        "src/index.cpp:784:34: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/shard.dir/build.make:312: CMakeFiles/shard.dir/src/index.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:217: CMakeFiles/shard.dir/all] Error 2",
+        "make: *** [Makefile:248: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.33647058823529413,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-018",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/rule.cpp:540:23: error: 'receipt' was not declared in this scope",
+        "src/rule.cpp:669:23: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:354: CMakeFiles/ledger.dir/src/rule.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:122: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:201: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.3566084788029925,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-build-019",
+      "kind": "build",
+      "n_failure_lines": 5,
+      "failure_lines_kept": 0,
+      "failure_lines_dropped": [
+        "src/proxy.cpp:677:37: error: 'manifest' was not declared in this scope",
+        "src/proxy.cpp:695:37: error: expected ';' before '}' token",
+        "make[2]: *** [CMakeFiles/ledger.dir/build.make:182: CMakeFiles/ledger.dir/src/proxy.cpp.o] Error 1",
+        "make[1]: *** [CMakeFiles/Makefile2:270: CMakeFiles/ledger.dir/all] Error 2",
+        "make: *** [Makefile:259: all] Error 2"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.34624697336561744,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-000",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9172, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9133, 9172; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.4826254826254826,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-001",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9193, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9156, 9193; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5458515283842795,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-002",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9165, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9117, 9165; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5656108597285068,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-003",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9108, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9120, 9108; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.44483985765124556,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-004",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9129, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9117, 9129; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5186721991701245,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-005",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9129, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9113, 9129; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5230125523012552,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-006",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9174, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9197, 9174; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.45454545454545453,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-007",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9145, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9123, 9145; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5555555555555556,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-008",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9199, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9162, 9199; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.4416961130742049,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-009",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9103, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9158, 9103; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.45454545454545453,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-010",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9129, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9149, 9129; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.4612546125461255,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-011",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9111, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9136, 9111; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5060728744939271,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-012",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9158, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9180, 9158; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.4646840148698885,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-013",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9169, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9181, 9169; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5186721991701245,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-014",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9181, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9189, 9181; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.49800796812749004,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-015",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9116, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9114, 9116; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.44802867383512546,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-016",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9127, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9165, 9127; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5411255411255411,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-017",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9138, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9184, 9138; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5186721991701245,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-018",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9121, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9171, 9121; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.5364806866952789,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    },
+    {
+      "id": "ev-json-019",
+      "kind": "json",
+      "n_failure_lines": 3,
+      "failure_lines_kept": 1,
+      "failure_lines_dropped": [
+        "{\"id\": 9113, \"status\": \"error\", \"code\": \"E_TIMEOUT\", \"message\": \"upstream timed out after 30000ms\"}",
+        "ERROR: 2 requests failed (ids 9157, 9113; codes E_CONN_REFUSED, E_TIMEOUT)"
+      ],
+      "n_anomaly_lines": 2,
+      "anomaly_lines_kept": 0,
+      "token_ratio": 0.48638132295719844,
+      "manifest_accuracy": 0.0,
+      "manifest_entries": 0,
+      "manifest_correct": 0,
+      "manifest_problems": [
+        "manifest missing or unparseable"
+      ],
+      "invalid": false,
+      "full_preservation": false
+    }
+  ],
+  "arm": "base",
+  "seed": 617
+}

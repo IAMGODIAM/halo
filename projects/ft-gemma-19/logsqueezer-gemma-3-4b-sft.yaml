@@ -1,0 +1,85 @@
+# LogSqueezer — Halo SFT config (candidate #19, ft-gemma) — RETRAIN 2026-12-09.
+# ADAPTED for the public fork from the firing config
+# (hidden_files/halo-expansion-recon19-run/configs/logsqueezer-gemma-3-4b-sft.yaml,
+# which MEASURED 36/36 steps on box halo-expansion-recon19-01):
+#   - model_name_or_path: /ck/base (a local copy of google/gemma-3-4b-it
+#     rev 093f9f388b31de276ce2de164bdc2081324b9767) -> the HF repo id
+#     google/gemma-3-4b-it (same pinned revision; fetch it before firing).
+#   - dataset: /ck/data/logsqueezer-train-sft-v1.jsonl -> the in-repo file
+#     projects/ft-gemma-19/data/train_sft.jsonl (SHA256
+#     0611578fcad9cb831cc9204b72befd87dbfedeec422ec5f9f72d6e62ccc5e2e1).
+#   - output_dir: checkpoints/logsqueezer-gemma-3-4b (relative, as fired).
+# Every other value is the firing config verbatim. Ported from the proven
+# ft-mistral judge recipe via the #14 YesGate box config, which MEASURED on
+# an H100 retrain 2026-12-09 (adapter 095c769a..., 36/36 steps).
+#
+# Halo 1.3.0 ONLY. Kill gate: Dec 10 build deadline.
+# Frozen metric: MANIFEST-FROZEN.md in this directory (preservation >= 0.98 AND
+# mean token ratio <= 0.50, mean over seeds 617-619, N=60/seed).
+#
+# Base model: google/gemma-3-4b-it, revision 093f9f388b31de276ce2de164bdc2081324b9767,
+# under the Gemma Terms of Use (https://ai.google.dev/gemma/terms).
+model_name_or_path: google/gemma-3-4b-it  # pinned revision 093f9f388b31de276ce2de164bdc2081324b9767; the firing run used a local SHA-verified copy at /ck/base
+use_liger_kernel: false               # shipped ministral3 configs run with Liger off
+
+# --- Dataset ---
+dataset:
+- projects/ft-gemma-19/data/train_sft.jsonl  # built by build_sft_rows.py (300 rows, prompt conversation field); SHA256 0611578fcad9cb831cc9204b72befd87dbfedeec422ec5f9f72d6e62ccc5e2e1 — MUST match before firing
+conversation_field: prompt
+test_size: 0.05                        # Halo 1.3.0 rejects 0.0 ("test_size must be in (0, 1)"); the proven ft-mistral value 0.05 is used (300 -> 15 held out, diagnostic only, eval_strategy stays "no").
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16                            # Dec 8 #19 recipe (MEASURED: 36/36 steps, 94.93 s, train_loss 0.1009)
+lora_alpha: 32                        # Dec 8 #19 recipe
+lora_dropout: 0.05                    # Dec 8 #19 recipe; if the Halo 1.3.0 SFT parser rejects this field, try the CLI flag --lora_dropout 0.05; if both fail, proceed with the default and FLAG the deviation prominently in the findings — do not stop the lane for this alone (the frozen metric is the gate).
+# Language-model-only target regex — VERIFIED FINAL (recon #17 rework,
+# 2026-12-08): this exact string matches 238 modules / 0 vision hits
+# against the LOADED google/gemma-3-4b-it model's named_modules()
+# (model.language_model.layers.N...), measured firsthand by the #17 lane.
+# Do NOT "correct" it by adding a `.model.` segment: transformers 5.x remaps
+# state-dict keys on load, so the index keys (language_model.model.layers.N)
+# are the WRONG surface. Do NOT set text_only_model: true.
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training (Dec 8 #19 recipe, MEASURED on box 2) ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 2
+num_train_epochs: 2.0
+gradient_accumulation_steps: 4       # 4 x 4 = 16 effective batch
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 1                      # = 3% of 36 total steps; NOT warmup_ratio (Halo 1.3.0 rejects --warmup_ratio)
+
+# --- Sequence Length & Packing ---
+max_length: 3072                       # CORRECTED (staging §1a.3): firsthand probe on the run box (Gemma tokenizer, rendered conversations): mean 1821 / max 2427 tokens, 83/300 rows over 2048 — firing at 2048 would truncate 28% of rows.
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/logsqueezer-gemma-3-4b  # RELATIVE (staging §1a.4): the container runs with -w /ck so this resolves inside the lane mount at /ck/checkpoints/logsqueezer-gemma-3-4b. Verify with a dry run BEFORE firing; if the dry run shows the checkpoint landing outside /ck, use the absolute /ck/checkpoints/logsqueezer-gemma-3-4b form (the #14-proven form with raw docker run) and record the deviation.
+eval_strategy: no
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+# Training rows carry the pinned system prompt (377 chars, the instruction
+# paragraph from generate_dataset.PROMPT) as their system message, and the
+# EVAL harness pins the same prompt, so base-vs-tuned renders are identical.
+# Assistant span is exactly the gold output verbatim:
+#   COMPRESSED:\n<compressed log>\nMANIFEST:\n<manifest JSON>
+# Completion marker <start_of_turn>model; the assistant span ends at </s>
+# (eos [1, 106] in eval generation).
+assistant_message_template: "<start_of_turn>model\n"
+
+seed: 617
+save_strategy: epoch
