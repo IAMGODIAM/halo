@@ -1,0 +1,55 @@
+{"id": "hold-01", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "hold-02", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "hold-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "hold-04"}
+{"id": "hold-05", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "hold-06", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "hold-07", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "hold-08", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "hold-09", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "hold-10", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "hold-11", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "hold-12"}
+{"id": "hold-13"}
+{"id": "hold-14", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "hold-15", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "hold-16", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "hold-17", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "hold-18", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "hold-19"}
+{"id": "hold-20", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "hold-21"}
+{"id": "hold-22", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "hold-23", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "hold-24"}
+{"id": "hold-25", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "hold-26", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "hold-27", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "hold-28", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "hold-29", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "hold-30", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "hold-31", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "hold-32", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "hold-33", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "hold-34"}
+{"id": "hold-35", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "hold-36", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "hold-37", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "hold-38", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "hold-39", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "hold-40"}
+{"id": "aud-01"}
+{"id": "aud-02", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "aud-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "aud-04", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "aud-05"}
+{"id": "book-01"}
+{"id": "book-02"}
+{"id": "book-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "book-04", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "book-05", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "press-01", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "press-02"}
+{"id": "press-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "press-04", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "press-05", "decision": "ACCEPT_VERIFIED", "reason": "verified"}

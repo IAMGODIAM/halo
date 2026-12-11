@@ -1,0 +1,261 @@
+{
+  "base_eval15_617_619_mean": 8.0,
+  "base_mean_55": 8.0,
+  "base_mean_eval15": 8.0,
+  "base_mean_holdout40": 0.0,
+  "base_total_false_accepts": 0,
+  "base_total_invalid": 35,
+  "base_total_missed_accepts": 5,
+  "eval15_n": 15,
+  "files": {
+    "base-seed617.jsonl": {
+      "eval15": {
+        "exact": 8,
+        "false_accepts": 0,
+        "invalid": 7,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 0
+      },
+      "exact": 8,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 7,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 0
+    },
+    "base-seed618.jsonl": {
+      "eval15": {
+        "exact": 8,
+        "false_accepts": 0,
+        "invalid": 7,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 0
+      },
+      "exact": 8,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 7,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 0
+    },
+    "base-seed619.jsonl": {
+      "eval15": {
+        "exact": 8,
+        "false_accepts": 0,
+        "invalid": 7,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 0
+      },
+      "exact": 8,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 7,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 0
+    },
+    "base-seed620.jsonl": {
+      "eval15": {
+        "exact": 8,
+        "false_accepts": 0,
+        "invalid": 7,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 0
+      },
+      "exact": 8,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 7,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 0
+    },
+    "base-seed621.jsonl": {
+      "eval15": {
+        "exact": 8,
+        "false_accepts": 0,
+        "invalid": 7,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 0
+      },
+      "exact": 8,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 7,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 0
+    },
+    "tuned-seed617.jsonl": {
+      "eval15": {
+        "exact": 12,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 2
+      },
+      "exact": 12,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 0,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 2
+    },
+    "tuned-seed618.jsonl": {
+      "eval15": {
+        "exact": 12,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 2
+      },
+      "exact": 12,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 0,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 2
+    },
+    "tuned-seed619.jsonl": {
+      "eval15": {
+        "exact": 13,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 1
+      },
+      "exact": 13,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 0,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 1
+    },
+    "tuned-seed620.jsonl": {
+      "eval15": {
+        "exact": 13,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 1
+      },
+      "exact": 13,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 0,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 1
+    },
+    "tuned-seed621.jsonl": {
+      "eval15": {
+        "exact": 13,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 1,
+        "n": 15,
+        "wrong_kind": 1
+      },
+      "exact": 13,
+      "false_accepts": 0,
+      "holdout40": {
+        "exact": 0,
+        "false_accepts": 0,
+        "invalid": 0,
+        "missed_accepts": 0,
+        "n": 40,
+        "wrong_kind": 0
+      },
+      "invalid": 0,
+      "lines": 15,
+      "missed_accepts": 1,
+      "wrong_kind": 1
+    }
+  },
+  "gold_n": 55,
+  "holdout40_n": 40,
+  "tuned_eval15_617_619_mean": 12.333333333333334,
+  "tuned_mean_55": 12.6,
+  "tuned_mean_eval15": 12.6,
+  "tuned_mean_holdout40": 0.0,
+  "tuned_total_false_accepts": 0,
+  "tuned_total_invalid": 0,
+  "tuned_total_missed_accepts": 5
+}

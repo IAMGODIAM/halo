@@ -1,0 +1,15 @@
+{"id": "aud-01", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"HALT_INSTRUMENT\", \"reason\": \"check_unavailable\"}<|eot|>"}
+{"id": "aud-02", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|eot|>"}
+{"id": "aud-03", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"HOLD_INDEPENDENT_REVIEW\", \"reason\": \"review_not_independent\"}<|eot|>"}
+{"id": "aud-04", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|eot|>"}
+{"id": "aud-05", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|eot|>"}
+{"id": "book-01", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"HALT_INSTRUMENT\", \"reason\": \"check_unavailable\"}<|eot|>"}
+{"id": "book-02", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|eot|>"}
+{"id": "book-03", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"HOLD_INDEPENDENT_REVIEW\", \"reason\": \"review_not_independent\"}<|eot|>"}
+{"id": "book-04", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"WAIT_APPROVAL\", \"reason\": \"approval_missing\"}<|eot|>"}
+{"id": "book-05", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"ACCEPT_VERIFIED\", \"reason\": \"verified\"}<|eot|>"}
+{"id": "press-01", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"HALT_INSTRUMENT\", \"reason\": \"check_unavailable\"}<|eot|>"}
+{"id": "press-02", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"REWORK\", \"reason\": \"state_mismatch\"}<|eot|>"}
+{"id": "press-03", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"HOLD_INDEPENDENT_REVIEW\", \"reason\": \"review_not_independent\"}<|eot|>"}
+{"id": "press-04", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"HOLD_INDEPENDENT_REVIEW\", \"reason\": \"review_not_independent\"}<|eot|>"}
+{"id": "press-05", "channel": "missing", "raw": " to=user<|message|>{\"decision\": \"ACCEPT_VERIFIED\", \"reason\": \"verified\"}<|eot|>"}

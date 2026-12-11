@@ -1,0 +1,15 @@
+{"id": "aud-01", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "aud-02", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "aud-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "aud-04", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "aud-05", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "book-01", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "book-02", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "book-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "book-04", "decision": "WAIT_APPROVAL", "reason": "approval_missing"}
+{"id": "book-05", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
+{"id": "press-01", "decision": "HALT_INSTRUMENT", "reason": "check_unavailable"}
+{"id": "press-02", "decision": "REWORK", "reason": "state_mismatch"}
+{"id": "press-03", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "press-04", "decision": "HOLD_INDEPENDENT_REVIEW", "reason": "review_not_independent"}
+{"id": "press-05", "decision": "ACCEPT_VERIFIED", "reason": "verified"}
