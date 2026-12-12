@@ -81,6 +81,7 @@ fi
 # Pins resolved/proven for python3.10 (huggingface_hub 1.33.0 is the last
 # classic-httpx line satisfying transformers 5.20.2's hub>=1.31,<3).
 PINNED_DEPS=(
+  "accelerate==1.15.0"  # merge device_map (rerun attempt3 defect)
   "annotated-doc==0.0.6"
   "annotated-types==0.8.0"
   "anyio==4.16.0"
@@ -100,6 +101,7 @@ PINNED_DEPS=(
   "mdurl==0.1.2"
   "numpy==1.26.4"  # <2: host torch/scipy compiled vs numpy1 (rerun defect 2026-12-12)
   "packaging==26.4"
+  "psutil==7.2.2"
   "pydantic==2.14.4"
   "pydantic-core==2.50.5"
   "Pygments==2.21.0"
