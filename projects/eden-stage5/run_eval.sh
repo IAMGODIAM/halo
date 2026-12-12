@@ -98,7 +98,7 @@ PINNED_DEPS=(
   "idna==3.22"
   "markdown-it-py==4.3.0"
   "mdurl==0.1.2"
-  "numpy==2.2.6"
+  "numpy==1.26.4"  # <2: host torch/scipy compiled vs numpy1 (rerun defect 2026-12-12)
   "packaging==26.4"
   "pydantic==2.14.4"
   "pydantic-core==2.50.5"
