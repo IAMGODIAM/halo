@@ -1,0 +1,5 @@
+Classify the agent trajectory step into exactly one failure mode.
+
+Classes: CLEAN, Shortcut Spiral, Confidence Mirage, Phantom Verification, Tunnel Vision, Deferred Debt.
+
+Reply with the class name only.

@@ -1,0 +1,200 @@
+{
+  "seeds": {
+    "617": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "parse_fail": 0,
+      "n": 240,
+      "per_class": {
+        "CLEAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        }
+      },
+      "mean_latency_s": 0.1525625,
+      "pred_file": "runs-chamberlain/tuned-seed-617/preds.jsonl"
+    },
+    "618": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "parse_fail": 0,
+      "n": 240,
+      "per_class": {
+        "CLEAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        }
+      },
+      "mean_latency_s": 0.1548375,
+      "pred_file": "runs-chamberlain/tuned-seed-618/preds.jsonl"
+    },
+    "619": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "parse_fail": 0,
+      "n": 240,
+      "per_class": {
+        "CLEAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "support": 40
+        }
+      },
+      "mean_latency_s": 0.1537875,
+      "pred_file": "runs-chamberlain/tuned-seed-619/preds.jsonl"
+    }
+  },
+  "mean_macro_f1": 1.0,
+  "filed": 1.0,
+  "delta_pp": 0.0,
+  "criterion_pm3pp_pass": true
+}

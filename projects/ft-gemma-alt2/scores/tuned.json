@@ -1,0 +1,206 @@
+{
+  "seeds": [
+    {
+      "n_gold": 240,
+      "n_scored": 240,
+      "n_missing_ids": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "CLEAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        }
+      },
+      "confusion": {
+        "CLEAN||CLEAN": 40,
+        "Confidence Mirage||Confidence Mirage": 40,
+        "Deferred Debt||Deferred Debt": 40,
+        "Phantom Verification||Phantom Verification": 40,
+        "Shortcut Spiral||Shortcut Spiral": 40,
+        "Tunnel Vision||Tunnel Vision": 40
+      },
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "latency_s": {
+        "mean": 0.153575,
+        "p50": 0.144,
+        "p95": 0.177,
+        "n": 240
+      },
+      "pred_file": "runs/tuned-seed-617/preds.jsonl",
+      "seed": 617
+    },
+    {
+      "n_gold": 240,
+      "n_scored": 240,
+      "n_missing_ids": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "CLEAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        }
+      },
+      "confusion": {
+        "CLEAN||CLEAN": 40,
+        "Confidence Mirage||Confidence Mirage": 40,
+        "Deferred Debt||Deferred Debt": 40,
+        "Phantom Verification||Phantom Verification": 40,
+        "Shortcut Spiral||Shortcut Spiral": 40,
+        "Tunnel Vision||Tunnel Vision": 40
+      },
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "latency_s": {
+        "mean": 0.15249166666666666,
+        "p50": 0.143,
+        "p95": 0.177,
+        "n": 240
+      },
+      "pred_file": "runs/tuned-seed-618/preds.jsonl",
+      "seed": 618
+    },
+    {
+      "n_gold": 240,
+      "n_scored": 240,
+      "n_missing_ids": 0,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class": {
+        "CLEAN": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 40
+        }
+      },
+      "confusion": {
+        "CLEAN||CLEAN": 40,
+        "Confidence Mirage||Confidence Mirage": 40,
+        "Deferred Debt||Deferred Debt": 40,
+        "Phantom Verification||Phantom Verification": 40,
+        "Shortcut Spiral||Shortcut Spiral": 40,
+        "Tunnel Vision||Tunnel Vision": 40
+      },
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "latency_s": {
+        "mean": 0.1547,
+        "p50": 0.145,
+        "p95": 0.179,
+        "n": 240
+      },
+      "pred_file": "runs/tuned-seed-619/preds.jsonl",
+      "seed": 619
+    }
+  ],
+  "mean": {
+    "macro_f1": 1.0,
+    "accuracy": 1.0,
+    "parse_fail_rate": 0.0,
+    "per_class_f1": {
+      "CLEAN": 1.0,
+      "Shortcut Spiral": 1.0,
+      "Confidence Mirage": 1.0,
+      "Phantom Verification": 1.0,
+      "Tunnel Vision": 1.0,
+      "Deferred Debt": 1.0
+    }
+  }
+}

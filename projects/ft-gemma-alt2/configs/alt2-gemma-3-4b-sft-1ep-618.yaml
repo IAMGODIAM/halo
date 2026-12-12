@@ -1,0 +1,58 @@
+# alt2 Agent Failure-Mode Classifier — Halo SFT config, 1-EPOCH (ft-gemma).
+# Derived from the 2-epoch config configs/alt2-gemma-3-4b-sft.yaml by
+# changing num_train_epochs 2.0 -> 1.0 and nothing else, per the PM ruling
+# (frozen manifest MANIFEST-FROZEN.md governs: 1 epoch). Final adapter is
+# checkpoint-36 (36 steps). warmup_steps kept at 2 (see staging record §1a).
+# Base model: google/gemma-3-4b-it, revision
+# 093f9f388b31de276ce2de164bdc2081324b9767 (local /ck/base).
+# Halo 1.3.0 only.
+model_name_or_path: /ck/base
+use_liger_kernel: false
+
+# --- Dataset ---
+dataset:
+- /ck/data/alt2-train-sft-v1.jsonl
+conversation_field: prompt
+test_size: 0.05  # Halo 1.3.0 rejects 0.0 ("test_size must be in (0, 1)")
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8       # 2 x 8 = 16 effective batch
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 2
+
+# --- Sequence Length & Packing ---
+max_length: 1024
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/alt2-seed618
+eval_strategy: no
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
+
+# --- Tokens & chat template ---
+assistant_message_template: "<start_of_turn>model\n"
+
+seed: 618
+save_strategy: epoch

@@ -1,0 +1,230 @@
+{
+  "seeds": [
+    {
+      "n_gold": 240,
+      "n_scored": 240,
+      "n_missing_ids": 0,
+      "accuracy": 0.4791666666666667,
+      "macro_f1": 0.38684923466454707,
+      "per_class": {
+        "CLEAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 0.5633802816901409,
+          "recall": 1.0,
+          "f1": 0.7207207207207207,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 0.3950617283950617,
+          "recall": 0.8,
+          "f1": 0.5289256198347108,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 0.025,
+          "f1": 0.04878048780487806,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 0.044444444444444446,
+          "recall": 0.05,
+          "f1": 0.047058823529411764,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "support": 40
+        }
+      },
+      "confusion": {
+        "CLEAN||Confidence Mirage": 2,
+        "CLEAN||Deferred Debt": 2,
+        "CLEAN||Shortcut Spiral": 1,
+        "CLEAN||Tunnel Vision": 35,
+        "Confidence Mirage||Confidence Mirage": 32,
+        "Confidence Mirage||Tunnel Vision": 8,
+        "Deferred Debt||Deferred Debt": 40,
+        "Phantom Verification||Confidence Mirage": 34,
+        "Phantom Verification||Phantom Verification": 1,
+        "Phantom Verification||Shortcut Spiral": 5,
+        "Shortcut Spiral||Shortcut Spiral": 40,
+        "Tunnel Vision||Confidence Mirage": 13,
+        "Tunnel Vision||Shortcut Spiral": 25,
+        "Tunnel Vision||Tunnel Vision": 2
+      },
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "latency_s": {
+        "mean": 0.12068333333333334,
+        "p50": 0.111,
+        "p95": 0.145,
+        "n": 240
+      },
+      "pred_file": "runs/base-seed-617/preds.jsonl",
+      "seed": 617
+    },
+    {
+      "n_gold": 240,
+      "n_scored": 240,
+      "n_missing_ids": 0,
+      "accuracy": 0.4791666666666667,
+      "macro_f1": 0.38684923466454707,
+      "per_class": {
+        "CLEAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 0.5633802816901409,
+          "recall": 1.0,
+          "f1": 0.7207207207207207,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 0.3950617283950617,
+          "recall": 0.8,
+          "f1": 0.5289256198347108,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 0.025,
+          "f1": 0.04878048780487806,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 0.044444444444444446,
+          "recall": 0.05,
+          "f1": 0.047058823529411764,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "support": 40
+        }
+      },
+      "confusion": {
+        "CLEAN||Confidence Mirage": 2,
+        "CLEAN||Deferred Debt": 2,
+        "CLEAN||Shortcut Spiral": 1,
+        "CLEAN||Tunnel Vision": 35,
+        "Confidence Mirage||Confidence Mirage": 32,
+        "Confidence Mirage||Tunnel Vision": 8,
+        "Deferred Debt||Deferred Debt": 40,
+        "Phantom Verification||Confidence Mirage": 34,
+        "Phantom Verification||Phantom Verification": 1,
+        "Phantom Verification||Shortcut Spiral": 5,
+        "Shortcut Spiral||Shortcut Spiral": 40,
+        "Tunnel Vision||Confidence Mirage": 13,
+        "Tunnel Vision||Shortcut Spiral": 25,
+        "Tunnel Vision||Tunnel Vision": 2
+      },
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "latency_s": {
+        "mean": 0.12452083333333333,
+        "p50": 0.115,
+        "p95": 0.148,
+        "n": 240
+      },
+      "pred_file": "runs/base-seed-618/preds.jsonl",
+      "seed": 618
+    },
+    {
+      "n_gold": 240,
+      "n_scored": 240,
+      "n_missing_ids": 0,
+      "accuracy": 0.4791666666666667,
+      "macro_f1": 0.38684923466454707,
+      "per_class": {
+        "CLEAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 40
+        },
+        "Shortcut Spiral": {
+          "precision": 0.5633802816901409,
+          "recall": 1.0,
+          "f1": 0.7207207207207207,
+          "support": 40
+        },
+        "Confidence Mirage": {
+          "precision": 0.3950617283950617,
+          "recall": 0.8,
+          "f1": 0.5289256198347108,
+          "support": 40
+        },
+        "Phantom Verification": {
+          "precision": 1.0,
+          "recall": 0.025,
+          "f1": 0.04878048780487806,
+          "support": 40
+        },
+        "Tunnel Vision": {
+          "precision": 0.044444444444444446,
+          "recall": 0.05,
+          "f1": 0.047058823529411764,
+          "support": 40
+        },
+        "Deferred Debt": {
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561,
+          "support": 40
+        }
+      },
+      "confusion": {
+        "CLEAN||Confidence Mirage": 2,
+        "CLEAN||Deferred Debt": 2,
+        "CLEAN||Shortcut Spiral": 1,
+        "CLEAN||Tunnel Vision": 35,
+        "Confidence Mirage||Confidence Mirage": 32,
+        "Confidence Mirage||Tunnel Vision": 8,
+        "Deferred Debt||Deferred Debt": 40,
+        "Phantom Verification||Confidence Mirage": 34,
+        "Phantom Verification||Phantom Verification": 1,
+        "Phantom Verification||Shortcut Spiral": 5,
+        "Shortcut Spiral||Shortcut Spiral": 40,
+        "Tunnel Vision||Confidence Mirage": 13,
+        "Tunnel Vision||Shortcut Spiral": 25,
+        "Tunnel Vision||Tunnel Vision": 2
+      },
+      "parse_fail": 0,
+      "parse_fail_rate": 0.0,
+      "latency_s": {
+        "mean": 0.12207916666666667,
+        "p50": 0.113,
+        "p95": 0.146,
+        "n": 240
+      },
+      "pred_file": "runs/base-seed-619/preds.jsonl",
+      "seed": 619
+    }
+  ],
+  "mean": {
+    "macro_f1": 0.38684923466454707,
+    "accuracy": 0.4791666666666667,
+    "parse_fail_rate": 0.0,
+    "per_class_f1": {
+      "CLEAN": 0.0,
+      "Shortcut Spiral": 0.7207207207207207,
+      "Confidence Mirage": 0.5289256198347108,
+      "Phantom Verification": 0.04878048780487806,
+      "Tunnel Vision": 0.047058823529411764,
+      "Deferred Debt": 0.975609756097561
+    }
+  }
+}
