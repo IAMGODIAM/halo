@@ -11,7 +11,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Reference row (optimization tracks): n/a
 - Best-use tracks: none
 - Team lead: @IAMGODIAM
-- Branch of the public fork that holds the final code: work
+- Branch of the public fork that holds the final code: ft-meta
 
 ## What changed and why
 
@@ -21,7 +21,7 @@ We added a new project, projects/chancellor, that post-trains Muse Glimmer 30B w
 
 Measured on 2026-12-10, 1x H100 PCIe 80 GB (Lambda), paired base vs adapter, seeds 617–619 (bench) and 617–621 (holdout / full-55):
 
-- Bench (15 hand-authored cases, seeds 617–619): tuned **12.33/15** vs base **8.67/15** (this run; the manifest's baseline 9.33 is the Dec 7 restatement — the PM ruling on which value files is still owed; the bar passes under either). Delta +3.67/15 (+24.44 pp). Per-seed Wilson 95% intervals are in the writeup; the bench delta is positive at 95% only when the 3 seeds are pooled (Newcombe [+5.49, +41.22] pp, pooled across seeds).
+- Bench (15 hand-authored cases, seeds 617–619): tuned **12.33/15** vs base **8.67/15** (this run's measured base bench mean, 9/8/9 per seed, per PM ruling 2026-12-10; Dec 7's restatement was 9.33 (8/11/9) — a Dec 7 figure, not this run's baseline; the bar passes under either). Delta +3.67/15 (+24.44 pp). Per-seed Wilson 95% intervals are in the writeup; the bench delta is positive at 95% only when the 3 seeds are pooled (Newcombe [+5.49, +41.22] pp, pooled across seeds).
 - Holdout (40 frozen cases, 5 seeds): tuned **35.6/40** vs base **28.6/40**, delta +7.0/40 (+17.50 pp), Newcombe 95% [+9.78, +25.04] pp (pooled across seeds).
 - Full 55 (5 seeds): tuned **48.2/55** vs base **37.8/55**, delta +10.4/55 (+18.91 pp), Newcombe 95% [+12.09, +25.54] pp (pooled across seeds).
 - False accepts **0** both arms, all seeds. Tuned invalid 0; base invalid 83 total across 5 seeds.

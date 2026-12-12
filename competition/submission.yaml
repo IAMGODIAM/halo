@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT. Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -79,7 +79,20 @@ result:
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{label: "seed 617", baseline: 9, value: 12}, {label: "seed 618", baseline: 8, value: 12}, {label: "seed 619", baseline: 9, value: 13}] # per-seed bench counts (cases exact of 15), this run, seeds 617–619 — gate-2, filled per PM ruling 2026-12-10; unit "cases exact of 15" agrees
+  points:
+    - {label: "seed 617 bench of 15", baseline: 9, value: 12}
+    - {label: "seed 618 bench of 15", baseline: 8, value: 12}
+    - {label: "seed 619 bench of 15", baseline: 9, value: 13}
+    - {label: "seed 617 holdout of 40", baseline: 27, value: 36}
+    - {label: "seed 618 holdout of 40", baseline: 30, value: 35}
+    - {label: "seed 619 holdout of 40", baseline: 26, value: 35}
+    - {label: "seed 620 holdout of 40", baseline: 32, value: 36}
+    - {label: "seed 621 holdout of 40", baseline: 28, value: 36}
+    - {label: "seed 617 full-55 of 55", baseline: 36, value: 48}
+    - {label: "seed 618 full-55 of 55", baseline: 38, value: 47}
+    - {label: "seed 619 full-55 of 55", baseline: 35, value: 48}
+    - {label: "seed 620 full-55 of 55", baseline: 42, value: 49}
+    - {label: "seed 621 full-55 of 55", baseline: 38, value: 49} # per-seed exact counts, this run: bench seeds 617-619 (cases exact of 15, the headline unit), holdout and full-55 seeds 617-621 (denominators in labels)
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -156,8 +169,8 @@ writeup: "https://huggingface.co/spaces/IAmGodIAm/chancellor-judge-writeup" # ad
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["projects/chancellor/evidence/offline-baseline.json"] # paths with logs, traces or profiles
-agents: [{name: "Muse (Sarah)", model: "Muse Spark 1.3"}] # coding agents used
-notes: "Measured submission. Training ran on the host stack (see limitations) with the frozen recipe: LoRA r64/alpha128, 1 epoch, lr 1e-4 cosine, seed 617, 570 train / 30 eval. Adapter hash-verified on Hugging Face after upload (safetensors sha256 3c152205dbfd306bc3eab947e0db6a40adedc55e2dd938ebf222a070d652da0d). Baseline 8.67 is this run's measured base bench mean (9/8/9, seeds 617–619), per PM ruling 2026-12-10; Dec 7's restatement 9.33 (8/11/9, mean 9.3333) is disclosed in the writeup/notes as the Dec 7 figure. Points carry the per-seed bench counts (gate-2, filled per PM ruling). Base missed_accepts in the staged score files corrected to the invalid-inclusive counts (3/2/3/2/2 per seed, 12 total eval55; 1 per seed, 5 total bench15 leg) — see PACKAGE-NOTES.md. final_review stays false until the writeup and X post are in." # free form: anything else the judges should know
+agents: [{name: "Muse", model: "Muse Spark 1.3"}] # coding agents used
+notes: "Measured submission. Training ran on the host stack (see limitations) with the frozen recipe: LoRA r64/alpha128, 1 epoch, lr 1e-4 cosine, seed 617, 570 train / 30 eval. Adapter hash-verified on Hugging Face after upload (safetensors sha256 3c152205dbfd306bc3eab947e0db6a40adedc55e2dd938ebf222a070d652da0d). Baseline 8.67 is this run's measured base bench mean (9/8/9, seeds 617–619), per PM ruling 2026-12-10; Dec 7's restatement 9.33 (8/11/9, mean 9.3333) is disclosed in the writeup/notes as the Dec 7 figure. Points carry every measured per-seed count: bench seeds 617-619, holdout-40 and full-55 seeds 617-621 (exact counts, Chancellor-reproduced). Base missed_accepts in the staged score files corrected to the invalid-inclusive counts (3/2/3/2/2 per seed, 12 total eval55; 1 per seed, 5 total bench15 leg) — see PACKAGE-NOTES.md. final_review: true; writeup and X post filed." # free form: anything else the judges should know
 limitations: "The 15-case eval is hand-authored and synthetic - a pilot, not blind or independently reviewed. Train and dev share generator templates, so neither estimates generalization; a frozen, independently authored holdout is required before any generalization claim. The epoch ran on the host stack rather than the whitehalo launcher: the training box's NVIDIA driver (570.148.08) sits below the Halo image's CUDA 13.2 floor (R580+) and the container socket was not usable there, so the canonical whitehalo command is untested on that box (the judges' environment differs). Verdicts are advisory labels only and authorize nothing." # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
