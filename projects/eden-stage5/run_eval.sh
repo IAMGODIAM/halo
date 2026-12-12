@@ -2,7 +2,7 @@
 # EDEN Stage 5 round 3 — reproduce the frozen paired eval (run.command).
 #
 # What it does, in order:
-#   1. Fetches the base model (nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16,
+#   1. Fetches the base model (nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16,
 #      revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9) and the round-3
 #      LoRA adapter (IAmGodIAm/eden-stage5-nemotron-lightning-lora-r3) from
 #      Hugging Face into $WORK (default ./work).
@@ -33,14 +33,14 @@
 # filed script assumed cwd=projects/eden-stage5 while the declared command
 # runs from repo root, so the merge import and scripts/configs/runs paths
 # all broke), adapter pinned to its measured revision, BASE_GPU/TUNED_GPU
-# overridable, stale-container pre-clean, gated-base failure message,
+# overridable, stale-container pre-clean, base-fetch failure message,
 # RUNS_DIR artifact staging, summary read via argv, --check mode.
 # 2026-12-12 clean-image acceptance: host-python dep bootstrap (above).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK="${WORK:-$ROOT/work}"
-BASE_REPO="nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16"
+BASE_REPO="nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
 BASE_REVISION="a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
 ADAPTER_REPO="IAmGodIAm/eden-stage5-nemotron-lightning-lora-r3"
 ADAPTER_REVISION="${ADAPTER_REVISION:-b2a79605accb4ef8b1ec32a40a785fb9813aaef8}"
@@ -83,8 +83,8 @@ repo, rev, out = sys.argv[1], sys.argv[2], sys.argv[3]
 try:
     snapshot_download(repo_id=repo, revision=rev, local_dir=out)
 except Exception as e:
-    raise SystemExit(f"base fetch failed ({e}). The base repo is gated on Hugging Face: "
-                     "accept the licence for the pinned revision and provide HF_TOKEN, "
+    raise SystemExit(f"base fetch failed ({e}). The base repo is public/ungated; "
+                     "check network/revision pin, "
                      "or pre-stage the base at " + out) from e
 print("base downloaded to", out)
 EOF

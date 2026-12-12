@@ -1,8 +1,8 @@
 # EDEN Stage 5 round 3 — writeup
 
 **Team lead:** @IAmGodIAm
-**Track:** ft-nemotron — post-training of nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16
-**Base model:** nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16, revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9
+**Track:** ft-nemotron — post-training of nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+**Base model:** nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16, revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9
 **Submission:** LoRA adapter IAmGodIAm/eden-stage5-nemotron-lightning-lora-r3 · dataset IAmGodIAm/eden-stage5-teaching-sft-r3 · code in this branch under projects/eden-stage5/
 
 ## What we did and why
@@ -44,7 +44,7 @@ The eval needs 2 GPUs on one node and ~15 minutes excluding the network-bound ba
 
 ## Third-party materials
 
-- **Base model:** nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16, revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (see Licence below).
+- **Base model:** nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16, revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (see Licence below).
 - **Framework:** Halo (whitecircle/halo, competition branch, base commit b33183caa566f75af85d7d9d71b53f28ac91bd47) — the offline-GRPO trainer, the vLLM 0.32.0 serving image, and the shipped Nemotron recipe this entry adapts.
 - **Eval harness:** the eden-rl package in this branch (projects/eden-stage5/eden_rl/ + scripts/) — our own harness, built for this task family.
 - **Data generation models:** the base model itself and the round-2 GRPO-tuned model (local merged model, not published), both served over vLLM.

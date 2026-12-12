@@ -23,7 +23,7 @@
 | Merged shards | 792b963c432de361b738d2bcd77cf45e90598436e8cfb9b80368b3bf78f37a0a / ff614f15e126665fd9c0c2f6693dce37db295e08d17cf2a6ca94fa6d688b1188 (59G, NOT uploaded) |
 | Recipe SHA256 | fd76e3204ce56a401f14e66c7e68906ac534a13e8487a3e076e3abb0a9060b23 |
 | Training | 180/180 steps, 637.4 s, final train_loss −0.06343, GPU 7, peak 69,562 MiB |
-| Base model | nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 @ a9904d24bcc1d289a1950fa9d2b978c47cf903b9 |
+| Base model | nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 @ a9904d24bcc1d289a1950fa9d2b978c47cf903b9 |
 | Base licence | OpenMDW-1.1 — licence gate PASSED firsthand (see WRITEUP.md § Licence) |
 | Base LICENSE SHA256 | d7c8a9e5d1896d0a9588319cc7b1433e64645ad6d9e55632c30b78d8c038c23b |
 

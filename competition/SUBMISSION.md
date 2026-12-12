@@ -3,7 +3,7 @@
 ## Track
 
 - Track: ft-nemotron
-- Model: nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16
+- Model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 - Category (optimization tracks):
 - Reference row (optimization tracks):
 - Best-use tracks: none
@@ -29,11 +29,11 @@ Fetches the base and the adapter from Hugging Face, merges the adapter onto the 
 ## What it builds on
 
 - https://github.com/whitecircle/halo/tree/competition
-- Base model nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16, revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (OpenMDW License 1.1 — no commercial-use or redistribution restriction)
+- Base model nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16, revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (OpenMDW License 1.1 — no commercial-use or redistribution restriction)
 
 ## Limits
 
-The tick-1 gap is unclosed: no eval episode teaches at t1 or t2; the earliest first-teach is t3. The eval is a synthetic teaching-task harness (one rubric shape, held-out skill family), not blind or independently reviewed. The base model repo is gated on Hugging Face (anonymous resolve of the pinned revision returned 401 on 2026-12-08, and a clean-image acceptance run on 2026-12-12 reproduced the same 401 at base fetch), so a token-less rerun cannot fetch the base without prior licence acceptance. vLLM 0.32.0 and stock PEFT 0.22.0 cannot load the adapter; the tuned model must be served merged. The 59G merged model is not published; only the 1.7G LoRA adapter is the submitted checkpoint.
+The tick-1 gap is unclosed: no eval episode teaches at t1 or t2; the earliest first-teach is t3. The eval is a synthetic teaching-task harness (one rubric shape, held-out skill family), not blind or independently reviewed. The base model repo is public and ungated on Hugging Face; a token-less rerun fetches the pinned revision anonymously (OpenMDW-1.1). vLLM 0.32.0 and stock PEFT 0.22.0 cannot load the adapter; the tuned model must be served merged. The 59G merged model is not published; only the 1.7G LoRA adapter is the submitted checkpoint.
 
 ## Acknowledgment
 
