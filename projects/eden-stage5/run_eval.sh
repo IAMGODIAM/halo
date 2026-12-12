@@ -21,12 +21,18 @@
 #      seed 617: base 0.0 / tuned 0.775; seed 618: base 0.0 / tuned 0.8125;
 #      seed 619: base 0.0 / tuned 0.7625; mean paired delta +0.7833.
 #
-# Needs: 2 GPUs on one node (measured on 1x B200 per server; TP=1 each),
-# docker with the public Halo vLLM image, python3 with torch/transformers/
-# safetensors + huggingface_hub, and network access to Hugging Face.
+# Needs: 2 GPUs on one node with 80 GB+ each (measured result on 1x B200
+# per server, TP=1 each; reproduction on 2x H100 80GB is the acceptance
+# configuration — manifest hardware stays B200, the measured/ranked type),
+# docker with the public Halo vLLM image (pinned by digest below), python3
+# with torch, and network access to Hugging Face. Python deps are always
+# installed pinned (transitives included) into $WORK/pylibs; host versions
+# are never trusted.
 # The base download is ~62 GB and the adapter ~1.7 GB; that time is
 # network-bound and is NOT inside the minutes quoted in submission.yaml.
 # The merge + serve + eval portion is ~10-12 minutes on a B200 node.
+# The adapter is fetched FIRST as a fail-fast falsifier (hash-checked)
+# before the 62 GB base fetch.
 # Servers are stopped on exit (trap). Nothing is written outside $WORK
 # except the eval outputs under runs/ in this directory.
 # STAGED REPAIR (2026-12-12, halo-redteam): portable cwd (cd "$ROOT"; the
@@ -36,6 +42,11 @@
 # overridable, stale-container pre-clean, base-fetch failure message,
 # RUNS_DIR artifact staging, summary read via argv, --check mode.
 # 2026-12-12 clean-image acceptance: host-python dep bootstrap (above).
+# 2026-12-12 fix+rerun (Chamberlain exact): bootstrap pinned incl.
+# transitives + always-install/version-replace (unpinned resolve crashed
+# adapter fetch: huggingface_hub 2.7.0/httpx2 decoder on python3.10);
+# adapter-first hash-checked falsifier; vLLM image pinned by digest;
+# 2x80GB+ reproduction documented (B200 measured, H100 acceptance).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -46,6 +57,10 @@ ADAPTER_REPO="IAmGodIAm/eden-stage5-nemotron-lightning-lora-r3"
 ADAPTER_REVISION="${ADAPTER_REVISION:-b2a79605accb4ef8b1ec32a40a785fb9813aaef8}"
 BASE_GPU="${BASE_GPU:-0}"
 TUNED_GPU="${TUNED_GPU:-1}"
+# vLLM image pinned by digest (tag vllm-0.32.0 is mutable; digest recorded
+# from the measured acceptance pull).
+VLLM_IMAGE="public.ecr.aws/whitecircle/halo@sha256:6494286ca18a42f7a8e76adda225d781c43dba63e2521f3fb14e62c57d8cce41"
+ADAPTER_SHA256="408d07522f7907828649be2f089f36e91983156cb6e0ac39e9513c04ef8343dc"
 RUNS_DIR="${RUNS_DIR:-$ROOT/runs}"
 cd "$ROOT"
 if [ "${1:-}" = "--check" ]; then
@@ -57,24 +72,79 @@ if [ "${1:-}" = "--check" ]; then
   echo "run_eval.sh --check: all local inputs present (no download, no docker, no GPU touched)"
   exit 0
 fi
-# Clean-image bootstrap (2026-12-12 acceptance defect: stock Lambda image
-# host python3 has torch but no huggingface_hub, so the fetch died instantly).
-# Install only missing pure deps into $WORK/pylibs (never system-wide);
-# a host that already provides them is untouched.
+# Clean-image bootstrap (2026-12-12 acceptance defects: stock Lambda image
+# host python3.10 has torch but no huggingface_hub; the unpinned bootstrap
+# then resolved huggingface_hub 2.7.0/httpx2 whose decoder crashed the
+# adapter fetch). ALWAYS install the exact pinned set — transitives
+# included, --no-deps so nothing floats — into a fresh $WORK/pylibs and
+# prepend it; host-provided versions are never trusted or left in path.
+# Pins resolved/proven for python3.10 (huggingface_hub 1.33.0 is the last
+# classic-httpx line satisfying transformers 5.20.2's hub>=1.31,<3).
+PINNED_DEPS=(
+  "annotated-doc==0.0.6"
+  "annotated-types==0.8.0"
+  "anyio==4.16.0"
+  "certifi==2026.11.20"
+  "charset-normalizer==3.5.3"
+  "click==8.5.1"
+  "exceptiongroup==1.3.1"
+  "filelock==4.1.0"
+  "fsspec==2026.9.0"
+  "h11==0.16.0"
+  "hf-xet==1.8.2"
+  "httpcore==1.0.9"
+  "httpx==0.29.0"
+  "huggingface_hub==1.33.0"
+  "idna==3.22"
+  "markdown-it-py==4.3.0"
+  "mdurl==0.1.2"
+  "numpy==2.2.6"
+  "packaging==26.4"
+  "pydantic==2.14.4"
+  "pydantic-core==2.50.5"
+  "Pygments==2.21.0"
+  "pyyaml==6.0.3"
+  "regex==2026.9.29"
+  "requests==2.32.5"
+  "rich==15.0.0"
+  "safetensors==0.8.0"
+  "shellingham==1.5.4"
+  "tokenizers==0.23.3"
+  "tomli==2.3.0"
+  "tqdm==4.70.1"
+  "transformers==5.20.2"
+  "typer==0.29.1"
+  "typing-extensions==4.16.0"
+  "typing-inspection==0.4.5"
+  "urllib3==2.8.0"
+)
 mkdir -p "$WORK"
-if ! python3 -c "import huggingface_hub, transformers, safetensors, yaml, requests" >/dev/null 2>&1; then
-  echo "== bootstrap missing python deps into $WORK/pylibs =="
-  python3 -m pip --version >/dev/null 2>&1 || python3 -m ensurepip --upgrade
-  python3 -m pip install --quiet --target "$WORK/pylibs" \
-    huggingface_hub transformers safetensors pyyaml requests
-  export PYTHONPATH="$WORK/pylibs${PYTHONPATH:+:$PYTHONPATH}"
-fi
+echo "== bootstrap pinned python deps into $WORK/pylibs (always-install) =="
+python3 -m pip --version >/dev/null 2>&1 || python3 -m ensurepip --upgrade
+rm -rf "$WORK/pylibs"
+mkdir -p "$WORK/pylibs"
+python3 -m pip install --quiet --no-deps --target "$WORK/pylibs" "${PINNED_DEPS[@]}"
+export PYTHONPATH="$WORK/pylibs${PYTHONPATH:+:$PYTHONPATH}"
 python3 -c "import huggingface_hub, transformers, safetensors; print('deps huggingface_hub', huggingface_hub.__version__, 'transformers', transformers.__version__, 'safetensors', safetensors.__version__)"
 BASE_DIR="$WORK/base"
 ADAPTER_DIR="$WORK/adapter"
 MERGED_DIR="$WORK/tuned-r3"
 
 mkdir -p "$WORK"
+# Adapter FIRST: fail-fast falsifier on the exact fetch path that crashed
+# (small files, decoder path) before the 62 GB base download. Hash-checked.
+echo "== fetch adapter first (falsifier) ($ADAPTER_REPO @ $ADAPTER_REVISION) =="
+python3 - "$ADAPTER_REPO" "$ADAPTER_REVISION" "$ADAPTER_DIR" <<'EOF'
+import sys
+from huggingface_hub import snapshot_download
+repo, rev, out = sys.argv[1], sys.argv[2], sys.argv[3]
+snapshot_download(repo_id=repo, revision=rev, local_dir=out)
+print("adapter downloaded to", out)
+EOF
+echo "$ADAPTER_SHA256  $ADAPTER_DIR/adapter_model.safetensors" | sha256sum -c - \
+  || { echo "adapter sha256 mismatch — refusing to continue" >&2; exit 1; }
+echo "adapter falsifier PASS (fetch + sha256)"
+
 echo "== fetch base ($BASE_REPO @ $BASE_REVISION) =="
 python3 - "$BASE_REPO" "$BASE_REVISION" "$BASE_DIR" <<'EOF'
 import sys
@@ -87,15 +157,6 @@ except Exception as e:
                      "check network/revision pin, "
                      "or pre-stage the base at " + out) from e
 print("base downloaded to", out)
-EOF
-
-echo "== fetch adapter ($ADAPTER_REPO) =="
-python3 - "$ADAPTER_REPO" "$ADAPTER_REVISION" "$ADAPTER_DIR" <<'EOF'
-import sys
-from huggingface_hub import snapshot_download
-repo, rev, out = sys.argv[1], sys.argv[2], sys.argv[3]
-snapshot_download(repo_id=repo, revision=rev, local_dir=out)
-print("adapter downloaded to", out)
 EOF
 
 echo "== merge adapter onto base (merge_manual_r3.py, paths overridden) =="
@@ -115,14 +176,14 @@ cleanup  # pre-clean stale containers from an interrupted rerun
 
 echo "== serve base on GPU 0:8124 =="
 docker run -d --name eden-stage5-eval-base-rerun --gpus "device=$BASE_GPU" --shm-size 16g \
-  -p 8124:8124 -v "$BASE_DIR:/model:ro" public.ecr.aws/whitecircle/halo:vllm-0.32.0 \
+  -p 8124:8124 -v "$BASE_DIR:/model:ro" "$VLLM_IMAGE" \
   /model --served-model-name nemotron-3.5-lightning --tensor-parallel-size 1 \
   --gpu-memory-utilization 0.85 --dtype auto --enable-prefix-caching \
   --max-model-len 4096 --port 8124
 
 echo "== serve tuned (merged) on GPU 1:8128 =="
 docker run -d --name eden-stage5-eval-tuned-r3-rerun --gpus "device=$TUNED_GPU" --shm-size 16g \
-  -p 8128:8128 -v "$MERGED_DIR:/model:ro" public.ecr.aws/whitecircle/halo:vllm-0.32.0 \
+  -p 8128:8128 -v "$MERGED_DIR:/model:ro" "$VLLM_IMAGE" \
   /model --served-model-name tuned-nemotron-v1 --tensor-parallel-size 1 \
   --gpu-memory-utilization 0.85 --dtype auto --enable-prefix-caching \
   --max-model-len 4096 --port 8128

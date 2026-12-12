@@ -24,7 +24,7 @@ Mean paired objective delta on the frozen held-out teaching eval (N=20 episodes 
 bash projects/eden-stage5/run_eval.sh
 ```
 
-Fetches the base and the adapter from Hugging Face, merges the adapter onto the base, serves both, and runs the frozen eval on seeds 617/618/619. Needs 2 GPUs on one node, ~15 minutes excluding the network-bound base (~62 GB) + adapter (~1.7 GB) downloads. Training: `bash projects/eden-stage5/run_train.sh` (180 steps, ~11 minutes on 1x B200).
+Fetches the base and the adapter from Hugging Face, merges the adapter onto the base, serves both, and runs the frozen eval on seeds 617/618/619. Needs 2 GPUs with 80 GB+ each on one node (measured on B200; acceptance reproduction on 2x H100 80GB), ~15 minutes excluding the network-bound base (~62 GB) + adapter (~1.7 GB) downloads. Training: `bash projects/eden-stage5/run_train.sh` (180 steps, ~11 minutes on 1x B200).
 
 ## What it builds on
 
