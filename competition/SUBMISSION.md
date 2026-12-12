@@ -1,6 +1,6 @@
 # ft-inkling — Inkling-2-Mini learns to judge (White Circle Halo Competition)
 
-**Status: DRAFT — final_review: false. Staged, not filed.**
+**Status: FINAL — final_review: true. Sole ft-inkling nominee (Chairman-approved slate 2026-12-12). Writeup: https://huggingface.co/spaces/IAmGodIAm/ft-inkling-writeup**
 
 ## What it is
 
@@ -39,13 +39,12 @@ no thinking trace. Track ft-inkling, branch `ft-inkling`, base commit
 
 ## Files in this branch
 
-- `competition/submission.yaml` — manifest (final_review: false, finetune.post: "" — X post TBD)
+- `competition/submission.yaml` — manifest (final_review: true; X post filed)
 - `competition/WRITEUP.md` — full writeup with per-seed intervals, overlap, and disclosure
 - `projects/ft-inkling-judge/` — frozen recipe, eval harness, scorer, data, runs, Chamberlain re-run
 
-## What remains before filing
+## Filing
 
-1. X post (fills `finetune.post`).
-2. The flip (`final_review: true`) — a separate, PM-gated step.
+Filed final 2026-12-12. Repaired eval driver applied (pinned revisions, per-cell scoring).
 
 Acknowledgment: Rules read and accepted by: @IAMGODIAM, 2026-12-05.

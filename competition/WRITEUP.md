@@ -115,3 +115,8 @@ generalizes to real-world adjudication.
   score with the frozen `projects/ft-inkling-judge/bench.py`.
 - Frozen inputs, hashes, and the full verification record:
   `projects/ft-inkling-judge/MANIFEST-FROZEN.md`.
+
+
+## Rerun (repaired driver, 2026-12-12)
+
+`bash projects/ft-inkling-judge/run_eval.sh` from repo root: no box paths, base revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 and adapter revision c3425e30a689bbaf20e84e2d15e9490a46172a83 pinned, bench/holdout from `data/` with sha256 preflight, fresh `runs-rerun/` output, every cell scored with `bench.py`, `summary.json` written. Clean-image acceptance: Halo image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, 1x H100, no tokens, no installs.
