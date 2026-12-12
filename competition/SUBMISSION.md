@@ -28,7 +28,7 @@ Headline: accuracy 0.8433 (base) → 1.0000 (tuned); macro-F1 0.8780 → 1.0000;
 bash projects/ft-mistral-20/run_eval.sh
 ```
 
-1x H100 PCIe, Ministral-3-8B-Instruct-2512-BF16, ~27 minutes.
+1x H100 PCIe, Ministral-3-8B-Instruct-2512-BF16, ~27 minutes. Sole ft-mistral nominee (final_review: true, Chairman-approved slate 2026-12-12); other ft-mistral entries un-flipped. Writeup: https://huggingface.co/spaces/IAmGodIAm/ft-mistral-20-writeup
 
 ## What it builds on
 

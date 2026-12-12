@@ -1,6 +1,6 @@
 ## Recon #20 — API Breaking-Change Classifier — ft-mistral writeup
 
-**Track:** ft-mistral. **Team lead:** @IAMGODIAM. **Base model:** mistralai/Ministral-3-8B-Instruct-2512-BF16 (Apache 2.0), revision fb3313d27dd71163eb24636a1845883489b542f2. **Status:** MEASURED, Chancellor PASS + Chamberlain PASS. Draft filing (final_review false); do NOT flip in this run — the X post is a separate step after the artifacts are pushed, and the flip follows the verified post.
+**Track:** ft-mistral. **Team lead:** @IAMGODIAM. **Base model:** mistralai/Ministral-3-8B-Instruct-2512-BF16 (Apache 2.0), revision fb3313d27dd71163eb24636a1845883489b542f2. **Status:** MEASURED, Chancellor PASS + Chamberlain PASS. FINAL filing (final_review true), sole ft-mistral nominee per Chairman-approved slate 2026-12-12; X post filed; repaired eval driver applied 2026-12-12.
 
 ## What we did and why
 
@@ -28,9 +28,9 @@ MEASURED on 1x H100 PCIe (halo-expansion-recon20-01), seeds 617/618/619, N=300 p
 
 | run | accuracy | macro-F1 | breaking recall | call-site exact-match (N=39) |
 | --- | --- | --- | --- | --- |
-| base 617 | 0.8433 | 0.8780 | 0.7767 | 0.3077 |
-| base 618 | 0.8400 | 0.8780 | 0.7767 | 0.3077 |
-| base 619 | 0.8467 | 0.8780 | 0.7767 | 0.3077 |
+| base 617 | 0.8433 | 0.8780 | 0.7700 | 0.3077 |
+| base 618 | 0.8400 | 0.8780 | 0.7900 | 0.3077 |
+| base 619 | 0.8467 | 0.8780 | 0.7700 | 0.3077 |
 | base mean | 0.8433 | 0.8780 | 0.7767 | 0.3077 |
 | tuned 617 | 1.0000 (300/300) | 1.0000 | 1.0000 | 1.0000 (39/39) |
 | tuned 618 | 1.0000 (300/300) | 1.0000 | 1.0000 | 1.0000 (39/39) |
@@ -62,3 +62,8 @@ done
 ```
 
 Box `halo-expansion-recon20-01` — termination after HF publication is verified by public read-back; termination verified firsthand (status `terminated`, IP None, instance list empty). Terminated ~13:44 EST via Lambda CLI; absent from the Lambda list at ~13:49 EST and on the final list ~13:53 EST (instance `c2180b22201b40c38708c671cfa2a000` not present). Burn ≈ $11.9 (launch ~10:36 EST → terminate ~13:44 EST, ≈ 3.13 hr × $3.79/hr; estimate, no billed figure from the Lambda API).
+
+
+## Rerun (repaired driver, 2026-12-12)
+
+`bash projects/ft-mistral-20/run_eval.sh` from repo root: portable cwd, eval at `data/eval.jsonl` (sha256 preflight), base revision fb3313d27dd71163eb24636a1845883489b542f2 and adapter revision d9edc03f352bffec629d6e30846a4e5fa5b6c520 pinned, fresh `runs-rerun/` output (committed `runs/` evidence never overwritten). Clean-image acceptance: Halo image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, 1x H100, no tokens, no installs.

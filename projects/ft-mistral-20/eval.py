@@ -50,7 +50,7 @@ sys.path.insert(0, str(HERE))
 from build_dataset import build_prompt, gold_output  # noqa: E402
 from build_dataset import build_callsite_prompt, gold_callsite_output  # noqa: E402
 
-EVAL_PATH = HERE / "eval.jsonl"
+EVAL_PATH = HERE / "data" / "eval.jsonl"  # REPAIR 2026-12-12: filed copy pointed at HERE/eval.jsonl, which does not exist in-branch (data is under data/)
 LABELS = ["BREAKING", "NON-BREAKING", "NEW-FEATURE"]
 
 CLASS_RE = re.compile(r"CLASS:\s*(BREAKING|NON-BREAKING|NEW-FEATURE)",

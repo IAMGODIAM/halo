@@ -6,13 +6,9 @@
 # (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
 # are. Section 7 also says which submission is judged.
 #
-# FILING STATUS (2026-12-09 ~13:58 EST, filing coordinator): DRAFT, final_review false. The entry is verified
-# (coordinator PASS + Chancellor PASS 40/40 + Chamberlain PASS, 0.00 pp, byte-identical predictions)
-# and the numbers below are MEASURED. The flip is a separate step after the open gates clear.
-# Closed: verification chain complete; HF adapter + dataset PUBLISHED (public, verified by unauthenticated
-# read-back — model head d9edc03f…, dataset head c89f37e5…); writeup finalized; box terminated + verified
-# gone (burn ≈ $11.9). Open gates: X post (finetune.post empty), GitHub egress (down from this seat —
-# push blocked until it recovers).
+# FILING STATUS (2026-12-12, Chairman-approved slate): FINAL, final_review true. Sole ft-mistral nominee;
+# other ft-mistral finals un-flipped 2026-12-12. Verified (Chancellor PASS 40/40 + Chamberlain PASS).
+# HF adapter + dataset public; X post filed; repaired eval driver applied; writeup on HF Space.
 
 schema: 1
 
@@ -89,9 +85,9 @@ partner:
 final_review: true
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "https://github.com/IAMGODIAM/halo/blob/ft-mistral-20/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. Public-fork blob URL; writeup content in-branch at competition/WRITEUP.md.
-artifacts: []
+writeup: "https://huggingface.co/spaces/IAmGodIAm/ft-mistral-20-writeup" # HF Space, public, no sign-in. Source also in-branch at competition/WRITEUP.md.
+artifacts: ["projects/ft-mistral-20/runs/base_aggregate.json", "projects/ft-mistral-20/runs/tuned_aggregate.json"]
 agents: [{name: "Muse", model: "Muse Spark 1.3"}, {name: "Q", model: "Q"}, {name: "Wabi", model: "Wabi"}, {name: "Grok", model: "Grok"}] # coding agents used — a team across platforms, Atlas (Muse) as project manager
-notes: "Measured submission. Coordinator PASS + Chancellor PASS (40/40 checks MATCH) + Chamberlain PASS (0.00 pp on every metric; predictions byte-identical on all 6 files). RETRAIN CAVEAT (stated plainly): this is a retrain of the original #20 adapter, which was lost when its B200 box was terminated and never published; the original numbers are NOT filed anywhere. The retrain's own numbers are verified firsthand on the H100 box (base 0.8433 / tuned 1.0000 accuracy, macro-F1 0.8780 / 1.0000, breaking recall 0.7767 / 1.0000, call-site 0.3077 / 1.0000). The adapter config was corrected for publication (one field only: base_model_name_or_path set to mistralai/Ministral-3-8B-Instruct-2512-BF16; published adapter_config.json sha256 e19e7140d69af02112f46de033fae0088aed9fabf13c2e008f93a249276fe74f, 1,232 B, verified by unauthenticated re-download; original box adapter_config.json sha256 8fcb8e3f4778867c6b8db2d3e246e8335ec1e45e158d04642fe6de8b3ecc3eca, 1,196 B, verified firsthand). Training ran on Halo 1.3.0 with the frozen recipe: LoRA r64/alpha128, lr 1e-4 cosine, 2 epochs, eff. batch 16, seed 617, 1,689 conversational SFT rows. Single adapter (checkpoint-202), safetensors sha256 2a05e6ce3249e2dfd4ec6cfc67f0a9936bf35cc816975b1fc051722389bb6117, 356,587,632 B. Base mean accuracy 0.8433 matches the paired run; tuned 1.0000. Second-seat recount 40/40 MATCH. final_review stays false until the HF adapter and dataset are public, the writeup URL exists, and the X post is in."
+notes: "Measured submission. Coordinator PASS + Chancellor PASS (40/40 checks MATCH) + Chamberlain PASS (0.00 pp on every metric; predictions byte-identical on all 6 files). RETRAIN CAVEAT (stated plainly): this is a retrain of the original #20 adapter, which was lost when its B200 box was terminated and never published; the original numbers are NOT filed anywhere. The retrain's own numbers are verified firsthand on the H100 box (base 0.8433 / tuned 1.0000 accuracy, macro-F1 0.8780 / 1.0000, breaking recall 0.7767 / 1.0000, call-site 0.3077 / 1.0000). The adapter config was corrected for publication (one field only: base_model_name_or_path set to mistralai/Ministral-3-8B-Instruct-2512-BF16; published adapter_config.json sha256 e19e7140d69af02112f46de033fae0088aed9fabf13c2e008f93a249276fe74f, 1,232 B, verified by unauthenticated re-download; original box adapter_config.json sha256 8fcb8e3f4778867c6b8db2d3e246e8335ec1e45e158d04642fe6de8b3ecc3eca, 1,196 B, verified firsthand). Training ran on Halo 1.3.0 with the frozen recipe: LoRA r64/alpha128, lr 1e-4 cosine, 2 epochs, eff. batch 16, seed 617, 1,689 conversational SFT rows. Single adapter (checkpoint-202), safetensors sha256 2a05e6ce3249e2dfd4ec6cfc67f0a9936bf35cc816975b1fc051722389bb6117, 356,587,632 B. Base mean accuracy 0.8433 matches the paired run; tuned 1.0000. Second-seat recount 40/40 MATCH. final_review true 2026-12-12 per Chairman-approved slate; sole ft-mistral nominee."
 limitations: "The eval is synthetic and small (template-generated data, N=300 per seed); a perfect score means the model learned the format and the operation-to-label mapping on held-out specs, not that it generalizes to real-world changelogs. This is a retrain of a lost adapter — the original numbers are not filed. The eval has no real-world API changelogs and no human annotation. ELITE rule 5 (recovery as a measured rate) NOT MEASURED. Labels are the generator's own change operations by construction, not human annotation."
 extra: {model: "mistralai/Ministral-3-8B-Instruct-2512-BF16"} # every value under extra is a quoted string

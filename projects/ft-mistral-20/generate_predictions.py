@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_dataset import build_prompt, build_callsite_prompt  # noqa: E402
 
-EVAL_PATH = HERE / "eval.jsonl"
+EVAL_PATH = HERE / "data" / "eval.jsonl"  # REPAIR 2026-12-12: filed copy pointed at HERE/eval.jsonl, which does not exist in-branch (data is under data/)
 
 
 def load_eval(mode):
@@ -46,9 +46,9 @@ def build_prompts(rows, mode):
     return [build_prompt(r) for r in rows]
 
 
-def generate_vllm(model, adapter, prompts, seed, temperature, max_tokens):
+def generate_vllm(model, adapter, prompts, seed, temperature, max_tokens, revision=None):
     from vllm import LLM, SamplingParams
-    llm = LLM(model=model, seed=seed)
+    llm = LLM(model=model, seed=seed, revision=revision)
     params = SamplingParams(temperature=temperature, max_tokens=max_tokens,
                             seed=seed)
     if adapter:
@@ -60,12 +60,12 @@ def generate_vllm(model, adapter, prompts, seed, temperature, max_tokens):
     return [o.outputs[0].text for o in outs]
 
 
-def generate_hf(model, adapter, prompts, seed, temperature, max_tokens):
+def generate_hf(model, adapter, prompts, seed, temperature, max_tokens, revision=None):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(model)
+    tok = AutoTokenizer.from_pretrained(model, revision=revision)
     m = AutoModelForCausalLM.from_pretrained(
-        model, torch_dtype=torch.bfloat16, device_map="auto")
+        model, torch_dtype=torch.bfloat16, device_map="auto", revision=revision)
     if adapter:
         from peft import PeftModel
         m = PeftModel.from_pretrained(m, adapter)
@@ -87,6 +87,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--adapter", default=None)
+    ap.add_argument("--revision", default=None, help="pinned base revision")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--max-tokens", type=int, default=128)
@@ -99,10 +100,10 @@ def main():
     prompts = build_prompts(rows, args.mode)
     try:
         texts = generate_vllm(args.model, args.adapter, prompts, args.seed,
-                              args.temperature, args.max_tokens)
+                              args.temperature, args.max_tokens, args.revision)
     except ImportError:
         texts = generate_hf(args.model, args.adapter, prompts, args.seed,
-                            args.temperature, args.max_tokens)
+                            args.temperature, args.max_tokens, args.revision)
     assert len(texts) == len(rows), f"{len(texts)} != {len(rows)}"
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
