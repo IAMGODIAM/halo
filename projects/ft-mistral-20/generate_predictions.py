@@ -64,8 +64,16 @@ def generate_hf(model, adapter, prompts, seed, temperature, max_tokens, revision
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model, revision=revision)
-    m = AutoModelForCausalLM.from_pretrained(
-        model, torch_dtype=torch.bfloat16, device_map="auto", revision=revision)
+    try:
+        m = AutoModelForCausalLM.from_pretrained(
+            model, dtype=torch.bfloat16, device_map="auto", revision=revision)
+    except ValueError:
+        # Ministral-3 ships as Mistral3ForConditionalGeneration (multimodal
+        # composite); the clean Halo image has no vLLM, so this HF path is
+        # the judge rerun path. Same raw prompts, same decoding.
+        from transformers import AutoModelForImageTextToText
+        m = AutoModelForImageTextToText.from_pretrained(
+            model, dtype=torch.bfloat16, device_map="auto", revision=revision)
     if adapter:
         from peft import PeftModel
         m = PeftModel.from_pretrained(m, adapter)
