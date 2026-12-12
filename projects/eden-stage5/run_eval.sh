@@ -101,6 +101,7 @@ PINNED_DEPS=(
   "mdurl==0.1.2"
   "numpy==1.26.4"  # <2: host torch/scipy compiled vs numpy1 (rerun defect 2026-12-12)
   "packaging==26.4"
+  "Pillow==12.0.0"  # host PIL too old for transformers image_utils (attempt4 defect)
   "psutil==7.2.2"
   "pydantic==2.14.4"
   "pydantic-core==2.50.5"
