@@ -29,6 +29,13 @@
 # The merge + serve + eval portion is ~10-12 minutes on a B200 node.
 # Servers are stopped on exit (trap). Nothing is written outside $WORK
 # except the eval outputs under runs/ in this directory.
+# STAGED REPAIR (2026-12-12, halo-redteam): portable cwd (cd "$ROOT"; the
+# filed script assumed cwd=projects/eden-stage5 while the declared command
+# runs from repo root, so the merge import and scripts/configs/runs paths
+# all broke), adapter pinned to its measured revision, BASE_GPU/TUNED_GPU
+# overridable, stale-container pre-clean, gated-base failure message,
+# RUNS_DIR artifact staging, summary read via argv, --check mode.
+# 2026-12-12 clean-image acceptance: host-python dep bootstrap (above).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -36,6 +43,33 @@ WORK="${WORK:-$ROOT/work}"
 BASE_REPO="nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16"
 BASE_REVISION="a9904d24bcc1d289a1950fa9d2b978c47cf903b9"
 ADAPTER_REPO="IAmGodIAm/eden-stage5-nemotron-lightning-lora-r3"
+ADAPTER_REVISION="${ADAPTER_REVISION:-b2a79605accb4ef8b1ec32a40a785fb9813aaef8}"
+BASE_GPU="${BASE_GPU:-0}"
+TUNED_GPU="${TUNED_GPU:-1}"
+RUNS_DIR="${RUNS_DIR:-$ROOT/runs}"
+cd "$ROOT"
+if [ "${1:-}" = "--check" ]; then
+  echo "run_eval.sh --check: root=$ROOT work=$WORK runs=$RUNS_DIR base_gpu=$BASE_GPU tuned_gpu=$TUNED_GPU"
+  echo "  base=$BASE_REPO@$BASE_REVISION adapter=$ADAPTER_REPO@$ADAPTER_REVISION"
+  for f in merge_manual_r3.py scripts/paired_eval.py configs/task-teaching-heldout-v1.yaml configs/splits-v1.yaml; do
+    [ -f "$ROOT/$f" ] || { echo "run_eval.sh --check: MISSING $ROOT/$f" >&2; exit 1; }
+  done
+  echo "run_eval.sh --check: all local inputs present (no download, no docker, no GPU touched)"
+  exit 0
+fi
+# Clean-image bootstrap (2026-12-12 acceptance defect: stock Lambda image
+# host python3 has torch but no huggingface_hub, so the fetch died instantly).
+# Install only missing pure deps into $WORK/pylibs (never system-wide);
+# a host that already provides them is untouched.
+mkdir -p "$WORK"
+if ! python3 -c "import huggingface_hub, transformers, safetensors, yaml, requests" >/dev/null 2>&1; then
+  echo "== bootstrap missing python deps into $WORK/pylibs =="
+  python3 -m pip --version >/dev/null 2>&1 || python3 -m ensurepip --upgrade
+  python3 -m pip install --quiet --target "$WORK/pylibs" \
+    huggingface_hub transformers safetensors pyyaml requests
+  export PYTHONPATH="$WORK/pylibs${PYTHONPATH:+:$PYTHONPATH}"
+fi
+python3 -c "import huggingface_hub, transformers, safetensors; print('deps huggingface_hub', huggingface_hub.__version__, 'transformers', transformers.__version__, 'safetensors', safetensors.__version__)"
 BASE_DIR="$WORK/base"
 ADAPTER_DIR="$WORK/adapter"
 MERGED_DIR="$WORK/tuned-r3"
@@ -46,25 +80,30 @@ python3 - "$BASE_REPO" "$BASE_REVISION" "$BASE_DIR" <<'EOF'
 import sys
 from huggingface_hub import snapshot_download
 repo, rev, out = sys.argv[1], sys.argv[2], sys.argv[3]
-snapshot_download(repo_id=repo, revision=rev, local_dir=out)
+try:
+    snapshot_download(repo_id=repo, revision=rev, local_dir=out)
+except Exception as e:
+    raise SystemExit(f"base fetch failed ({e}). The base repo is gated on Hugging Face: "
+                     "accept the licence for the pinned revision and provide HF_TOKEN, "
+                     "or pre-stage the base at " + out) from e
 print("base downloaded to", out)
 EOF
 
 echo "== fetch adapter ($ADAPTER_REPO) =="
-python3 - "$ADAPTER_REPO" "$ADAPTER_DIR" <<'EOF'
+python3 - "$ADAPTER_REPO" "$ADAPTER_REVISION" "$ADAPTER_DIR" <<'EOF'
 import sys
 from huggingface_hub import snapshot_download
-repo, out = sys.argv[1], sys.argv[2]
-snapshot_download(repo_id=repo, local_dir=out)
+repo, rev, out = sys.argv[1], sys.argv[2], sys.argv[3]
+snapshot_download(repo_id=repo, revision=rev, local_dir=out)
 print("adapter downloaded to", out)
 EOF
 
 echo "== merge adapter onto base (merge_manual_r3.py, paths overridden) =="
-CUDA_VISIBLE_DEVICES=0 USE_HUB_KERNELS=0 python3 - "$BASE_DIR" "$ADAPTER_DIR" "$MERGED_DIR" <<'EOF'
+CUDA_VISIBLE_DEVICES="$BASE_GPU" USE_HUB_KERNELS=0 python3 - "$ROOT" "$BASE_DIR" "$ADAPTER_DIR" "$MERGED_DIR" <<'EOF'
 import sys
-sys.path.insert(0, ".")
+sys.path.insert(0, sys.argv[1])
 import merge_manual_r3 as m
-m.BASE, m.ADAPTER, m.OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+m.BASE, m.ADAPTER, m.OUT = sys.argv[2], sys.argv[3], sys.argv[4]
 raise SystemExit(m.main())
 EOF
 
@@ -72,16 +111,17 @@ cleanup() {
   docker rm -f eden-stage5-eval-base-rerun eden-stage5-eval-tuned-r3-rerun >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
+cleanup  # pre-clean stale containers from an interrupted rerun
 
 echo "== serve base on GPU 0:8124 =="
-docker run -d --name eden-stage5-eval-base-rerun --gpus device=0 --shm-size 16g \
+docker run -d --name eden-stage5-eval-base-rerun --gpus "device=$BASE_GPU" --shm-size 16g \
   -p 8124:8124 -v "$BASE_DIR:/model:ro" public.ecr.aws/whitecircle/halo:vllm-0.32.0 \
   /model --served-model-name nemotron-3.5-lightning --tensor-parallel-size 1 \
   --gpu-memory-utilization 0.85 --dtype auto --enable-prefix-caching \
   --max-model-len 4096 --port 8124
 
 echo "== serve tuned (merged) on GPU 1:8128 =="
-docker run -d --name eden-stage5-eval-tuned-r3-rerun --gpus device=1 --shm-size 16g \
+docker run -d --name eden-stage5-eval-tuned-r3-rerun --gpus "device=$TUNED_GPU" --shm-size 16g \
   -p 8128:8128 -v "$MERGED_DIR:/model:ro" public.ecr.aws/whitecircle/halo:vllm-0.32.0 \
   /model --served-model-name tuned-nemotron-v1 --tensor-parallel-size 1 \
   --gpu-memory-utilization 0.85 --dtype auto --enable-prefix-caching \
@@ -102,9 +142,13 @@ export EDEN_VLLM_URL=http://127.0.0.1:8124/v1
 export EDEN_VLLM_URL_TUNED=http://127.0.0.1:8128/v1
 export USE_HUB_KERNELS=0
 for seed in 617 618 619; do
-  python3 scripts/paired_eval.py --policies base-nemotron-v1,tuned-nemotron-v1 \
-    --config configs/task-teaching-heldout-v1.yaml --splits configs/splits-v1.yaml \
-    --seed-set heldout --sampling-seed "$seed" --out "runs/r3-seed-$seed" --determinism
-  python3 -c "import json; s=json.load(open('runs/r3-seed-$seed/summary.json')); print('seed $seed:', s)"
+  python3 "$ROOT/scripts/paired_eval.py" --policies base-nemotron-v1,tuned-nemotron-v1 \
+    --config "$ROOT/configs/task-teaching-heldout-v1.yaml" --splits "$ROOT/configs/splits-v1.yaml" \
+    --seed-set heldout --sampling-seed "$seed" --out "$RUNS_DIR/r3-seed-$seed" --determinism
+  [ -f "$RUNS_DIR/r3-seed-$seed/summary.json" ] || { echo "seed $seed: summary.json missing under $RUNS_DIR" >&2; exit 1; }
+  python3 - "$RUNS_DIR/r3-seed-$seed/summary.json" "$seed" <<'EOF'
+import json, sys
+print("seed", sys.argv[2] + ":", json.load(open(sys.argv[1])))
+EOF
 done
 echo "== done =="

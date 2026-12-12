@@ -2,31 +2,12 @@
 # with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
 # of your submission.
 #
-# FILING STATUS (2026-12-08): DRAFT, final_review false. The entry is verified
-# (Chancellor PASS + Chamberlain PASS, byte-identical independent re-run) and the numbers
-# below are MEASURED. The flip is a separate PM step after the open gates clear: HF
-# adapter + dataset are PUBLIC (verified 2026-12-08 by public read-back - adapter LFS
-# oid 408d0752... matches, commit b2a79605accb4ef8b1ec32a40a785fb9813aaef8; dataset SHA
-# ea757422... matches, commit be4f15bf0514a8bdb38017883ab464cdbcc58cfd). Still owed:
-# writeup publication (writeup content prepared in staging; no public URL yet), X post
-# (finetune.post empty), and the branch push (branch ft-nemotron does NOT exist yet;
-# branch-creation approval expired unanswered 2026-12-08 ~10:12 EST, approval_id
-# connector-attempt-5768488bc72224324bcba1fd4aa7f8f43abbbd03ba839bbca0e3a1de4b083176
-# - NOT retried, per the approval instruction).
-# Entry code IS staged in hidden_files/halo-submission-filing-2026-12-08/stage5-round3/
-# (51 paths, 6,630,148 B), ready to push.
-# LICENCE GATE (verified firsthand 2026-12-08, filing-time gate): the base model
-# nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 @ a9904d24bcc1d289a1950fa9d2b978c47cf903b9
-# carries the OpenMDW License 1.1 (LICENSE file on the box, SHA256
-# d7c8a9e5d1896d0a9588319cc7b1433e64645ad6d9e55632c30b78d8c038c23b; canonical text
-# at https://openmdw.ai/license/1-1/ matches verbatim): "permission is hereby
-# granted, free of charge, to deal in the Model Materials without restriction"
-# - no commercial-use restriction, no redistribution restriction, no output
-# restriction. Distribution must retain a copy of the agreement and the
-# copyright notices. The trained model is subject to the base licence per
-# Terms 6.2(c); the base licence permits the Terms 6.3 sublicensable grant.
-# FILABLE on the licence ground. (Contrast: the Qwen2.5 originals were held on
-# the Qwen Research License's non-commercial term; this base has no such term.)
+# FILING STATUS (2026-12-12): final_review true. Chairman approved the final slate
+# 2026-12-12. Wrapper portable-cwd + adapter-pin repairs applied; writeup re-hosted
+# on Hugging Face Space (URL below). HF adapter + dataset public; X post in.
+# LICENCE GATE (verified firsthand 2026-12-08): base nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16
+# @ a9904d24bcc1d289a1950fa9d2b978c47cf903b9 carries OpenMDW License 1.1, no commercial-use /
+# redistribution / output restriction; retain agreement + copyright notices on distribution.
 
 schema: 1
 
@@ -90,7 +71,7 @@ finetune:
   generated_with: ["vLLM: nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16", "vLLM: Nemotron 3.5 Lightning + round-2 GRPO LoRA (local merged model, not published)"]    # models that generated the data, each as "<service>: <model>" (2 completions per model per group; pinned temp 0.8 / top_p 0.95)
   eval_command: "bash projects/eden-stage5/run_eval.sh" # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "projects/eden-stage5/configs/task-teaching-heldout-v1.yaml" # where your eval data is. Scores for the base model and yours go in result.baseline/.value (eval episodes are seed-generated from this config + configs/splits-v1.yaml: held-out episode seeds 200-219, task_seed 1000; no separate eval data file)
-  post: "https://x.com/wearegodweare/status/2130335515975340241"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>) about what you fine-tuned with Halo, with a link to your writeup. OWED.
+  post: "https://x.com/wearegodweare/status/2130335515975340241"              # X post present.
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
@@ -106,9 +87,9 @@ partner:
 final_review: true
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "https://github.com/IAMGODIAM/halo/blob/ft-nemotron/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true.
-artifacts: []
+writeup: "https://huggingface.co/spaces/IAmGodIAm/eden-stage5-round3-writeup" # Hugging Face Space writeup, open to anyone without signing in. Required with final_review: true.
+artifacts: ["projects/eden-stage5/results/summary-r3-seed617.json", "projects/eden-stage5/results/summary-r3-seed618.json", "projects/eden-stage5/results/summary-r3-seed619.json"]
 agents: [{name: "Muse", model: "Muse Spark 1.3"}, {name: "Q", model: "Q"}, {name: "Wabi", model: "Wabi"}, {name: "Grok", model: "Grok"}] # coding agents used — a team across platforms, Atlas (Muse) as project manager
-notes: "Measured submission. Chancellor PASS + Chamberlain PASS (independent re-run byte-identical: same SHA256s for all three summary.json files and all three eval logs). Training: fresh LoRA from base (NOT resumed - round-2 cosine spent, final LR 3.85e-10), r32/alpha64, lr 5e-06, 180 steps, DAPO, GA 8, 637.4 s on 1x B200 GPU 7, final train_loss -0.06343. Adapter hash-verified (safetensors sha256 408d07522f7907828649be2f089f36e91983156cb6e0ac39e9513c04ef8343dc, 1,748,937,984 B, 232 tensors, 116 LoRA pairs, all applied). Merged model shards 792b963c432de361b738d2bcd77cf45e90598436e8cfb9b80368b3bf78f37a0a / ff614f15e126665fd9c0c2f6693dce37db295e08d17cf2a6ca94fa6d688b1188 (59G, NOT uploaded - the checkpoint is the LoRA adapter, as for the other ft entries). Dataset 1,680 groups (1,440 base + 240 no-lesson), 6,720 completions, 246 scripted expert injections (240/240 tick-1 + 6 at turns >= 2), mean within-group spread 0.2155. Base model nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (OpenMDW-1.1, licence gate PASSED firsthand - see header). final_review stays false until the writeup URL exists and the X post is in (HF adapter + dataset are public, verified 2026-12-08)."
-limitations: "HONEST LIMIT: the tick-1 gap is unclosed - no eval episode teaches at t1 or t2; the earliest first-teach is t3 (t3-t4 49/60, never 2/60). Round 3 moved the teach earlier and made it near-universal, but tick-1 teaching itself was not achieved. The eval is a synthetic teaching-task harness (one rubric shape, held-out skill family) - a pilot, not blind or independently reviewed. The base model repo is gated on Hugging Face (anonymous resolve of the pinned revision returned 401 on 2026-12-08): a token-less rerun cannot fetch the base without prior licence acceptance - the rerun note in run_eval.sh / run_train.sh says so. The filed recipe's model_name_or_path / dataset / output_dir are the as-run local box paths; run_train.sh rewrites them into a run copy (the filed recipe stays byte-identical). vLLM 0.32.0 cannot load the adapter and stock PEFT 0.22.0 cannot either (LORA_WITH_EP_EXPERT_LORA); the tuned model must be served merged, which run_eval.sh does. The 59G merged model is not published; only the 1.7G LoRA adapter is the submitted checkpoint."
+notes: "Measured submission. Chancellor PASS + Chamberlain PASS (independent re-run byte-identical: same SHA256s for all three summary.json files and all three eval logs). Training: fresh LoRA from base (NOT resumed - round-2 cosine spent, final LR 3.85e-10), r32/alpha64, lr 5e-06, 180 steps, DAPO, GA 8, 637.4 s on 1x B200 GPU 7, final train_loss -0.06343. Adapter hash-verified (safetensors sha256 408d07522f7907828649be2f089f36e91983156cb6e0ac39e9513c04ef8343dc, 1,748,937,984 B, 232 tensors, 116 LoRA pairs, all applied). Merged model shards 792b963c432de361b738d2bcd77cf45e90598436e8cfb9b80368b3bf78f37a0a / ff614f15e126665fd9c0c2f6693dce37db295e08d17cf2a6ca94fa6d688b1188 (59G, NOT uploaded - the checkpoint is the LoRA adapter, as for the other ft entries). Dataset 1,680 groups (1,440 base + 240 no-lesson), 6,720 completions, 246 scripted expert injections (240/240 tick-1 + 6 at turns >= 2), mean within-group spread 0.2155. Base model nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16 revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 (OpenMDW-1.1, licence gate PASSED firsthand - see header). HF adapter + dataset public (verified 2026-12-08); X post in; writeup re-hosted on Hugging Face Space."
+limitations: "HONEST LIMIT: the tick-1 gap is unclosed - no eval episode teaches at t1 or t2; the earliest first-teach is t3 (t3-t4 49/60, never 2/60). Round 3 moved the teach earlier and made it near-universal, but tick-1 teaching itself was not achieved. The eval is a synthetic teaching-task harness (one rubric shape, held-out skill family) - a pilot, not blind or independently reviewed. The base model repo is gated on Hugging Face (anonymous resolve of the pinned revision returned 401 on 2026-12-08, and a clean-image acceptance run on 2026-12-12 reproduced the same 401 at base fetch): a token-less rerun cannot fetch the base without prior licence acceptance - the rerun note in run_eval.sh / run_train.sh says so. The filed recipe's model_name_or_path / dataset / output_dir are the as-run local box paths; run_train.sh rewrites them into a run copy (the filed recipe stays byte-identical). vLLM 0.32.0 cannot load the adapter and stock PEFT 0.22.0 cannot either (LORA_WITH_EP_EXPERT_LORA); the tuned model must be served merged, which run_eval.sh does. The 59G merged model is not published; only the 1.7G LoRA adapter is the submitted checkpoint."
 extra: {model: "nvidia/Nemotron-3.5-Lightning-30B-A3B-BF16"} # every value under extra is a quoted string
