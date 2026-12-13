@@ -42,6 +42,8 @@
 # overridable, stale-container pre-clean, base-fetch failure message,
 # RUNS_DIR artifact staging, summary read via argv, --check mode.
 # 2026-12-12 clean-image acceptance: host-python dep bootstrap (above).
+# 2026-12-13 attempt7: --max-num-seqs 256 both servers (attempt6 vLLM crash:
+# default max_num_seqs 1024 exceeds Mamba cache blocks 455 on H100 80GB).
 # 2026-12-12 fix+rerun (Chamberlain exact): bootstrap pinned incl.
 # transitives + always-install/version-replace (unpinned resolve crashed
 # adapter fetch: huggingface_hub 2.7.0/httpx2 decoder on python3.10);
@@ -182,14 +184,14 @@ docker run -d --name eden-stage5-eval-base-rerun --gpus "device=$BASE_GPU" --shm
   -p 8124:8124 -v "$BASE_DIR:/model:ro" "$VLLM_IMAGE" \
   /model --served-model-name nemotron-3.5-lightning --tensor-parallel-size 1 \
   --gpu-memory-utilization 0.85 --dtype auto --enable-prefix-caching \
-  --max-model-len 4096 --port 8124
+  --max-model-len 4096 --max-num-seqs 256 --port 8124
 
 echo "== serve tuned (merged) on GPU 1:8128 =="
 docker run -d --name eden-stage5-eval-tuned-r3-rerun --gpus "device=$TUNED_GPU" --shm-size 16g \
   -p 8128:8128 -v "$MERGED_DIR:/model:ro" "$VLLM_IMAGE" \
   /model --served-model-name tuned-nemotron-v1 --tensor-parallel-size 1 \
   --gpu-memory-utilization 0.85 --dtype auto --enable-prefix-caching \
-  --max-model-len 4096 --port 8128
+  --max-model-len 4096 --max-num-seqs 256 --port 8128
 
 echo "== wait for both servers =="
 for port in 8124 8128; do
