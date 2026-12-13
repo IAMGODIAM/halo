@@ -4,13 +4,15 @@
 # bare .jsonl path as --dataset_name, so the dataset is passed via the
 # documented `datasets:` mixture section. warmup_ratio 0.03 -> warmup_steps 2
 # (75 total steps x 0.03 = 2.25); trl 1.19 exposes no --warmup_ratio.)
-model_name_or_path: models/Qwen3-4B-Instruct-2507
+# Historical run used a local checkout of this base at revision
+# cdbee75f17c01a7cc42f958dc650907174af0554; the HF id below is the same model.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
 datasets:
   - path: json
-    data_files: runs/sft_train_rework.jsonl
+    data_files: projects/recon15-verifier/data/sft_train_rework.jsonl # 840 rows, repo-root relative
     split: train
 dataset_text_field: text
-output_dir: runs/adapter_seed617_rebase
+output_dir: projects/recon15-verifier/runs/adapter_seed617_rebase
 num_train_epochs: 2
 per_device_train_batch_size: 8
 gradient_accumulation_steps: 2

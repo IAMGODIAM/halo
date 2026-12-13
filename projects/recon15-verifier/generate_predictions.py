@@ -33,9 +33,11 @@ def load_eval():
     return [json.loads(line) for line in open(EVAL_PATH)]
 
 
-def generate_vllm(model, adapter, prompts, seed, temperature, max_tokens):
+def generate_vllm(model, adapter, prompts, seed, temperature, max_tokens,
+                  revision=None):
     from vllm import LLM, SamplingParams
-    llm = LLM(model=model, seed=seed)
+    kwargs = {"revision": revision} if revision else {}
+    llm = LLM(model=model, seed=seed, **kwargs)
     if adapter:
         from vllm.lora.request import LoRARequest
         req = LoRARequest("adapter", 1, adapter)
@@ -49,15 +51,17 @@ def generate_vllm(model, adapter, prompts, seed, temperature, max_tokens):
     return [o.outputs[0].text for o in outs]
 
 
-def generate_hf(model, adapter, prompts, seed, temperature, max_tokens):
+def generate_hf(model, adapter, prompts, seed, temperature, max_tokens,
+                revision=None, adapter_revision=None):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(model)
+    tok = AutoTokenizer.from_pretrained(model, revision=revision)
     m = AutoModelForCausalLM.from_pretrained(
-        model, torch_dtype=torch.bfloat16, device_map="auto")
+        model, revision=revision, torch_dtype=torch.bfloat16,
+        device_map="auto")
     if adapter:
         from peft import PeftModel
-        m = PeftModel.from_pretrained(m, adapter)
+        m = PeftModel.from_pretrained(m, adapter, revision=adapter_revision)
     m.eval()
     torch.manual_seed(seed)
     texts = []
@@ -76,6 +80,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--adapter", default=None)
+    ap.add_argument("--revision", default=None,
+                    help="HF revision pin for --model (ignored for local dirs)")
+    ap.add_argument("--adapter-revision", default=None,
+                    help="HF revision pin for --adapter")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--max-tokens", type=int, default=128)
@@ -87,10 +95,13 @@ def main():
     try:
         import vllm  # noqa: F401
         texts = generate_vllm(args.model, args.adapter, prompts, args.seed,
-                              args.temperature, args.max_tokens)
+                              args.temperature, args.max_tokens,
+                              revision=args.revision)
     except ImportError:
         texts = generate_hf(args.model, args.adapter, prompts, args.seed,
-                            args.temperature, args.max_tokens)
+                            args.temperature, args.max_tokens,
+                            revision=args.revision,
+                            adapter_revision=args.adapter_revision)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
