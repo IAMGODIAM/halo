@@ -193,11 +193,16 @@ docker run -d --name eden-stage5-eval-tuned-r3-rerun --gpus "device=$TUNED_GPU" 
 
 echo "== wait for both servers =="
 for port in 8124 8128; do
-  for _ in $(seq 1 60); do
-    if curl -sf "http://127.0.0.1:$port/v1/models" >/dev/null 2>&1; then break; fi
+  for _ in $(seq 1 150); do
+    if curl -sf --max-time 5 "http://127.0.0.1:$port/v1/models" >/dev/null 2>&1; then break; fi
     sleep 5
   done
-  curl -sf "http://127.0.0.1:$port/v1/models" >/dev/null || { echo "server on $port never came up"; exit 1; }
+  curl -sf --max-time 5 "http://127.0.0.1:$port/v1/models" >/dev/null || {
+    echo "server on $port never came up"
+    docker ps -a || true
+    echo "== docker logs base (tail 200) =="; docker logs --tail 200 eden-stage5-eval-base-rerun 2>&1 || true
+    echo "== docker logs tuned (tail 200) =="; docker logs --tail 200 eden-stage5-eval-tuned-r3-rerun 2>&1 || true
+    exit 1; }
 done
 echo "both servers up"
 
