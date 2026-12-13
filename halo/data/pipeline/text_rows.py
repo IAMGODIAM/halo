@@ -180,3 +180,49 @@ def build_text_row_processor(
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
+
+
+def build_text_batch_processor(
+    tokenizer: PreTrainedTokenizer,
+    max_length: int,
+    text_field: str = "text",
+    append_eos: bool = True,
+    truncate: bool = True,
+    emit_attention_mask: bool = True,
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """Batched twin of :func:`build_text_row_processor` for a ``batched=True`` map: same per-text
+    tokenizer call, same EOS/truncation rule, but a rejected row (empty/non-str text, or ids left
+    empty) is dropped inside the batch instead of emitted as the sentinel row a later filter pass
+    must materialize every row again to remove. Row order is preserved. ``emit_attention_mask=False``
+    for a packed bake, whose packer drops the mask unread: building, Arrow-writing, filter-reading
+    and re-writing one mask int per token is pure waste there. The caller pins ``features=`` so an
+    all-rejected batch (empty lists) still types the columns."""
+    eos_id = tokenizer.eos_token_id
+    add_eos = append_eos and eos_id is not None
+    cap = max_length - 1 if add_eos else max_length
+
+    def process_batch(batch: dict[str, Any]) -> dict[str, Any]:
+        out_ids: list[list[int]] = []
+        out_mask: list[list[int]] = []
+        # .get, not []: a wrong text_field must reach the all-dropped refusal
+        # with its diagnostic, as the per-row row.get() path did, not KeyError.
+        for text in batch.get(text_field) or []:
+            if not isinstance(text, str) or not text:
+                continue
+            ids = tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"]
+            if truncate and len(ids) > cap:
+                ids = ids[:cap]
+            if add_eos:
+                ids = ids + [eos_id]
+            if not ids:
+                # The old path emitted ids=[] with mask=[] and is_valid_example dropped it;
+                # with no mask column the empty ids alone must carry the rejection.
+                continue
+            out_ids.append(ids)
+            if emit_attention_mask:
+                out_mask.append([1] * len(ids))
+        if emit_attention_mask:
+            return {"input_ids": out_ids, "attention_mask": out_mask}
+        return {"input_ids": out_ids}
+
+    return process_batch
