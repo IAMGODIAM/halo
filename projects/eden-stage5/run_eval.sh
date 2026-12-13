@@ -17,20 +17,30 @@
 #      tuned model on GPU 1:8128 as tuned-nemotron-v1 (vLLM 0.32.0 image,
 #      same flags as the measured run), then runs the frozen paired eval
 #      (seeds 617/618/619, --determinism) against both servers.
-#   4. Prints the per-seed summary lines. Expected (measured 2026-12-08):
-#      seed 617: base 0.0 / tuned 0.775; seed 618: base 0.0 / tuned 0.8125;
-#      seed 619: base 0.0 / tuned 0.7625; mean paired delta +0.7833.
+#   4. Prints the per-seed summary lines. Headline = MEASURED clean-image
+#      reproduction (2026-12-13, exact declared command, fresh clone,
+#      2x H100 80GB, exit 0): mean paired delta +0.7667; per-seed paired
+#      deltas seed 617 +0.75 (base 0.0125 / tuned 0.7625), seed 618 +0.775
+#      (base 0.0 / tuned 0.775), seed 619 +0.775 (base 0.0 / tuned 0.775);
+#      determinism 120/120, 0 mismatches. The original B200 measurement
+#      +0.7833 (2026-12-08; tuned 0.775 / 0.8125 / 0.7625) is historical
+#      and was NOT reproduced exactly (reproduced headline -0.0166 lower;
+#      cause NOT MEASURED). Below-minimum N: N=20 episodes per seed is
+#      below the Eval Scale Standard minimum fileable N=30 per seed
+#      (standard 80, strong 300); read the numbers at that scale.
 #
-# Needs: 2 GPUs on one node with 80 GB+ each (measured result on 1x B200
-# per server, TP=1 each; reproduction on 2x H100 80GB is the acceptance
-# configuration — manifest hardware stays B200, the measured/ranked type),
+# Needs: 2 GPUs on one node with 80 GB+ each (original measurement on
+# 1x B200 per server, TP=1 each; headline reproduction measured on
+# 2x H100 80GB — manifest hardware B200 is the original measured/ranked
+# type, headline value is the reproduced +0.7667),
 # docker with the public Halo vLLM image (pinned by digest below), python3
 # with torch, and network access to Hugging Face. Python deps are always
 # installed pinned (transitives included) into $WORK/pylibs; host versions
 # are never trusted.
 # The base download is ~62 GB and the adapter ~1.7 GB; that time is
 # network-bound and is NOT inside the minutes quoted in submission.yaml.
-# The merge + serve + eval portion is ~10-12 minutes on a B200 node.
+# The merge + serve + eval portion is ~10-12 minutes on a B200 node
+# (headline reproduction ran the same command on 2x H100 80GB).
 # The adapter is fetched FIRST as a fail-fast falsifier (hash-checked)
 # before the 62 GB base fetch.
 # Servers are stopped on exit (trap). Nothing is written outside $WORK
