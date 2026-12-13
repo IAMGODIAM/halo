@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: meta-models/Muse-Glimmer-30B
 - Category (optimization tracks): n/a - post-training track
 - Reference row (optimization tracks): n/a
-- Best-use tracks: none
+- Best-use tracks: nebius
 - Team lead: @IAMGODIAM
 - Branch of the public fork that holds the final code: ft-meta
 
