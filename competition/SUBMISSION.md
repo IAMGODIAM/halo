@@ -27,7 +27,7 @@ MEASURED on 1x B200 (halo-grpo-b200-01, GPU 7), seeds 617/618/619, N=3,507 per s
 bash projects/weedid/weedid-eval-run.sh
 ```
 
-Needs 1 GPU on the competition image with staged base and adapter checkpoints. Eval: base 1,521 s; tuned 571–625 s per seed on B200. Training: Halo 1.3.0 SFT via `weedid-sft-seed617.yaml` (ran on box 2; no training log survives — see Limits).
+Needs 1 GPU on the competition image; the driver resolves the repo root, fetches the pinned base model, adapters and eval split from Hugging Face, verifies their SHA256s, and fails nonzero on any error. Eval: base 1,521 s; tuned 571–625 s per seed on B200. Training: Halo 1.3.0 SFT via `weedid-sft-seed617.yaml` (ran on box 2; no training log survives — see Limits).
 
 ## What it builds on
 

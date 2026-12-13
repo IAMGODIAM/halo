@@ -1,4 +1,4 @@
-# WeedID — Halo SFT config (ft-hf), seed 617.
+# WeedID — Halo SFT config (ft-gemma), seed 617.
 # VLM LoRA SFT on the frozen DeepWeeds split. Halo 1.3.0 only.
 # Adapted from the proven #17 Gemma-3-4b-it SFT pattern on box 2
 # (same base, same box, same container); frozen WeedID values govern

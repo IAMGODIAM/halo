@@ -3,9 +3,8 @@
 **Track:** ft-gemma. **Team lead:** @IAMGODIAM.
 **Base model:** google/gemma-3-4b-it (Gemma Terms of Use), revision
 093f9f388b31de276ce2de164bdc2081324b9767.
-**Status:** MEASURED, Chancellor PASS + Chamberlain PASS. Draft filing (final_review false);
-do NOT flip in this run — the X post is a separate step after the artifacts are pushed,
-and the flip follows the verified post.
+**Status:** MEASURED, Chancellor PASS + Chamberlain PASS. FINAL filing (final_review true);
+X post filed.
 
 ## What we did and why
 
@@ -47,7 +46,7 @@ pocket.
 - **Eval:** paired base-vs-adapter, same prompts, decoding (greedy, temp 0,
   max_new_tokens 16) and backend, seeds 617/618/619, N=3,507 per seed.
   Harness v3 (`eval_weedid_v3.py`, SHA256
-  `053b39f45758bc7066b7dbbecebc96dde7dd2e586e273b393a054329a72a796b`), driver
+  `1994c38feabea95534d1528fe3562a97058be3b7be680ec7d18969a25460413f`), driver
   `weedid-eval-run.sh`. Unparseable output (no species name matched) counts as
   incorrect.
 - **Verification:** Chancellor PASS (fresh recount written from scratch, stdlib
@@ -116,7 +115,7 @@ from any surviving copy.
 ## How to reproduce
 
 ```bash
-# Evaluate base vs adapter, 3 seeds (needs staged base + adapter checkpoints)
+# Evaluate base vs adapter, 3 seeds (fetches pinned base/adapters/eval from HF; 1 GPU)
 bash projects/weedid/weedid-eval-run.sh
 ```
 

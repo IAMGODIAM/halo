@@ -57,7 +57,6 @@ def parse_answer(text):
     return None
 
 def load_eval(path):
-    sys.path.insert(0, "/home/hatch/pylibs")
     import pyarrow.parquet as pq
     t = pq.read_table(path)
     assert t.column_names == ["image", "label", "species"], t.column_names
