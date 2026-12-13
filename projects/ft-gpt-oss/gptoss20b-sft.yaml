@@ -1,0 +1,42 @@
+# ft-gpt-oss alt2 failure-mode LoRA SFT, Halo 1.3.0, single H100
+model_name_or_path: openai/gpt-oss-20b
+model_revision: 6cee5e81ee83917806bbde320786a8fb61efebee
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001
+reset_sinks: false
+attn_implementation: eager
+use_liger_kernel: false
+dataset:
+- /ck/data/alt2-train-sft-v1.jsonl
+conversation_field: prompt
+test_size: 0.05
+chat_template: /workspace/jinja-templates/gpt-oss/gpt-oss-multiturn.jinja
+force_chat_template: true
+assistant_message_template: "<|start|>assistant<|channel|>final<|message|>"
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: '.*layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|o_proj)'
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 2.0
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 2
+max_length: 512
+packing: false
+output_dir: /ck/checkpoints/ft-gpt-oss-seed617
+eval_strategy: no
+save_total_limit: 3
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4
+seed: 617
+save_strategy: epoch

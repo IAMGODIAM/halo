@@ -1,45 +1,31 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
-
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-gpt-oss
+- Model: openai/gpt-oss-20b
+- Category (optimization tracks): n/a - post-training track
+- Reference row (optimization tracks): n/a
+- Best-use tracks: none
+- Team lead: @IAMGODIAM
+- Branch of the public fork that holds the final code: ft-gpt-oss
 
 ## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We added projects/ft-gpt-oss, which post-trains gpt-oss-20b with a Halo LoRA SFT recipe (attention-only r16/alpha32, 2 epochs, lr 1e-4) to classify agent trajectory steps into exactly one of six house failure modes: CLEAN, Shortcut Spiral, Confidence Mirage, Phantom Verification, Tunnel Vision, Deferred Debt. Training data is synthetic (600 train, 100/class, public dataset IAmGodIAm/ft-gpt-oss-failure-mode-sft). A paired evaluator scores base vs adapter on 240 eval cases (40/class) across three seeds. The base reasons well but does not know the house taxonomy boundaries; the adapter speaks it exactly.
 
 ## Result
-
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Measured 2026-12-13 on 1x H100 80GB (Lambda credits), paired base vs adapter, temp 0.2, seeds 617-619, N=240/seed, matching submission.yaml:
+- Macro-F1 tuned **1.0000** (1.0000 each seed) vs base **0.7889** (0.7951/0.8045/0.7671). Delta +21.11pp. Parse-fail 0 both arms.
+- Frozen quality gate (filed before any run): tuned >= 0.85 AND >= base + 10pp AND parse-fail <= 5%. PASS all legs.
+- Chancellor independent recount ALL-MATCH; Chamberlain fresh-container GPU re-run tuned macro-F1 1.0000.
 
 ## How to reproduce
-
 ```bash
-# the one command from run.command in submission.yaml
+bash projects/ft-gpt-oss/run_eval.sh
 ```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+1 GPU, Halo competition image, public base + adapter (IAmGodIAm/ft-gpt-oss-failure-mode-lora), no tokens, ~10 minutes.
 
 ## What it builds on
+Halo competition branch; alt2 failure-mode dataset/recipe reused from our ft-gemma alternate work. Adapter and dataset public on Hugging Face; writeup https://huggingface.co/spaces/IAmGodIAm/ft-gpt-oss-writeup
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
-
-## Limits
-
-<!-- Where it does not help, what it costs, what you did not test. -->
-
-## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+## Limitations
+Synthetic templated eval, same generator family as train; perfect score measures taxonomy/template fit, not real-trajectory generalization. One training seed, eval repeated three seeds.
