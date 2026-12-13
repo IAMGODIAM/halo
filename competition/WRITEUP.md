@@ -120,3 +120,7 @@ generalizes to real-world adjudication.
 ## Rerun (repaired driver, 2026-12-12)
 
 `bash projects/ft-inkling-judge/run_eval.sh` from repo root: no box paths, base revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9 and adapter revision c3425e30a689bbaf20e84e2d15e9490a46172a83 pinned, bench/holdout from `data/` with sha256 preflight, fresh `runs-rerun/` output, every cell scored with `bench.py`, `summary.json` written. Clean-image acceptance: Halo image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, 1x H100, no tokens, no installs.
+
+## Platforms used
+
+- **Nebius Token Factory** — hosted frontier reference arm of the Verdict Wall judge comparison. Model zai-org/GLM-5.2, identical frozen 55-case judge prompt, 3 repeats, 165 calls, temperature 0, max_tokens 1024. Measured pooled: exact 124/165 (75.2%), false accepts 0/165, invalid 35/165 (reasoning-token exhaustion at the 1024 cap); median latency 9.81s/call; 137,346 tokens against banked credit; independent recount matched. This entry's Inkling tuned judge: 51/55 exact, 0 false accepts (seed 617) on the same 55 cases. Nebius did not train or serve this entry's adapter; it provided the hosted frontier reference. No other partner platform was used for this entry.

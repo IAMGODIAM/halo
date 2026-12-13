@@ -2,6 +2,8 @@
 
 **Status: FINAL — final_review: true. Sole ft-inkling nominee (Chairman-approved slate 2026-12-12). Writeup: https://huggingface.co/spaces/IAmGodIAm/ft-inkling-writeup**
 
+- Best-use tracks: nebius
+
 ## What it is
 
 A LoRA adapter that teaches thinkingmachines/Inkling-2-Mini to act as an independent workflow

@@ -16,7 +16,7 @@ schema: 1
 # 1. What this is                                                                               (every track)
 # ------------------------------------------------------------------------------------------------------------
 track: "ft-inkling"
-partner_tracks: []
+partner_tracks: [nebius]
 title: "Inkling-2-Mini learns to judge: a Chancellor transfer on the White Circle Halo track ft-inkling"
 description: "Post-trains thinkingmachines/Inkling-2-Mini with a LoRA SFT recipe on 600 templated synthetic Judge rows to act as an independent workflow adjudicator: given a case it returns only a JSON verdict and reason, no thinking trace. The base model thinks before answering and never lands a verdict inside 256 tokens: 3.33/15 bench and 5.67/40 holdout. The tuned model answers directly and scores 13.00/15 bench and 38.33/40 holdout across three seeds (617/618/619), with zero false accepts and zero invalid outputs. Scoring is a paired base-vs-adapter evaluation on the frozen bench (15 cases) and holdout (40 cases) across three fixed seeds, exact verdict-and-reason match."
 base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
@@ -75,8 +75,8 @@ finetune:
 # 6. Best-use tracks                                                               (anything in partner_tracks)
 # ------------------------------------------------------------------------------------------------------------
 partner:
-  used: ""
-  url: ""
+  used: "Nebius Token Factory hosted the frontier reference arm of our Verdict Wall judge comparison: zai-org/GLM-5.2 on the identical frozen 55-case judge prompt, 3 repeats, 165 calls, temperature 0, max_tokens 1024. Measured pooled: exact 124/165, false accepts 0/165, invalid 35/165 (reasoning-token exhaustion at the 1024 cap); independent second-seat recount matched all figures (137,346 tokens). Against it, this entry's Inkling tuned judge measured 51/55 exact, 0 false accepts (seed 617) on the same 55 cases. Nebius did not train or serve this entry's adapter; it provided the hosted frontier reference the tuned small judges were measured against."
+  url: "https://huggingface.co/spaces/IAmGodIAm/ft-inkling-writeup"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
