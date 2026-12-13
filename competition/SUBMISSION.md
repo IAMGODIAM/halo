@@ -6,7 +6,7 @@
 - Model: mistralai/Ministral-3-8B-Instruct-2512-BF16
 - Category (optimization tracks): —
 - Reference row (optimization tracks): —
-- Best-use tracks: none
+- Best-use tracks: nebius
 - Team lead: @IAMGODIAM
 - Branch of the public fork that holds the final code: ft-mistral-20
 

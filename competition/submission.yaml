@@ -16,7 +16,7 @@ schema: 1
 # 1. What this is                                                                               (every track)
 # ------------------------------------------------------------------------------------------------------------
 track: "ft-mistral"
-partner_tracks: []
+partner_tracks: [nebius]
 title: "API Breaking-Change Classifier - LoRA post-training of Ministral-3-8B-Instruct-2512 for API change classification"
 description: "Post-trains mistralai/Ministral-3-8B-Instruct-2512-BF16 with a LoRA SFT recipe on synthetic API change specifications to classify the change into one of three labels (BREAKING / NON-BREAKING / NEW-FEATURE), name the changed surface, and emit a corrected call-site. Labels are exact by construction (the generator applies a known change operation to a known spec). Scoring is a paired base-vs-adapter evaluation on the frozen 300-case eval across three fixed seeds. The base model is already a strong zero-shot classifier (84.33%), but it misses the leg that matters: breaking-change recall is only 77.67%, below the 0.85 bar, and call-site correction is 30.77%. SFT lifts accuracy, macro-F1 and breaking recall to 1.0000 on every seed, and call-site exact-match to 1.0000 (39/39 every seed)."
 base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
@@ -75,8 +75,8 @@ finetune:
 # 6. Best-use tracks                                                               (anything in partner_tracks)
 # ------------------------------------------------------------------------------------------------------------
 partner:
-  used: ""
-  url: ""
+  used: "Nebius Token Factory hosted the frontier reference arm of our Verdict Wall judge comparison: zai-org/GLM-5.2 on the identical frozen 55-case judge prompt, 3 repeats, 165 calls, temperature 0, max_tokens 1024. Measured pooled: exact 124/165, false accepts 0/165, invalid 35/165 (reasoning-token exhaustion at the 1024 cap); independent second-seat recount matched all figures (137,346 tokens). Against it, this entry's Ministral tuned judge measured 50/55 exact, 2 false accepts (seed 617) on the same 55 cases. Nebius did not train or serve this entry's adapter; it provided the hosted frontier reference the tuned small judges were measured against."
+  url: "https://huggingface.co/spaces/IAmGodIAm/ft-mistral-20-writeup"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------

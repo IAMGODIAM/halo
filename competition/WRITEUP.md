@@ -67,3 +67,7 @@ Box `halo-expansion-recon20-01` — termination after HF publication is verified
 ## Rerun (repaired driver, 2026-12-12)
 
 `bash projects/ft-mistral-20/run_eval.sh` from repo root: portable cwd, eval at `data/eval.jsonl` (sha256 preflight), base revision fb3313d27dd71163eb24636a1845883489b542f2 and adapter revision d9edc03f352bffec629d6e30846a4e5fa5b6c520 pinned, fresh `runs-rerun/` output (committed `runs/` evidence never overwritten). Clean-image acceptance: Halo image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, 1x H100, no tokens, no installs.
+
+## Platforms used
+
+- **Nebius Token Factory** — hosted frontier reference arm of the Verdict Wall judge comparison. Model zai-org/GLM-5.2, identical frozen 55-case judge prompt, 3 repeats, 165 calls, temperature 0, max_tokens 1024. Measured pooled: exact 124/165 (75.2%), false accepts 0/165, invalid 35/165 (reasoning-token exhaustion at the 1024 cap); median latency 9.81s/call; 137,346 tokens against banked credit; independent recount matched. This entry's Ministral tuned judge: 50/55 exact, 2 false accepts (seed 617) on the same 55 cases. Nebius did not train or serve this entry's adapter; it provided the hosted frontier reference. No other partner platform was used for this entry.
