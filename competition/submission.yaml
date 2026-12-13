@@ -1,4 +1,4 @@
-# ACCEPTED DEFECT (2026-12-13): SFT train file (14,002 rows) NOT preserved, eval split only on HF; risk explicit in description/dataset/limitations. Writeup Space publication pending browser lane; in-branch WRITEUP.md is current public URL.
+# ACCEPTED DEFECT (2026-12-13): SFT train file (14,002 rows) NOT preserved, eval split only on HF; risk explicit in description/dataset/limitations. Writeup published on Hugging Face Space (see writeup field); in-branch WRITEUP.md retained as source.
 # Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
 # with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
 # of your submission.
@@ -90,7 +90,7 @@ partner:
 final_review: true
 trajectories: []
 builds_on: ["https://github.com/whitecircle/halo/tree/competition"] # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "https://github.com/IAMGODIAM/halo/blob/ft-gemma-weedid/competition/WRITEUP.md" # address of your writeup on your HuggingFace Space or on Lovable, open to anyone without signing in. Required with final_review: true. Public-fork blob URL; writeup content in-branch at competition/WRITEUP.md.
+writeup: "https://huggingface.co/spaces/IAmGodIAm/ft-gemma-weedid-writeup" # Hugging Face Space writeup, open to anyone without signing in. Required with final_review: true.
 artifacts: []
 agents: [{name: "Muse", model: "Muse Spark 1.3"}, {name: "Q", model: "Q"}, {name: "Wabi", model: "Wabi"}, {name: "Grok", model: "Grok"}] # coding agents used — a team across platforms, Atlas (Muse) as project manager
 notes: "Measured submission. Chancellor PASS + Chamberlain PASS (both sign-offs in hand; Chamberlain lane completed 2026-12-08 18:58:21 UTC, findings halo-weedid-verification-2026-12-08.md). The submittable artifacts are the three checkpoint-832 adapters (seeds 617/618/619), SHAs 0fc4d61b616a22268af96321435f852285559f6c45335c8ed56ee17dd5b624cc / 026e2c825c00c575bff3f6ef26d8e4415abae67e0ae6b50c35d0ea4cb07ab45c / 3577ffd3a8f5c9efad75a915d3dd861906145d1f7661692de300a9cf241ea928 (each 59,675,960 B; recomputed independently by the eval lane and the verification lane on the box). Base google/gemma-3-4b-it, revision 093f9f388b31de276ce2de164bdc2081324b9767. Eval N=3507, greedy decode: base 0.0955 (335/3507); tuned 0.9145 / 0.9139 / 0.9147; mean 0.9144; delta +81.88 pp. HF adapter repo IAmGodIAm/weedid-gemma-3-4b-lora public, head 60e187ccb9a5c2d1eb3a05091ef740b877981cad (three checkpoint-832 adapters, LFS oids verified). HF dataset repo IAmGodIAm/weedid-sft public, head bc582c95e1a606d5b1170107f10d9adc7fe1db33 (eval.parquet only — the SFT train file is NOT preserved, see limitations). final_review true filed; X post filed."
