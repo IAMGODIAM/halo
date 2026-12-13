@@ -27,7 +27,7 @@ run:
   command: "bash projects/eden-stage5/run_eval.sh" # ONE command that reproduces your result: fetch base + adapter from HF, merge, serve both, run the frozen eval on 3 seeds
   config: "projects/eden-stage5/full-offline-grpo-lightning-ep1-lora-round3.yaml" # path of the configuration it uses, if any (the Halo offline-GRPO recipe)
   gpus: 2           # GPUs it needs, 1 to 8, on one node (one per server: base + merged-tuned)
-  hardware: "B200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "B200"  # ranked type = original measurement; clean-image reproduction measured 2xH100 +0.7667 (see conditions)  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: 15       # how long the command takes on that hardware, excluding the network-bound base (~62 GB) + adapter (~1.7 GB) downloads; merge + serve + 3-seed eval is ~10-12 minutes
 
 # ------------------------------------------------------------------------------------------------------------
