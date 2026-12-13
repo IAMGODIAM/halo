@@ -23,6 +23,11 @@ Scoring stays the frozen ChooseLoop (Option A): a teach-all-4 at the right tick 
 
 ## Results
 
+**Headline — MEASURED clean-image reproduction (2026-12-13): +0.7667.** MEASURED clean-image reproduction (2026-12-13, exact declared command, fresh clone, 2x H100 80GB, exit 0): mean paired delta +0.7667, N=20 held-out episodes x 3 seeds (617/618/619), per-seed paired deltas +0.75 / +0.775 / +0.775 (raw means: 617 base 0.0125 tuned 0.7625; 618/619 base 0.0 tuned 0.775), determinism 120/120 identical, 0 mismatches. The filed B200 measurement +0.7833 (tuned 0.775 / 0.8125 / 0.7625) was NOT reproduced exactly: reproduced headline is -0.0166 lower; cause NOT MEASURED (cross-hardware H100 vs B200 and --max-num-seqs 256 serve difference are candidate factors, not isolated). Headline value is the reproduced +0.7667; B200 numbers are retained below as the original measurement. Below-minimum N disclosure: N=20 episodes per seed is below the Eval Scale Standard minimum fileable N=30 per seed (standard 80, strong 300); numbers are reported with their N and should be read at that scale.
+
+Original B200 measurement (historical):
+
+
 | seed | base mean | tuned mean | delta | determinism | tuned completions |
 |------|-----------|------------|-------|-------------|-------------------|
 | 617 | 0.0 | 0.775 | +0.7750 | 40/40, 0 mismatches | 17/20 |
